@@ -1,0 +1,26 @@
+# Blind separation of two overlapping signals (earthquake or noise, in any combination).
+# Usage: sedenoss fit --config configs/separate.yaml
+seed_everything: 42
+trainer:
+  max_epochs: 100
+  gradient_clip_val: 5.0
+  log_every_n_steps: 10
+data:
+  data_path: sample_data/sample_data.nc
+  noise_path: sample_data/sample_noise.nc
+  mode: separate
+  n_sources: 2
+  sampling_rate: 30.0
+  batch_size: 32
+  snr_db_min: -5.0
+  snr_db_max: 5.0
+model:
+  enc_dim: 128
+  feature_dim: 128
+  hidden_dim: 64
+  n_layers: 1
+  chunk_size: 200
+  window: 2
+  loss: si_sdr
+  permutation_invariant: true
+  lr: 1.0e-3

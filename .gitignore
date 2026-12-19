@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+lightning_logs/
+checkpoints/
+*.ckpt
+.DS_Store
+.idea/
+.vscode/
