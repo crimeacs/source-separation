@@ -13,7 +13,7 @@ a large one. It works on the waveform directly and needs no other stations.
 This repository holds the model of the 2021 paper by Artemii Novoselov, Peter Balazs and Götz Bokelmann,
 rewritten in 2026 for current PyTorch, with a benchmark on real aftershock records.
 
-![Catalogued earthquakes found in the first hour after the 2019 M6.4 Ridgecrest earthquake](docs/figures/ridgecrest_events.png)
+![One seismogram in, the earthquakes hidden in it out: an example record, and three measurements on real aftershock records](docs/figures/visual_abstract.png)
 
 In the first hour after the 2019 M6.4 Ridgecrest earthquake, an automatic picker working on the records
 as they are finds 60 of the 176 catalogued earthquakes. The same picker working on records separated by
