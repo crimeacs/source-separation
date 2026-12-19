@@ -26,6 +26,7 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 - Three components together are no better than one at a time (13.62 against 13.76 dB on synthetic
   mixtures; 77.5% against 77.4% of Ridgecrest analyst picks).
 - On the rebuilt CDiffSD protocol the denoisers do not beat the published numbers. See the README.
+- Three one-hour runs of the released model with different seeds end within 0.17 dB of each other.
 
 ## [1.0.0] - 2026-12-19
 

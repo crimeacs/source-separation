@@ -208,8 +208,9 @@ paper is kept under the tag `v0.1-paper`.
   data do not transfer to teleseismic records.
 - The real-data results come from one sequence in one region.
 - The denoisers do not beat CDiffSD's published table and do not stay silent on noise alone.
-- Every model was trained once, with one seed. Differences of a few tenths of a dB are within the test
-  interval and should not be read as rankings.
+- Every model in the tables was trained once, with one seed. Three one-hour runs of the released model
+  with different seeds ended within 0.17 dB of each other on validation (3.97, 4.03 and 4.14 dB), so
+  differences of a few tenths of a dB should not be read as rankings.
 - The model reads the whole window in both directions, so it is not a streaming method.
 
 ## Cite
