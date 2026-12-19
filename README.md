@@ -138,6 +138,11 @@ The comparison is not like for like: the models here were trained on the vertica
 also fail to stay silent (4% to 9% of outputs within ±0.02, against 60% to 89% published), because they
 never saw a noise-only example in training.
 
+Retraining the DPRNN denoiser with the earthquake absent in 15% of examples (`denoise-full`) fixes the
+silence and breaks the rest: 99.6% of noise-only outputs are silent, but on this table it falls to 2.4 dB,
+correlation 0.71 and P recall 0.49, below the noisy input. It has learned to return nothing when the
+earthquake is weak. The released models are the ones without absent sources.
+
 ### How much smaller can we see?
 
 13,000 known earthquakes were added to the real records at known sizes and times. Half of them are found
