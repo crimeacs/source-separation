@@ -122,16 +122,24 @@ that file before the fits were run.
 ![Delay before aftershock decay, naive and corrected](docs/figures/aftershock_delay.png)
 
 - After the M6.4 the naive delay is 4 to 26 minutes and shrinks as the size cutoff rises. Corrected, it is
-  consistent with zero, with an upper limit of 25 to 160 s.
-- After the M7.1 the naive delay is 26 minutes to almost 3 hours. Corrected, it is about 200 s, it
-  excludes zero, and it is the same across size cutoffs and both frequency bands.
+  consistent with zero, with an upper limit of 25 to 160 s. The corrected rate times the time since the
+  mainshock is flat from 5 minutes to 12 hours, which is what a decay with no delay looks like.
+- After the M7.1 the naive delay is 26 minutes to almost 3 hours. Corrected, the fit gives about 200 s
+  and excludes zero.
 - The routine catalogue gives the same inflated values as the naive fit.
 
-Read the M7.1 number with care. Usable data there begins 17 to 40 minutes after the mainshock, events are
-picks at single stations and not located earthquakes, and when the detection weights are dropped the
-delay from the unseparated record is no longer clearly above zero. Simulated sequences through the same
-observing periods return zero when there is no delay and recover a delay of 30 s when there is one, so
-the method itself does not create the result. It is one sequence.
+The M6.4 result is the solid one. The M7.1 number is not a finding yet. Its corrected rate times time
+keeps rising through all 12 hours, so the sequence does not follow the simple law the fit assumes, and
+a delay read off such a fit depends on the model. Usable data there also begins 17 to 40 minutes after
+the mainshock, and events are picks at single stations, not located earthquakes. Simulated sequences
+through the same observing periods return zero when there is no delay and recover delays of 30 s and
+200 s, so the fitting method is not what creates the number.
+
+A second large earthquake, the 2010 M7.2 El Mayor-Cucapah (14 stations, 60 to 150 km away), did not
+settle it. The corrected delay there still falls from hours to minutes as the size cutoff rises, the two
+detectors disagree, and the rate rises for the first 5 hours. By the rules fixed beforehand this is
+unresolved. The stations sit outside the aftershock zone, and single-station counts are probably the
+wrong tool at that distance; located events with magnitudes are the next step.
 
 ## Reproduce
 

@@ -167,6 +167,7 @@ Entry point and packaging (`train.py`, `setup.py`, `requirements.txt`)
   the `early` function in `benchmark/modal_app.py` processes both Ridgecrest
   mainshocks in two frequency bands with added known earthquakes, and
   `benchmark/omori.py` fits the Omori-Utsu law with and without the correction.
+  The same run on the 2010 El Mayor-Cucapah earthquake is in `results/omori_em.json`.
 - `configs/aftershock.yaml`, the numbers behind the README tables in
   `results/`, and `benchmark/figures.py`, which draws the README figures.
 - Run monitoring: `benchmark/telemetry.py` writes metrics, hardware samples and
