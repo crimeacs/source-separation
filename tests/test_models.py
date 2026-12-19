@@ -68,9 +68,25 @@ def test_invalid_arguments():
     with pytest.raises(ValueError):
         DPRNNTasNet(chunk_size=5)
     with pytest.raises(ValueError):
-        small()(torch.randn(2, 1, 100))
+        small()(torch.randn(2, 3, 100))  # three components into a one-component model
 
 
 def test_forward_does_not_print(capsys):
     small()(torch.randn(1, 200))
     assert capsys.readouterr().out == ""
+
+
+def test_three_components_are_separated_together():
+    model = DPRNNTasNet(n_sources=3, n_layers=1, enc_dim=16, feature_dim=16, hidden_dim=8, chunk_size=20, n_channels=3)
+    mixture = torch.randn(2, 3, 501)
+    out = model(mixture)
+    assert out.shape == (2, 3, 3, 501)
+    with pytest.raises(ValueError):
+        model(torch.randn(2, 501))
+    # One scale for the whole record: doubling the input doubles the output.
+    assert torch.allclose(model(2 * mixture), 2 * out, rtol=1e-4, atol=1e-5)
+
+
+def test_one_component_model_keeps_its_shapes():
+    model = DPRNNTasNet(n_sources=2, n_layers=1, enc_dim=16, feature_dim=16, hidden_dim=8, chunk_size=20)
+    assert model(torch.randn(2, 501)).shape == (2, 2, 501)

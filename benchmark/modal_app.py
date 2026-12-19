@@ -171,7 +171,7 @@ def train(name: str, task: str, hours: float = 2.5, batch_size: int = 32, max_st
         str(DATA / "eq_train.npy"),
         str(DATA / "noise_train.npy"),
         sampling_rate=SAMPLING_RATE,
-        channel=0,
+        channel=None if model_kwargs(name, task).get("n_channels", 1) > 1 else 0,
         batch_size=batch_size,
         num_workers=10,
         val_fraction=0.05,
@@ -398,6 +398,9 @@ def evaluate(task: str, limit: int = 0, deepdenoiser: bool = True):
         if not (run_dir / "best.ckpt").exists():
             continue
         module = Separator.load_from_checkpoint(run_dir / "best.ckpt", map_location="cuda").eval()
+        if module.hparams.n_channels != 1:
+            print(f"{run_dir.name}: several components, scored by evaluate_components", flush=True)
+            continue
         with torch.no_grad():
             estimate = run(lambda x, m=module: m(x.cuda()).float().cpu())
         # Models trained with permutation-invariant loss have no fixed output order.
@@ -472,7 +475,7 @@ def overlap(
     import torch
 
     sys.path.insert(0, "/repo/benchmark")
-    from overlap import PHASES, align_components, build_mixtures, score
+    from overlap import PHASES, build_mixtures, score, separate_windows
 
     from sedenoss import Separator
 
@@ -559,9 +562,7 @@ def overlap(
         module = Separator.load_from_checkpoint(run_dir / "best.ckpt", map_location="cpu").eval()
         rows, began = [], time.time()
         for i in range(len(mixtures)):
-            with torch.no_grad():
-                estimate = module(data[i]).float().numpy()  # components as the batch: [3, sources, T]
-            estimate = align_components(estimate, rate)
+            estimate = separate_windows(module, np.asarray(data[i])[None], rate)[0]  # [3, sources, T]
             picks = [pk for k in range(estimate.shape[1]) for pk in pick(estimate[:, k])]
             rows.append(score(picks, mixtures[i].arrivals, tolerance))
             if i % 100 == 0:
@@ -657,7 +658,7 @@ def ridgecrest(
     import torch
 
     sys.path.insert(0, "/repo/benchmark")
-    from overlap import PHASES, align_components, merge_picks
+    from overlap import PHASES, merge_picks, separate_windows
 
     from sedenoss import Separator
 
@@ -738,8 +739,7 @@ def ridgecrest(
             picks = []
             for begin in range(0, data.shape[1] - window + 1, hop):
                 segment = torch.from_numpy(data[:, begin : begin + window].astype(np.float32))
-                with torch.no_grad():
-                    estimate = align_components(module(segment).float().numpy(), rate)
+                estimate = separate_windows(module, segment.numpy()[None], rate)[0]
                 low = 0 if begin == 0 else window // 4  # keep the middle of every window
                 high = window if begin + window + hop > data.shape[1] else 3 * window // 4
                 for k in range(estimate.shape[1]):
@@ -868,7 +868,7 @@ def sequence_station(
     from scipy.signal import butter, sosfiltfilt
 
     sys.path.insert(0, "/repo/benchmark")
-    from overlap import PHASES, align_components, merge_picks
+    from overlap import PHASES, merge_picks, separate_windows
 
     from sedenoss import Separator
 
@@ -926,13 +926,10 @@ def sequence_station(
         arms = {"as recorded": merge_picks(pick(data), tolerance)}
         begins = list(range(0, data.shape[1] - window + 1, hop))
         segments = np.stack([data[:, b : b + window] for b in begins]).astype(np.float32)
-        flat = torch.from_numpy(segments.reshape(-1, window))
-        with torch.no_grad():
-            out = torch.cat([module(flat[i : i + 96].to(device)).float().cpu() for i in range(0, len(flat), 96)])
-        out = out.numpy().reshape(len(begins), 3, out.shape[1], window)
+        out = separate_windows(module, segments, rate, device)
         picks = []
         for w, begin in enumerate(begins):
-            estimate = align_components(out[w], rate)
+            estimate = out[w]
             low = 0 if begin == 0 else window // 4
             high = window if begin + window + hop > data.shape[1] else 3 * window // 4
             for k in range(estimate.shape[1]):
@@ -1076,7 +1073,7 @@ def early_station(
     from scipy.signal import butter, sosfiltfilt
 
     sys.path.insert(0, "/repo/benchmark")
-    from overlap import PHASES, align_components, merge_picks
+    from overlap import PHASES, merge_picks, separate_windows
 
     from sedenoss import Separator
 
@@ -1139,13 +1136,10 @@ def early_station(
         arms = {"as recorded": merge_picks(pick(data), tolerance)}
         begins = list(range(0, data.shape[1] - window + 1, hop))
         segments = np.stack([data[:, b : b + window] for b in begins]).astype(np.float32)
-        flat = torch.from_numpy(segments.reshape(-1, window))
-        with torch.no_grad():
-            out = torch.cat([module(flat[i : i + 96].to(device)).float().cpu() for i in range(0, len(flat), 96)])
-        out = out.numpy().reshape(len(begins), 3, out.shape[1], window)
+        out = separate_windows(module, segments, rate, device)
         picks = []
         for w, begin in enumerate(begins):
-            estimate = align_components(out[w], rate)
+            estimate = out[w]
             low = 0 if begin == 0 else window // 4
             high_edge = window if begin + window + hop > data.shape[1] else 3 * window // 4
             for k in range(estimate.shape[1]):
@@ -1290,6 +1284,85 @@ def sequence(stations: str = RIDGECREST_STATIONS, hours: int = 55, model: str = 
         print("done:", outcome, flush=True)
 
 
+@app.function(image=image, volumes={"/data": volume}, gpu="L40S", timeout=3600, cpu=8, memory=32768)
+def evaluate_components(task: str = "aftershock", three: str = "dprnn-3c", one: str = "dprnn-3", limit: int = 2000):
+    """Compare a three-component model with a one-component model on the same three-component mixtures.
+
+    The one-component model separates each component on its own. Both are scored per component, each
+    with its best output order, so the comparison does not depend on how outputs are ordered.
+    """
+    import json
+    import sys
+
+    import numpy as np
+    import torch
+
+    sys.path.insert(0, "/repo/benchmark")
+    from presets import SAMPLING_RATE, TASKS
+
+    from sedenoss import Separator
+    from sedenoss.data import MixtureDataset, load_traces
+    from sedenoss.loss import PITLoss, si_sdr
+
+    settings = TASKS[task]["data"]
+    dataset = MixtureDataset(
+        load_traces(DATA / "eq_test.npy", None),
+        load_traces(DATA / "noise_test.npy", None),
+        mode=settings["mode"],
+        sampling_rate=SAMPLING_RATE,
+        snr_db=(settings["snr_db_min"], settings["snr_db_max"]),
+        noise_fraction=settings.get("noise_fraction", 0.5),
+        n_sources=settings.get("n_sources", 2),
+        noise_snr_db=(settings.get("noise_snr_db_min", 0.0), settings.get("noise_snr_db_max", 20.0)),
+        max_delay=settings["max_delay"],
+        augment=False,
+        seed=2026,
+    )
+    n_items = min(limit, len(dataset))
+    sources = torch.stack([dataset[i] for i in range(n_items)])  # [n, sources, 3, T]
+    mixtures = sources.sum(1)  # [n, 3, T]
+    metric = PITLoss("si_sdr", permutation_invariant=True)
+
+    def improvement(estimates: torch.Tensor) -> torch.Tensor:
+        """Gain per item and component, each component with its best output order: [n, 3]."""
+        out = []
+        for c in range(3):
+            truth, mixture = sources[:, :, c], mixtures[:, c]
+            _, _, score = metric(estimates[:, :, c], truth)
+            out.append(score - si_sdr(mixture.unsqueeze(1).expand_as(truth), truth).mean(-1))
+        return torch.stack(out, 1)
+
+    def run(module, data: torch.Tensor) -> torch.Tensor:
+        with torch.no_grad():
+            return torch.cat([module(data[i : i + 64].cuda()).float().cpu() for i in range(0, len(data), 64)])
+
+    result = dict(task=task, n_mixtures=n_items, models={})
+    together = Separator.load_from_checkpoint(RUNS / task / three / "best.ckpt", map_location="cuda").eval()
+    alone = Separator.load_from_checkpoint(RUNS / task / one / "best.ckpt", map_location="cuda").eval()
+    estimates = {
+        three: run(together, mixtures),
+        one: run(alone, mixtures.reshape(-1, mixtures.shape[-1]))
+        .reshape(n_items, 3, -1, mixtures.shape[-1])
+        .transpose(1, 2),
+    }
+    for name, estimate in estimates.items():
+        gain = improvement(estimate)
+        row = {f"component {c}": float(gain[:, i].mean()) for i, c in enumerate("ZNE")}
+        row["all components"] = float(gain.mean())
+        boot = np.random.default_rng(0).integers(n_items, size=(1000, n_items))
+        row["all components ci95"] = np.percentile(gain.mean(1).numpy()[boot].mean(1), [2.5, 97.5]).tolist()
+        result["models"][name] = row
+        print(name, {k: (round(v, 2) if isinstance(v, float) else v) for k, v in row.items()}, flush=True)
+    # One order for the whole station, which is what the three-component model is trained for.
+    _, _, joint = metric(estimates[three].flatten(2), sources.flatten(2))
+    baseline = si_sdr(mixtures.flatten(1).unsqueeze(1).expand(-1, sources.shape[1], -1), sources.flatten(2)).mean(-1)
+    result["models"][three]["one order for the station"] = float((joint - baseline).mean())
+    print("one order for the station:", round(result["models"][three]["one order for the station"], 2), flush=True)
+    Path(f"/data/results/components_{task}.json").write_text(json.dumps(result, indent=1))
+    volume.commit()
+    return result
+
+
 @app.function(image=association_image, volumes={"/data": volume}, timeout=3 * 3600, cpu=16, memory=32768)
 def associate(
     task: str = "aftershock",
@@ -1410,7 +1483,7 @@ def injection(
     from scipy.signal import butter, sosfiltfilt
 
     sys.path.insert(0, "/repo/benchmark")
-    from overlap import PHASES, align_components, merge_picks
+    from overlap import PHASES, merge_picks, separate_windows
 
     from sedenoss import Separator
 
@@ -1486,14 +1559,11 @@ def injection(
         arms = {"as recorded": merge_picks(pick(data), tolerance)}
         begins = list(range(0, data.shape[1] - window + 1, hop))
         segments = np.stack([data[:, b : b + window] for b in begins]).astype(np.float32)  # [windows, 3, T]
-        flat = torch.from_numpy(segments.reshape(-1, window))
         for name, module in modules.items():
-            with torch.no_grad():
-                out = torch.cat([module(flat[i : i + 96].to(device)).float().cpu() for i in range(0, len(flat), 96)])
-            out = out.numpy().reshape(len(begins), 3, out.shape[1], window)
+            out = separate_windows(module, segments, rate, device)
             picks = []
             for w, begin in enumerate(begins):
-                estimate = align_components(out[w], rate)
+                estimate = out[w]
                 low = 0 if begin == 0 else window // 4
                 high = window if begin + window + hop > data.shape[1] else 3 * window // 4
                 for k in range(estimate.shape[1]):

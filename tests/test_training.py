@@ -82,3 +82,37 @@ def test_shipped_configs_parse(tmp_path):
 def test_plot_separation():
     figure = plot_separation(torch.randn(2, 300), torch.randn(2, 300), sampling_rate=30.0)
     assert len(figure.axes) == 4
+
+
+def test_three_component_training_step_and_inference(tmp_path):
+    import numpy as np
+    from torch.utils.data import DataLoader
+
+    from sedenoss.data import MixtureDataset
+
+    rng = np.random.default_rng(0)
+    traces = rng.normal(size=(8, 3, 300)).astype(np.float32)
+    dataset = MixtureDataset(traces, traces, mode="aftershock", n_sources=3, sampling_rate=100.0, seed=0)
+    module = Separator(
+        n_sources=3,
+        n_channels=3,
+        enc_dim=16,
+        feature_dim=16,
+        hidden_dim=8,
+        chunk_size=20,
+        loss="snr",
+        plot_every_n_epochs=0,
+    )
+    trainer = L.Trainer(
+        max_epochs=1,
+        limit_train_batches=2,
+        limit_val_batches=1,
+        logger=False,
+        enable_checkpointing=False,
+        enable_progress_bar=False,
+        accelerator="cpu",
+    )
+    trainer.fit(module, DataLoader(dataset, batch_size=4), DataLoader(dataset, batch_size=4))
+    assert "val/si_sdr_improvement" in trainer.callback_metrics
+    assert module.separate(torch.randn(3, 300)).shape == (3, 3, 300)
+    assert module.separate(torch.randn(2, 3, 300)).shape == (2, 3, 3, 300)

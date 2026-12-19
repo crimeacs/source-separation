@@ -164,3 +164,18 @@ def test_aftershock_mode_orders_levels_event_weaker_event_noise():
         assert 3 - 0.5 <= level[1] - level[2] <= 20 + 0.5
     with pytest.raises(ValueError, match="three sources"):
         MixtureDataset(signals, noise, mode="aftershock", n_sources=2)
+
+
+def test_three_component_traces_stay_together(tmp_path):
+    rng = np.random.default_rng(0)
+    np.save(tmp_path / "x.npy", rng.normal(size=(6, 3, 400)).astype(np.float32))
+    traces = load_traces(tmp_path / "x.npy", channel=None)
+    assert traces.shape == (6, 3, 400)
+    dataset = MixtureDataset(
+        traces, traces, mode="aftershock", n_sources=3, sampling_rate=100.0, max_delay=1.0, augment=True, seed=1
+    )
+    item = dataset[0]
+    assert item.shape == (3, 3, 400)
+    assert torch.isfinite(item).all()
+    assert float(item.sum(0).abs().max()) == pytest.approx(1.0, rel=1e-5)
+    assert torch.equal(item, dataset[0])

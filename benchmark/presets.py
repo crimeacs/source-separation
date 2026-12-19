@@ -126,6 +126,8 @@ SCALING = {
     "dprnn-3": dict(_DEEP, n_layers=3),
     "dprnn-12": dict(_DEEP, n_layers=12),
     "dprnn-wide": dict(_DEEP, enc_dim=256, feature_dim=256, hidden_dim=128),
+    # Three blocks, all three components of the station separated together.
+    "dprnn-3c": dict(_DEEP, n_layers=3, n_channels=3),
 }
 LADDER = {**LADDER, **SCALING}
 

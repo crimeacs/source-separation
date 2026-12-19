@@ -18,34 +18,40 @@ __all__ = ["DPRNNTasNet"]
 
 
 class Encoder(nn.Module):
-    """Learned analysis filterbank: ``[B, T] -> [B, N, L]`` with 50 % overlap."""
+    """Learned analysis filterbank: ``[B, components, T] -> [B, N, L]`` with 50 % overlap.
 
-    def __init__(self, window: int, n_filters: int):
+    All components of a station go through one set of filters, so a filter can respond to
+    how the ground moves in three dimensions and not only to one trace.
+    """
+
+    def __init__(self, window: int, n_filters: int, n_channels: int = 1):
         super().__init__()
-        self.conv = nn.Conv1d(1, n_filters, kernel_size=window, stride=max(window // 2, 1), bias=False)
+        self.conv = nn.Conv1d(n_channels, n_filters, kernel_size=window, stride=max(window // 2, 1), bias=False)
         self.activation = nn.Mish()
 
     def forward(self, mixture: Tensor) -> Tensor:
-        return self.activation(self.conv(mixture.unsqueeze(1)))
+        return self.activation(self.conv(mixture))
 
 
 class Decoder(nn.Module):
-    """Learned synthesis filterbank: masked ``[B, C, N, L] -> [B, C, T]`` by overlap-add."""
+    """Learned synthesis filterbank: masked ``[B, C, N, L] -> [B, C, components, T]`` by overlap-add."""
 
-    def __init__(self, window: int, n_filters: int):
+    def __init__(self, window: int, n_filters: int, n_channels: int = 1):
         super().__init__()
         self.window = window
+        self.n_channels = n_channels
         self.stride = max(window // 2, 1)
-        self.basis = nn.Linear(n_filters, window, bias=False)
+        self.basis = nn.Linear(n_filters, window * n_channels, bias=False)
 
     def forward(self, mixture_w: Tensor, masks: Tensor) -> Tensor:
         source_w = mixture_w.unsqueeze(1) * masks  # [B, C, N, L]
         batch, n_src, _, n_frames = source_w.shape
-        frames = self.basis(source_w.transpose(2, 3))  # [B, C, L, W]
-        frames = frames.reshape(batch * n_src, n_frames, self.window).transpose(1, 2)  # [B*C, W, L]
+        frames = self.basis(source_w.transpose(2, 3))  # [B, C, L, components * W]
+        frames = frames.reshape(batch * n_src, n_frames, self.n_channels, self.window)
+        frames = frames.permute(0, 2, 3, 1).reshape(-1, self.window, n_frames)  # [B*C*components, W, L]
         length = (n_frames - 1) * self.stride + self.window
         out = F.fold(frames, output_size=(1, length), kernel_size=(1, self.window), stride=(1, self.stride))
-        return out.reshape(batch, n_src, length)
+        return out.reshape(batch, n_src, self.n_channels, length)
 
 
 class _ProjectedRNN(nn.Module):
@@ -114,7 +120,7 @@ def overlap_add(chunks: Tensor, rest: int) -> Tensor:
 
 
 class DPRNNTasNet(nn.Module):
-    """Dual-path RNN TasNet for single-channel seismic source separation.
+    """Dual-path RNN TasNet for seismic source separation at one station.
 
     Args:
         n_sources: number of sources to estimate.
@@ -127,8 +133,13 @@ class DPRNNTasNet(nn.Module):
         rnn_type: ``"LSTM"``, ``"GRU"`` or ``"RNN"``.
         bidirectional: whether the inter-chunk RNN is bidirectional (non-causal).
         dropout: dropout on the RNN outputs.
+        n_channels: number of components of the station that are separated together.
+            With 1 the input is ``[B, T]`` and the output ``[B, n_sources, T]``. With more,
+            the input is ``[B, n_channels, T]`` and the output ``[B, n_sources, n_channels, T]``:
+            one mask per source is applied to a representation shared by all components, so
+            a source keeps the same position in the output on every component.
 
-    Input is ``[B, T]``; output is ``[B, n_sources, T]`` in the scale of the input.
+    The output is in the scale of the input.
     """
 
     def __init__(
@@ -143,6 +154,7 @@ class DPRNNTasNet(nn.Module):
         rnn_type: str = "LSTM",
         bidirectional: bool = True,
         dropout: float = 0.0,
+        n_channels: int = 1,
     ):
         super().__init__()
         if window < 2 or window % 2:
@@ -150,13 +162,14 @@ class DPRNNTasNet(nn.Module):
         if chunk_size < 2 or chunk_size % 2:
             raise ValueError(f"chunk_size must be an even number >= 2, got {chunk_size}")
         self.n_sources = n_sources
+        self.n_channels = n_channels
         self.enc_dim = enc_dim
         self.feature_dim = feature_dim
         self.chunk_size = chunk_size
         self.window = window
         self.stride = window // 2
 
-        self.encoder = Encoder(window, enc_dim)
+        self.encoder = Encoder(window, enc_dim, n_channels)
         self.enc_norm = nn.GroupNorm(1, enc_dim, eps=1e-8)
         self.bottleneck = nn.Conv1d(enc_dim, feature_dim, 1, bias=False)
         self.blocks = nn.ModuleList(
@@ -166,16 +179,21 @@ class DPRNNTasNet(nn.Module):
         self.out_tanh = nn.Sequential(nn.Conv1d(feature_dim, feature_dim, 1), nn.Tanh())
         self.out_gate = nn.Sequential(nn.Conv1d(feature_dim, feature_dim, 1), nn.Sigmoid())
         self.mask_conv = nn.Conv1d(feature_dim, enc_dim, 1, bias=False)
-        self.decoder = Decoder(window, enc_dim)
+        self.decoder = Decoder(window, enc_dim, n_channels)
 
     def forward(self, mixture: Tensor) -> Tensor:
-        if mixture.dim() != 2:
-            raise ValueError(f"expected input of shape [batch, time], got {tuple(mixture.shape)}")
-        batch, n_samples = mixture.shape
+        single = self.n_channels == 1 and mixture.dim() == 2
+        if single:
+            mixture = mixture.unsqueeze(1)
+        if mixture.dim() != 3 or mixture.shape[1] != self.n_channels:
+            expected = "[batch, time]" if self.n_channels == 1 else f"[batch, {self.n_channels}, time]"
+            raise ValueError(f"expected input of shape {expected}, got {tuple(mixture.shape)}")
+        batch, _, n_samples = mixture.shape
 
-        # Per-trace amplitude normalisation; undone at the output. Seismic
-        # amplitudes span many orders of magnitude, so the network never sees them.
-        scale = mixture.abs().amax(dim=1, keepdim=True).clamp_min(1e-12)
+        # One amplitude scale per station record, shared by its components so their ratios
+        # are kept; undone at the output. Seismic amplitudes span many orders of magnitude,
+        # so the network never sees them.
+        scale = mixture.abs().amax(dim=(1, 2), keepdim=True).clamp_min(1e-12)
         mixture = mixture / scale
 
         # Pad so the encoder frames tile the signal exactly, with a half-window
@@ -202,6 +220,6 @@ class DPRNNTasNet(nn.Module):
         temperature = score.flatten(1).std(dim=1).clamp_min(1e-8).view(batch, 1, 1, 1)
         masks = F.softmax(score / temperature, dim=1)
 
-        estimates = self.decoder(mixture_w, masks)  # [B, C, T + padding]
-        estimates = estimates[..., self.stride : self.stride + n_samples]
-        return estimates * scale.unsqueeze(1)
+        estimates = self.decoder(mixture_w, masks)  # [B, C, components, T + padding]
+        estimates = estimates[..., self.stride : self.stride + n_samples] * scale.unsqueeze(1)
+        return estimates.squeeze(2) if single else estimates
