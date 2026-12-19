@@ -211,7 +211,6 @@ def main() -> None:
     shocks = {path.name: load(str(path)) for path in sorted(Path(args.folder).iterdir()) if path.is_dir()}
     result = dict(detection=[], fits=[])
     for band in BANDS:
-        lines = magnitude_lines(shocks["m64"], band)
         betas = {}
         for arm in ARMS:
             pooled = [detection_data(stations, arm, band) for stations in shocks.values()]
@@ -240,6 +239,9 @@ def main() -> None:
                 flush=True,
             )
         for shock, stations in shocks.items():
+            # A mainshock without its own catalogued picks borrows the lines of the M6.4 (same stations).
+            own = all(len(s["calibration"]) >= 20 for s in stations.values())
+            lines = magnitude_lines(stations if own else shocks["m64"], band)
             for cutoff in [float(x) for x in args.cutoffs.split(",")]:
                 for arm in ARMS:
                     row = dict(mainshock=shock, band=band, cutoff=cutoff, arm=arm)

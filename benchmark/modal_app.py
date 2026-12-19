@@ -1033,7 +1033,13 @@ def sequence_station(
     return station
 
 
-MAINSHOCKS = {"m64": "2019-07-04T17:33:49", "m71": "2019-07-06T03:19:53"}
+MAINSHOCKS = {"m64": "2019-07-04T17:33:49", "m71": "2019-07-06T03:19:53", "em72": "2010-04-04T22:40:42"}
+# Catalogued picks used for the amplitude-magnitude line of every station: file, search box, hours.
+REFERENCES = {
+    "m64": ("picks_20190704T1733_61.xml", None, 0),
+    "em72": ("picks_elmayor_12h.xml", (31.4, 33.9, -117.2, -114.3), 12),
+}
+ELMAYOR_STATIONS = "DRE,WES,BTC,SWS,GLA,ERR,RXH,SAL,BOM,BOR,JEM,NSS2,BAR,SLB"
 
 
 @app.function(image=seisbench_image, volumes={"/data": volume}, gpu="L40S", timeout=6 * 3600, cpu=8, memory=32768)
@@ -1170,9 +1176,26 @@ def early_station(
     background = {name: data.reshape(3, -1, grid).std(axis=(0, 2)).tolist() for name, data in bands.items()}
     sigma0 = float(np.median([broad[:, i : i + 6000].std() for i in range(0, 120000, 6000)]))
 
-    reference = cache / "picks_20190704T1733_61.xml"
     calibration = []
-    if shock == "m64" and reference.exists():
+    name, box, span = REFERENCES.get(shock, ("", None, 0))
+    reference = cache / name
+    if name and box and not reference.exists():
+        import urllib.request
+
+        url = (
+            "https://service.scedc.caltech.edu/fdsnws/event/1/query?"
+            f"starttime={origin.strftime('%Y-%m-%dT%H:%M:%S')}"
+            f"&endtime={(origin + 3600 * span).strftime('%Y-%m-%dT%H:%M:%S')}"
+            f"&minlatitude={box[0]}&maxlatitude={box[1]}&minlongitude={box[2]}&maxlongitude={box[3]}"
+            "&minmagnitude=2.0&includearrivals=true&format=xml"
+        )
+        request = urllib.request.Request(url, headers={"User-Agent": "seismology-benchmark/1.0"})
+        with urllib.request.urlopen(request, timeout=900) as response:
+            body = response.read()
+        partial = cache / f"{name}.{station}.part"
+        partial.write_bytes(body)
+        partial.replace(reference)
+    if name and reference.exists():
         for event in obspy.read_events(str(reference)):
             magnitude = event.preferred_magnitude() or (event.magnitudes[0] if event.magnitudes else None)
             for pk in event.picks:
@@ -1252,10 +1275,10 @@ def early_station(
 
 
 @app.local_entrypoint()
-def early(stations: str = RIDGECREST_STATIONS, shocks: str = "m64,m71", model: str = "dprnn-3"):
+def early(stations: str = RIDGECREST_STATIONS, shocks: str = "m64,m71", model: str = "dprnn-3", tag: str = "v2"):
     """Both mainshocks at every station: ``modal run --detach benchmark/modal_app.py::early``."""
     jobs = [(station, shock, "aftershock", model) for shock in shocks.split(",") for station in stations.split(",")]
-    for outcome in early_station.starmap(jobs, return_exceptions=True):
+    for outcome in early_station.starmap(jobs, kwargs=dict(tag=tag), return_exceptions=True):
         print("done:", outcome, flush=True)
 
 

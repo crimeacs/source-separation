@@ -35,12 +35,14 @@ Python 3.10 or newer and PyTorch 2.2 or newer.
 import torch
 from sedenoss import Separator
 
-model = Separator.load_from_checkpoint("dprnn-3.ckpt", map_location="cpu")
+model = Separator.load_from_checkpoint("sedenoss-dprnn3-aftershock.ckpt", map_location="cpu")
 record = torch.randn(6000)            # 60 s of one channel at 100 Hz
 sources = model.separate(record)      # [n_sources, 6000]
 ```
 
-The weights of the headline model are attached to the v1.0.0 release. `SEDENOSS.ipynb` is a short
+The weights of the headline model are attached to the
+[v1.0.0 release](https://github.com/crimeacs/source-separation/releases/tag/v1.0.0): three outputs, in no
+fixed order (two earthquakes and the noise), trained on vertical channels at 100 Hz. `SEDENOSS.ipynb` is a short
 quickstart on the sample data in `sample_data/`.
 
 To train:

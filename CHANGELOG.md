@@ -5,7 +5,7 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [1.0.0] - unreleased
+## [1.0.0] - 2026-12-19
 
 The package was rewritten. The old code lived in `sedenoss/sedenoss/`; the new
 code lives in `src/sedenoss/`. File names below under "Fixed" refer to the old
