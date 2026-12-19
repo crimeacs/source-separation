@@ -1,0 +1,3718 @@
+{
+ "task": "aftershock",
+ "picker": "PhaseNet (stead, SeisBench)",
+ "threshold": 0.3,
+ "tolerance_s": 0.5,
+ "pairs": 150,
+ "models": {
+  "dprnn-3": {
+   "finished": true
+  },
+  "dprnn-deep": {
+   "finished": true
+  },
+  "ladder-2-snr": {
+   "finished": true
+  },
+  "tf": {
+   "finished": true
+  }
+ },
+ "note": "recall is over arrivals the picker finds when each event is alone",
+ "overall": {
+  "n_mixtures": 3000,
+  "alone": {
+   "false_picks_per_mixture": 0.23866666666666667,
+   "precision": 0.941579634464752,
+   "first event P": {
+    "pickable": 2960,
+    "recall": 1.0
+   },
+   "first event S": {
+    "pickable": 2820,
+    "recall": 1.0
+   },
+   "second event P": {
+    "pickable": 2956,
+    "recall": 1.0
+   },
+   "second event S": {
+    "pickable": 2804,
+    "recall": 1.0
+   }
+  },
+  "mixture": {
+   "false_picks_per_mixture": 0.11533333333333333,
+   "precision": 0.9522165446761497,
+   "first event P": {
+    "pickable": 2960,
+    "recall": 0.9932432432432432
+   },
+   "first event S": {
+    "pickable": 2820,
+    "recall": 0.924468085106383
+   },
+   "second event P": {
+    "pickable": 2956,
+    "recall": 0.10317997293640054
+   },
+   "second event S": {
+    "pickable": 2804,
+    "recall": 0.35770328102710414
+   }
+  },
+  "dprnn-3": {
+   "false_picks_per_mixture": 0.7526666666666667,
+   "precision": 0.7841506548131154,
+   "first event P": {
+    "pickable": 2960,
+    "recall": 0.9939189189189189
+   },
+   "first event S": {
+    "pickable": 2820,
+    "recall": 0.926595744680851
+   },
+   "second event P": {
+    "pickable": 2956,
+    "recall": 0.3382949932341001
+   },
+   "second event S": {
+    "pickable": 2804,
+    "recall": 0.5581312410841655
+   }
+  },
+  "dprnn-deep": {
+   "false_picks_per_mixture": 0.8293333333333334,
+   "precision": 0.7617770968977403,
+   "first event P": {
+    "pickable": 2960,
+    "recall": 0.9777027027027027
+   },
+   "first event S": {
+    "pickable": 2820,
+    "recall": 0.9258865248226951
+   },
+   "second event P": {
+    "pickable": 2956,
+    "recall": 0.2797699594046008
+   },
+   "second event S": {
+    "pickable": 2804,
+    "recall": 0.5463623395149786
+   }
+  },
+  "ladder-2-snr": {
+   "false_picks_per_mixture": 0.779,
+   "precision": 0.7767268558326168,
+   "first event P": {
+    "pickable": 2960,
+    "recall": 0.9918918918918919
+   },
+   "first event S": {
+    "pickable": 2820,
+    "recall": 0.9283687943262411
+   },
+   "second event P": {
+    "pickable": 2956,
+    "recall": 0.30006765899864685
+   },
+   "second event S": {
+    "pickable": 2804,
+    "recall": 0.5674037089871612
+   }
+  },
+  "tf": {
+   "false_picks_per_mixture": 1.1753333333333333,
+   "precision": 0.7107702403412353,
+   "first event P": {
+    "pickable": 2960,
+    "recall": 0.9766891891891892
+   },
+   "first event S": {
+    "pickable": 2820,
+    "recall": 0.9304964539007092
+   },
+   "second event P": {
+    "pickable": 2956,
+    "recall": 0.42523680649526385
+   },
+   "second event S": {
+    "pickable": 2804,
+    "recall": 0.6308844507845934
+   }
+  }
+ },
+ "by_spacing": {
+  "2 s": {
+   "n_mixtures": 600,
+   "alone": {
+    "false_picks_per_mixture": 0.17333333333333334,
+    "precision": 0.9568106312292359,
+    "first event P": {
+     "pickable": 592,
+     "recall": 1.0
+    },
+    "first event S": {
+     "pickable": 564,
+     "recall": 1.0
+    },
+    "second event P": {
+     "pickable": 588,
+     "recall": 1.0
+    },
+    "second event S": {
+     "pickable": 560,
+     "recall": 1.0
+    }
+   },
+   "mixture": {
+    "false_picks_per_mixture": 0.10833333333333334,
+    "precision": 0.9478330658105939,
+    "first event P": {
+     "pickable": 592,
+     "recall": 0.9898648648648649
+    },
+    "first event S": {
+     "pickable": 564,
+     "recall": 0.8102836879432624
+    },
+    "second event P": {
+     "pickable": 588,
+     "recall": 0.011904761904761904
+    },
+    "second event S": {
+     "pickable": 560,
+     "recall": 0.21428571428571427
+    }
+   },
+   "dprnn-3": {
+    "false_picks_per_mixture": 0.7466666666666667,
+    "precision": 0.7447293447293447,
+    "first event P": {
+     "pickable": 592,
+     "recall": 0.9915540540540541
+    },
+    "first event S": {
+     "pickable": 564,
+     "recall": 0.8351063829787234
+    },
+    "second event P": {
+     "pickable": 588,
+     "recall": 0.09693877551020408
+    },
+    "second event S": {
+     "pickable": 560,
+     "recall": 0.3142857142857143
+    }
+   },
+   "dprnn-deep": {
+    "false_picks_per_mixture": 0.7716666666666666,
+    "precision": 0.7312826465467208,
+    "first event P": {
+     "pickable": 592,
+     "recall": 0.9831081081081081
+    },
+    "first event S": {
+     "pickable": 564,
+     "recall": 0.8280141843971631
+    },
+    "second event P": {
+     "pickable": 588,
+     "recall": 0.05442176870748299
+    },
+    "second event S": {
+     "pickable": 560,
+     "recall": 0.2910714285714286
+    }
+   },
+   "ladder-2-snr": {
+    "false_picks_per_mixture": 0.8116666666666666,
+    "precision": 0.7243916242218449,
+    "first event P": {
+     "pickable": 592,
+     "recall": 0.981418918918919
+    },
+    "first event S": {
+     "pickable": 564,
+     "recall": 0.8226950354609929
+    },
+    "second event P": {
+     "pickable": 588,
+     "recall": 0.06462585034013606
+    },
+    "second event S": {
+     "pickable": 560,
+     "recall": 0.32857142857142857
+    }
+   },
+   "tf": {
+    "false_picks_per_mixture": 1.015,
+    "precision": 0.6985148514851485,
+    "first event P": {
+     "pickable": 592,
+     "recall": 0.9763513513513513
+    },
+    "first event S": {
+     "pickable": 564,
+     "recall": 0.8439716312056738
+    },
+    "second event P": {
+     "pickable": 588,
+     "recall": 0.16156462585034015
+    },
+    "second event S": {
+     "pickable": 560,
+     "recall": 0.42142857142857143
+    }
+   }
+  },
+  "5 s": {
+   "n_mixtures": 600,
+   "alone": {
+    "false_picks_per_mixture": 0.18,
+    "precision": 0.9553719008264463,
+    "first event P": {
+     "pickable": 592,
+     "recall": 1.0
+    },
+    "first event S": {
+     "pickable": 564,
+     "recall": 1.0
+    },
+    "second event P": {
+     "pickable": 592,
+     "recall": 1.0
+    },
+    "second event S": {
+     "pickable": 564,
+     "recall": 1.0
+    }
+   },
+   "mixture": {
+    "false_picks_per_mixture": 0.10333333333333333,
+    "precision": 0.9517133956386293,
+    "first event P": {
+     "pickable": 592,
+     "recall": 0.9780405405405406
+    },
+    "first event S": {
+     "pickable": 564,
+     "recall": 0.8652482269503546
+    },
+    "second event P": {
+     "pickable": 592,
+     "recall": 0.07939189189189189
+    },
+    "second event S": {
+     "pickable": 564,
+     "recall": 0.16843971631205673
+    }
+   },
+   "dprnn-3": {
+    "false_picks_per_mixture": 0.9,
+    "precision": 0.71875,
+    "first event P": {
+     "pickable": 592,
+     "recall": 0.9881756756756757
+    },
+    "first event S": {
+     "pickable": 564,
+     "recall": 0.875886524822695
+    },
+    "second event P": {
+     "pickable": 592,
+     "recall": 0.18243243243243243
+    },
+    "second event S": {
+     "pickable": 564,
+     "recall": 0.32092198581560283
+    }
+   },
+   "dprnn-deep": {
+    "false_picks_per_mixture": 0.9366666666666666,
+    "precision": 0.7034300791556729,
+    "first event P": {
+     "pickable": 592,
+     "recall": 0.972972972972973
+    },
+    "first event S": {
+     "pickable": 564,
+     "recall": 0.875886524822695
+    },
+    "second event P": {
+     "pickable": 592,
+     "recall": 0.11824324324324324
+    },
+    "second event S": {
+     "pickable": 564,
+     "recall": 0.31560283687943264
+    }
+   },
+   "ladder-2-snr": {
+    "false_picks_per_mixture": 0.9,
+    "precision": 0.7172774869109948,
+    "first event P": {
+     "pickable": 592,
+     "recall": 0.9898648648648649
+    },
+    "first event S": {
+     "pickable": 564,
+     "recall": 0.8812056737588653
+    },
+    "second event P": {
+     "pickable": 592,
+     "recall": 0.13682432432432431
+    },
+    "second event S": {
+     "pickable": 564,
+     "recall": 0.34574468085106386
+    }
+   },
+   "tf": {
+    "false_picks_per_mixture": 1.1616666666666666,
+    "precision": 0.6844726120416478,
+    "first event P": {
+     "pickable": 592,
+     "recall": 0.9712837837837838
+    },
+    "first event S": {
+     "pickable": 564,
+     "recall": 0.8723404255319149
+    },
+    "second event P": {
+     "pickable": 592,
+     "recall": 0.2956081081081081
+    },
+    "second event S": {
+     "pickable": 564,
+     "recall": 0.4432624113475177
+    }
+   }
+  },
+  "10 s": {
+   "n_mixtures": 600,
+   "alone": {
+    "false_picks_per_mixture": 0.17333333333333334,
+    "precision": 0.956953642384106,
+    "first event P": {
+     "pickable": 592,
+     "recall": 1.0
+    },
+    "first event S": {
+     "pickable": 564,
+     "recall": 1.0
+    },
+    "second event P": {
+     "pickable": 596,
+     "recall": 1.0
+    },
+    "second event S": {
+     "pickable": 560,
+     "recall": 1.0
+    }
+   },
+   "mixture": {
+    "false_picks_per_mixture": 0.11,
+    "precision": 0.9525862068965517,
+    "first event P": {
+     "pickable": 592,
+     "recall": 0.9983108108108109
+    },
+    "first event S": {
+     "pickable": 564,
+     "recall": 0.9556737588652482
+    },
+    "second event P": {
+     "pickable": 596,
+     "recall": 0.07718120805369127
+    },
+    "second event S": {
+     "pickable": 560,
+     "recall": 0.25357142857142856
+    }
+   },
+   "dprnn-3": {
+    "false_picks_per_mixture": 0.7683333333333333,
+    "precision": 0.7718951014349332,
+    "first event P": {
+     "pickable": 592,
+     "recall": 0.9983108108108109
+    },
+    "first event S": {
+     "pickable": 564,
+     "recall": 0.9450354609929078
+    },
+    "second event P": {
+     "pickable": 596,
+     "recall": 0.25671140939597314
+    },
+    "second event S": {
+     "pickable": 560,
+     "recall": 0.4732142857142857
+    }
+   },
+   "dprnn-deep": {
+    "false_picks_per_mixture": 0.8016666666666666,
+    "precision": 0.7582914572864321,
+    "first event P": {
+     "pickable": 592,
+     "recall": 0.9780405405405406
+    },
+    "first event S": {
+     "pickable": 564,
+     "recall": 0.9485815602836879
+    },
+    "second event P": {
+     "pickable": 596,
+     "recall": 0.19966442953020133
+    },
+    "second event S": {
+     "pickable": 560,
+     "recall": 0.4607142857142857
+    }
+   },
+   "ladder-2-snr": {
+    "false_picks_per_mixture": 0.7583333333333333,
+    "precision": 0.7750865051903114,
+    "first event P": {
+     "pickable": 592,
+     "recall": 0.9949324324324325
+    },
+    "first event S": {
+     "pickable": 564,
+     "recall": 0.9574468085106383
+    },
+    "second event P": {
+     "pickable": 596,
+     "recall": 0.23825503355704697
+    },
+    "second event S": {
+     "pickable": 560,
+     "recall": 0.4982142857142857
+    }
+   },
+   "tf": {
+    "false_picks_per_mixture": 1.1616666666666666,
+    "precision": 0.7078792958927075,
+    "first event P": {
+     "pickable": 592,
+     "recall": 0.9898648648648649
+    },
+    "first event S": {
+     "pickable": 564,
+     "recall": 0.9645390070921985
+    },
+    "second event P": {
+     "pickable": 596,
+     "recall": 0.37416107382550334
+    },
+    "second event S": {
+     "pickable": 560,
+     "recall": 0.5625
+    }
+   }
+  },
+  "20 s": {
+   "n_mixtures": 600,
+   "alone": {
+    "false_picks_per_mixture": 0.48,
+    "precision": 0.8892307692307693,
+    "first event P": {
+     "pickable": 592,
+     "recall": 1.0
+    },
+    "first event S": {
+     "pickable": 564,
+     "recall": 1.0
+    },
+    "second event P": {
+     "pickable": 592,
+     "recall": 1.0
+    },
+    "second event S": {
+     "pickable": 564,
+     "recall": 1.0
+    }
+   },
+   "mixture": {
+    "false_picks_per_mixture": 0.13,
+    "precision": 0.9521178637200737,
+    "first event P": {
+     "pickable": 592,
+     "recall": 1.0
+    },
+    "first event S": {
+     "pickable": 564,
+     "recall": 0.9911347517730497
+    },
+    "second event P": {
+     "pickable": 592,
+     "recall": 0.14020270270270271
+    },
+    "second event S": {
+     "pickable": 564,
+     "recall": 0.5567375886524822
+    }
+   },
+   "dprnn-3": {
+    "false_picks_per_mixture": 0.7033333333333334,
+    "precision": 0.8181818181818181,
+    "first event P": {
+     "pickable": 592,
+     "recall": 0.9983108108108109
+    },
+    "first event S": {
+     "pickable": 564,
+     "recall": 0.9804964539007093
+    },
+    "second event P": {
+     "pickable": 592,
+     "recall": 0.5016891891891891
+    },
+    "second event S": {
+     "pickable": 564,
+     "recall": 0.7819148936170213
+    }
+   },
+   "dprnn-deep": {
+    "false_picks_per_mixture": 0.8166666666666667,
+    "precision": 0.7909556313993173,
+    "first event P": {
+     "pickable": 592,
+     "recall": 0.9780405405405406
+    },
+    "first event S": {
+     "pickable": 564,
+     "recall": 0.9840425531914894
+    },
+    "second event P": {
+     "pickable": 592,
+     "recall": 0.42905405405405406
+    },
+    "second event S": {
+     "pickable": 564,
+     "recall": 0.7890070921985816
+    }
+   },
+   "ladder-2-snr": {
+    "false_picks_per_mixture": 0.7516666666666667,
+    "precision": 0.8062714776632303,
+    "first event P": {
+     "pickable": 592,
+     "recall": 0.9949324324324325
+    },
+    "first event S": {
+     "pickable": 564,
+     "recall": 0.9858156028368794
+    },
+    "second event P": {
+     "pickable": 592,
+     "recall": 0.4510135135135135
+    },
+    "second event S": {
+     "pickable": 564,
+     "recall": 0.7854609929078015
+    }
+   },
+   "tf": {
+    "false_picks_per_mixture": 1.2183333333333333,
+    "precision": 0.7316446402349486,
+    "first event P": {
+     "pickable": 592,
+     "recall": 0.9746621621621622
+    },
+    "first event S": {
+     "pickable": 564,
+     "recall": 0.9911347517730497
+    },
+    "second event P": {
+     "pickable": 592,
+     "recall": 0.6097972972972973
+    },
+    "second event S": {
+     "pickable": 564,
+     "recall": 0.8368794326241135
+    }
+   }
+  },
+  "30 s": {
+   "n_mixtures": 600,
+   "alone": {
+    "false_picks_per_mixture": 0.18666666666666668,
+    "precision": 0.9535655058043118,
+    "first event P": {
+     "pickable": 592,
+     "recall": 1.0
+    },
+    "first event S": {
+     "pickable": 564,
+     "recall": 1.0
+    },
+    "second event P": {
+     "pickable": 588,
+     "recall": 1.0
+    },
+    "second event S": {
+     "pickable": 556,
+     "recall": 1.0
+    }
+   },
+   "mixture": {
+    "false_picks_per_mixture": 0.125,
+    "precision": 0.9556213017751479,
+    "first event P": {
+     "pickable": 592,
+     "recall": 1.0
+    },
+    "first event S": {
+     "pickable": 564,
+     "recall": 1.0
+    },
+    "second event P": {
+     "pickable": 588,
+     "recall": 0.20748299319727892
+    },
+    "second event S": {
+     "pickable": 556,
+     "recall": 0.5971223021582733
+    }
+   },
+   "dprnn-3": {
+    "false_picks_per_mixture": 0.645,
+    "precision": 0.8416530278232406,
+    "first event P": {
+     "pickable": 592,
+     "recall": 0.9932432432432432
+    },
+    "first event S": {
+     "pickable": 564,
+     "recall": 0.9964539007092199
+    },
+    "second event P": {
+     "pickable": 588,
+     "recall": 0.6547619047619048
+    },
+    "second event S": {
+     "pickable": 556,
+     "recall": 0.9028776978417267
+    }
+   },
+   "dprnn-deep": {
+    "false_picks_per_mixture": 0.82,
+    "precision": 0.8025682182985554,
+    "first event P": {
+     "pickable": 592,
+     "recall": 0.9763513513513513
+    },
+    "first event S": {
+     "pickable": 564,
+     "recall": 0.9929078014184397
+    },
+    "second event P": {
+     "pickable": 588,
+     "recall": 0.5986394557823129
+    },
+    "second event S": {
+     "pickable": 556,
+     "recall": 0.8776978417266187
+    }
+   },
+   "ladder-2-snr": {
+    "false_picks_per_mixture": 0.6733333333333333,
+    "precision": 0.8343583435834359,
+    "first event P": {
+     "pickable": 592,
+     "recall": 0.9983108108108109
+    },
+    "first event S": {
+     "pickable": 564,
+     "recall": 0.9946808510638298
+    },
+    "second event P": {
+     "pickable": 588,
+     "recall": 0.6105442176870748
+    },
+    "second event S": {
+     "pickable": 556,
+     "recall": 0.8812949640287769
+    }
+   },
+   "tf": {
+    "false_picks_per_mixture": 1.32,
+    "precision": 0.7223001402524545,
+    "first event P": {
+     "pickable": 592,
+     "recall": 0.9712837837837838
+    },
+    "first event S": {
+     "pickable": 564,
+     "recall": 0.9804964539007093
+    },
+    "second event P": {
+     "pickable": 588,
+     "recall": 0.685374149659864
+    },
+    "second event S": {
+     "pickable": 556,
+     "recall": 0.8920863309352518
+    }
+   }
+  }
+ },
+ "by_ratio": {
+  "0 dB": {
+   "n_mixtures": 750,
+   "alone": {
+    "false_picks_per_mixture": 0.23866666666666667,
+    "precision": 0.941579634464752,
+    "first event P": {
+     "pickable": 740,
+     "recall": 1.0
+    },
+    "first event S": {
+     "pickable": 705,
+     "recall": 1.0
+    },
+    "second event P": {
+     "pickable": 739,
+     "recall": 1.0
+    },
+    "second event S": {
+     "pickable": 701,
+     "recall": 1.0
+    }
+   },
+   "mixture": {
+    "false_picks_per_mixture": 0.14933333333333335,
+    "precision": 0.9468942626837363,
+    "first event P": {
+     "pickable": 740,
+     "recall": 0.981081081081081
+    },
+    "first event S": {
+     "pickable": 705,
+     "recall": 0.8411347517730496
+    },
+    "second event P": {
+     "pickable": 739,
+     "recall": 0.2584573748308525
+    },
+    "second event S": {
+     "pickable": 701,
+     "recall": 0.6733238231098431
+    }
+   },
+   "dprnn-3": {
+    "false_picks_per_mixture": 0.7973333333333333,
+    "precision": 0.7889163430991881,
+    "first event P": {
+     "pickable": 740,
+     "recall": 0.9891891891891892
+    },
+    "first event S": {
+     "pickable": 705,
+     "recall": 0.8283687943262411
+    },
+    "second event P": {
+     "pickable": 739,
+     "recall": 0.5074424898511503
+    },
+    "second event S": {
+     "pickable": 701,
+     "recall": 0.7403708987161198
+    }
+   },
+   "dprnn-deep": {
+    "false_picks_per_mixture": 0.8786666666666667,
+    "precision": 0.7665603967410556,
+    "first event P": {
+     "pickable": 740,
+     "recall": 0.977027027027027
+    },
+    "first event S": {
+     "pickable": 705,
+     "recall": 0.8326241134751773
+    },
+    "second event P": {
+     "pickable": 739,
+     "recall": 0.4479025710419486
+    },
+    "second event S": {
+     "pickable": 701,
+     "recall": 0.7047075606276747
+    }
+   },
+   "ladder-2-snr": {
+    "false_picks_per_mixture": 0.7733333333333333,
+    "precision": 0.7929310960371296,
+    "first event P": {
+     "pickable": 740,
+     "recall": 0.9851351351351352
+    },
+    "first event S": {
+     "pickable": 705,
+     "recall": 0.8382978723404255
+    },
+    "second event P": {
+     "pickable": 739,
+     "recall": 0.4776725304465494
+    },
+    "second event S": {
+     "pickable": 701,
+     "recall": 0.7403708987161198
+    }
+   },
+   "tf": {
+    "false_picks_per_mixture": 1.2213333333333334,
+    "precision": 0.7118590751808744,
+    "first event P": {
+     "pickable": 740,
+     "recall": 0.9608108108108108
+    },
+    "first event S": {
+     "pickable": 705,
+     "recall": 0.8524822695035461
+    },
+    "second event P": {
+     "pickable": 739,
+     "recall": 0.550744248985115
+    },
+    "second event S": {
+     "pickable": 701,
+     "recall": 0.7375178316690443
+    }
+   }
+  },
+  "-6 dB": {
+   "n_mixtures": 750,
+   "alone": {
+    "false_picks_per_mixture": 0.23866666666666667,
+    "precision": 0.941579634464752,
+    "first event P": {
+     "pickable": 740,
+     "recall": 1.0
+    },
+    "first event S": {
+     "pickable": 705,
+     "recall": 1.0
+    },
+    "second event P": {
+     "pickable": 739,
+     "recall": 1.0
+    },
+    "second event S": {
+     "pickable": 701,
+     "recall": 1.0
+    }
+   },
+   "mixture": {
+    "false_picks_per_mixture": 0.12,
+    "precision": 0.952076677316294,
+    "first event P": {
+     "pickable": 740,
+     "recall": 0.9945945945945946
+    },
+    "first event S": {
+     "pickable": 705,
+     "recall": 0.9120567375886525
+    },
+    "second event P": {
+     "pickable": 739,
+     "recall": 0.10690121786197564
+    },
+    "second event S": {
+     "pickable": 701,
+     "recall": 0.456490727532097
+    }
+   },
+   "dprnn-3": {
+    "false_picks_per_mixture": 0.76,
+    "precision": 0.7903641044501655,
+    "first event P": {
+     "pickable": 740,
+     "recall": 0.9945945945945946
+    },
+    "first event S": {
+     "pickable": 705,
+     "recall": 0.9304964539007092
+    },
+    "second event P": {
+     "pickable": 739,
+     "recall": 0.4059539918809202
+    },
+    "second event S": {
+     "pickable": 701,
+     "recall": 0.6162624821683309
+    }
+   },
+   "dprnn-deep": {
+    "false_picks_per_mixture": 0.8373333333333334,
+    "precision": 0.7686924493554328,
+    "first event P": {
+     "pickable": 740,
+     "recall": 0.9878378378378379
+    },
+    "first event S": {
+     "pickable": 705,
+     "recall": 0.9134751773049645
+    },
+    "second event P": {
+     "pickable": 739,
+     "recall": 0.33288227334235454
+    },
+    "second event S": {
+     "pickable": 701,
+     "recall": 0.6333808844507846
+    }
+   },
+   "ladder-2-snr": {
+    "false_picks_per_mixture": 0.7853333333333333,
+    "precision": 0.7826568265682656,
+    "first event P": {
+     "pickable": 740,
+     "recall": 0.9932432432432432
+    },
+    "first event S": {
+     "pickable": 705,
+     "recall": 0.9177304964539007
+    },
+    "second event P": {
+     "pickable": 739,
+     "recall": 0.34776725304465494
+    },
+    "second event S": {
+     "pickable": 701,
+     "recall": 0.651925820256776
+    }
+   },
+   "tf": {
+    "false_picks_per_mixture": 1.1013333333333333,
+    "precision": 0.7338059941991621,
+    "first event P": {
+     "pickable": 740,
+     "recall": 0.981081081081081
+    },
+    "first event S": {
+     "pickable": 705,
+     "recall": 0.9290780141843972
+    },
+    "second event P": {
+     "pickable": 739,
+     "recall": 0.4952638700947226
+    },
+    "second event S": {
+     "pickable": 701,
+     "recall": 0.7075606276747504
+    }
+   }
+  },
+  "-12 dB": {
+   "n_mixtures": 750,
+   "alone": {
+    "false_picks_per_mixture": 0.23866666666666667,
+    "precision": 0.941579634464752,
+    "first event P": {
+     "pickable": 740,
+     "recall": 1.0
+    },
+    "first event S": {
+     "pickable": 705,
+     "recall": 1.0
+    },
+    "second event P": {
+     "pickable": 739,
+     "recall": 1.0
+    },
+    "second event S": {
+     "pickable": 701,
+     "recall": 1.0
+    }
+   },
+   "mixture": {
+    "false_picks_per_mixture": 0.10666666666666667,
+    "precision": 0.9529964747356052,
+    "first event P": {
+     "pickable": 740,
+     "recall": 0.9972972972972973
+    },
+    "first event S": {
+     "pickable": 705,
+     "recall": 0.9588652482269504
+    },
+    "second event P": {
+     "pickable": 739,
+     "recall": 0.037889039242219216
+    },
+    "second event S": {
+     "pickable": 701,
+     "recall": 0.24251069900142652
+    }
+   },
+   "dprnn-3": {
+    "false_picks_per_mixture": 0.7213333333333334,
+    "precision": 0.7887543928153065,
+    "first event P": {
+     "pickable": 740,
+     "recall": 0.995945945945946
+    },
+    "first event S": {
+     "pickable": 705,
+     "recall": 0.9645390070921985
+    },
+    "second event P": {
+     "pickable": 739,
+     "recall": 0.2855209742895805
+    },
+    "second event S": {
+     "pickable": 701,
+     "recall": 0.5320970042796006
+    }
+   },
+   "dprnn-deep": {
+    "false_picks_per_mixture": 0.808,
+    "precision": 0.7654798761609907,
+    "first event P": {
+     "pickable": 740,
+     "recall": 0.9743243243243244
+    },
+    "first event S": {
+     "pickable": 705,
+     "recall": 0.9673758865248226
+    },
+    "second event P": {
+     "pickable": 739,
+     "recall": 0.23410013531799728
+    },
+    "second event S": {
+     "pickable": 701,
+     "recall": 0.5392296718972895
+    }
+   },
+   "ladder-2-snr": {
+    "false_picks_per_mixture": 0.76,
+    "precision": 0.7788983708301008,
+    "first event P": {
+     "pickable": 740,
+     "recall": 0.9986486486486487
+    },
+    "first event S": {
+     "pickable": 705,
+     "recall": 0.9687943262411347
+    },
+    "second event P": {
+     "pickable": 739,
+     "recall": 0.2476319350473613
+    },
+    "second event S": {
+     "pickable": 701,
+     "recall": 0.5392296718972895
+    }
+   },
+   "tf": {
+    "false_picks_per_mixture": 1.156,
+    "precision": 0.7137669197755034,
+    "first event P": {
+     "pickable": 740,
+     "recall": 0.9824324324324324
+    },
+    "first event S": {
+     "pickable": 705,
+     "recall": 0.9617021276595744
+    },
+    "second event P": {
+     "pickable": 739,
+     "recall": 0.38836265223274696
+    },
+    "second event S": {
+     "pickable": 701,
+     "recall": 0.6219686162624821
+    }
+   }
+  },
+  "-20 dB": {
+   "n_mixtures": 750,
+   "alone": {
+    "false_picks_per_mixture": 0.23866666666666667,
+    "precision": 0.941579634464752,
+    "first event P": {
+     "pickable": 740,
+     "recall": 1.0
+    },
+    "first event S": {
+     "pickable": 705,
+     "recall": 1.0
+    },
+    "second event P": {
+     "pickable": 739,
+     "recall": 1.0
+    },
+    "second event S": {
+     "pickable": 701,
+     "recall": 1.0
+    }
+   },
+   "mixture": {
+    "false_picks_per_mixture": 0.08533333333333333,
+    "precision": 0.9587628865979382,
+    "first event P": {
+     "pickable": 740,
+     "recall": 1.0
+    },
+    "first event S": {
+     "pickable": 705,
+     "recall": 0.9858156028368794
+    },
+    "second event P": {
+     "pickable": 739,
+     "recall": 0.009472259810554804
+    },
+    "second event S": {
+     "pickable": 701,
+     "recall": 0.05848787446504993
+    }
+   },
+   "dprnn-3": {
+    "false_picks_per_mixture": 0.732,
+    "precision": 0.76618398637138,
+    "first event P": {
+     "pickable": 740,
+     "recall": 0.995945945945946
+    },
+    "first event S": {
+     "pickable": 705,
+     "recall": 0.9829787234042553
+    },
+    "second event P": {
+     "pickable": 739,
+     "recall": 0.15426251691474965
+    },
+    "second event S": {
+     "pickable": 701,
+     "recall": 0.3437945791726106
+    }
+   },
+   "dprnn-deep": {
+    "false_picks_per_mixture": 0.7933333333333333,
+    "precision": 0.743755383290267,
+    "first event P": {
+     "pickable": 740,
+     "recall": 0.9716216216216216
+    },
+    "first event S": {
+     "pickable": 705,
+     "recall": 0.9900709219858156
+    },
+    "second event P": {
+     "pickable": 739,
+     "recall": 0.10419485791610285
+    },
+    "second event S": {
+     "pickable": 701,
+     "recall": 0.30813124108416545
+    }
+   },
+   "ladder-2-snr": {
+    "false_picks_per_mixture": 0.7973333333333333,
+    "precision": 0.7485281749369218,
+    "first event P": {
+     "pickable": 740,
+     "recall": 0.9905405405405405
+    },
+    "first event S": {
+     "pickable": 705,
+     "recall": 0.9886524822695035
+    },
+    "second event P": {
+     "pickable": 739,
+     "recall": 0.12719891745602166
+    },
+    "second event S": {
+     "pickable": 701,
+     "recall": 0.33808844507845937
+    }
+   },
+   "tf": {
+    "false_picks_per_mixture": 1.2226666666666666,
+    "precision": 0.6815972222222222,
+    "first event P": {
+     "pickable": 740,
+     "recall": 0.9824324324324324
+    },
+    "first event S": {
+     "pickable": 705,
+     "recall": 0.9787234042553191
+    },
+    "second event P": {
+     "pickable": 739,
+     "recall": 0.2665764546684709
+    },
+    "second event S": {
+     "pickable": 701,
+     "recall": 0.456490727532097
+    }
+   }
+  }
+ },
+ "by_condition": {
+  "2 s, 0 dB": {
+   "n_mixtures": 150,
+   "alone": {
+    "false_picks_per_mixture": 0.17333333333333334,
+    "precision": 0.9568106312292359,
+    "first event P": {
+     "pickable": 148,
+     "recall": 1.0
+    },
+    "first event S": {
+     "pickable": 141,
+     "recall": 1.0
+    },
+    "second event P": {
+     "pickable": 147,
+     "recall": 1.0
+    },
+    "second event S": {
+     "pickable": 140,
+     "recall": 1.0
+    }
+   },
+   "mixture": {
+    "false_picks_per_mixture": 0.10666666666666667,
+    "precision": 0.9506172839506173,
+    "first event P": {
+     "pickable": 148,
+     "recall": 0.972972972972973
+    },
+    "first event S": {
+     "pickable": 141,
+     "recall": 0.6170212765957447
+    },
+    "second event P": {
+     "pickable": 147,
+     "recall": 0.04081632653061224
+    },
+    "second event S": {
+     "pickable": 140,
+     "recall": 0.4714285714285714
+    }
+   },
+   "dprnn-3": {
+    "false_picks_per_mixture": 0.7666666666666667,
+    "precision": 0.7433035714285714,
+    "first event P": {
+     "pickable": 148,
+     "recall": 0.9797297297297297
+    },
+    "first event S": {
+     "pickable": 141,
+     "recall": 0.6453900709219859
+    },
+    "second event P": {
+     "pickable": 147,
+     "recall": 0.1564625850340136
+    },
+    "second event S": {
+     "pickable": 140,
+     "recall": 0.4928571428571429
+    }
+   },
+   "dprnn-deep": {
+    "false_picks_per_mixture": 0.8733333333333333,
+    "precision": 0.711453744493392,
+    "first event P": {
+     "pickable": 148,
+     "recall": 0.9864864864864865
+    },
+    "first event S": {
+     "pickable": 141,
+     "recall": 0.6382978723404256
+    },
+    "second event P": {
+     "pickable": 147,
+     "recall": 0.12244897959183673
+    },
+    "second event S": {
+     "pickable": 140,
+     "recall": 0.45714285714285713
+    }
+   },
+   "ladder-2-snr": {
+    "false_picks_per_mixture": 0.7866666666666666,
+    "precision": 0.7330316742081449,
+    "first event P": {
+     "pickable": 148,
+     "recall": 0.9662162162162162
+    },
+    "first event S": {
+     "pickable": 141,
+     "recall": 0.624113475177305
+    },
+    "second event P": {
+     "pickable": 147,
+     "recall": 0.11564625850340136
+    },
+    "second event S": {
+     "pickable": 140,
+     "recall": 0.5071428571428571
+    }
+   },
+   "tf": {
+    "false_picks_per_mixture": 0.98,
+    "precision": 0.6975308641975309,
+    "first event P": {
+     "pickable": 148,
+     "recall": 0.9459459459459459
+    },
+    "first event S": {
+     "pickable": 141,
+     "recall": 0.6453900709219859
+    },
+    "second event P": {
+     "pickable": 147,
+     "recall": 0.19047619047619047
+    },
+    "second event S": {
+     "pickable": 140,
+     "recall": 0.5285714285714286
+    }
+   }
+  },
+  "2 s, -6 dB": {
+   "n_mixtures": 150,
+   "alone": {
+    "false_picks_per_mixture": 0.17333333333333334,
+    "precision": 0.9568106312292359,
+    "first event P": {
+     "pickable": 148,
+     "recall": 1.0
+    },
+    "first event S": {
+     "pickable": 141,
+     "recall": 1.0
+    },
+    "second event P": {
+     "pickable": 147,
+     "recall": 1.0
+    },
+    "second event S": {
+     "pickable": 140,
+     "recall": 1.0
+    }
+   },
+   "mixture": {
+    "false_picks_per_mixture": 0.12,
+    "precision": 0.9430379746835443,
+    "first event P": {
+     "pickable": 148,
+     "recall": 0.9932432432432432
+    },
+    "first event S": {
+     "pickable": 141,
+     "recall": 0.7801418439716312
+    },
+    "second event P": {
+     "pickable": 147,
+     "recall": 0.006802721088435374
+    },
+    "second event S": {
+     "pickable": 140,
+     "recall": 0.2571428571428571
+    }
+   },
+   "dprnn-3": {
+    "false_picks_per_mixture": 0.7933333333333333,
+    "precision": 0.7384615384615385,
+    "first event P": {
+     "pickable": 148,
+     "recall": 0.9932432432432432
+    },
+    "first event S": {
+     "pickable": 141,
+     "recall": 0.8226950354609929
+    },
+    "second event P": {
+     "pickable": 147,
+     "recall": 0.1292517006802721
+    },
+    "second event S": {
+     "pickable": 140,
+     "recall": 0.34285714285714286
+    }
+   },
+   "dprnn-deep": {
+    "false_picks_per_mixture": 0.7533333333333333,
+    "precision": 0.7384259259259259,
+    "first event P": {
+     "pickable": 148,
+     "recall": 0.9932432432432432
+    },
+    "first event S": {
+     "pickable": 141,
+     "recall": 0.7801418439716312
+    },
+    "second event P": {
+     "pickable": 147,
+     "recall": 0.04081632653061224
+    },
+    "second event S": {
+     "pickable": 140,
+     "recall": 0.37142857142857144
+    }
+   },
+   "ladder-2-snr": {
+    "false_picks_per_mixture": 0.8866666666666667,
+    "precision": 0.7121212121212122,
+    "first event P": {
+     "pickable": 148,
+     "recall": 0.9797297297297297
+    },
+    "first event S": {
+     "pickable": 141,
+     "recall": 0.7872340425531915
+    },
+    "second event P": {
+     "pickable": 147,
+     "recall": 0.06802721088435375
+    },
+    "second event S": {
+     "pickable": 140,
+     "recall": 0.4142857142857143
+    }
+   },
+   "tf": {
+    "false_picks_per_mixture": 0.9466666666666667,
+    "precision": 0.7165668662674651,
+    "first event P": {
+     "pickable": 148,
+     "recall": 0.9797297297297297
+    },
+    "first event S": {
+     "pickable": 141,
+     "recall": 0.8368794326241135
+    },
+    "second event P": {
+     "pickable": 147,
+     "recall": 0.14965986394557823
+    },
+    "second event S": {
+     "pickable": 140,
+     "recall": 0.4714285714285714
+    }
+   }
+  },
+  "2 s, -12 dB": {
+   "n_mixtures": 150,
+   "alone": {
+    "false_picks_per_mixture": 0.17333333333333334,
+    "precision": 0.9568106312292359,
+    "first event P": {
+     "pickable": 148,
+     "recall": 1.0
+    },
+    "first event S": {
+     "pickable": 141,
+     "recall": 1.0
+    },
+    "second event P": {
+     "pickable": 147,
+     "recall": 1.0
+    },
+    "second event S": {
+     "pickable": 140,
+     "recall": 1.0
+    }
+   },
+   "mixture": {
+    "false_picks_per_mixture": 0.12,
+    "precision": 0.940983606557377,
+    "first event P": {
+     "pickable": 148,
+     "recall": 0.9932432432432432
+    },
+    "first event S": {
+     "pickable": 141,
+     "recall": 0.8794326241134752
+    },
+    "second event P": {
+     "pickable": 147,
+     "recall": 0.0
+    },
+    "second event S": {
+     "pickable": 140,
+     "recall": 0.1
+    }
+   },
+   "dprnn-3": {
+    "false_picks_per_mixture": 0.72,
+    "precision": 0.7528604118993135,
+    "first event P": {
+     "pickable": 148,
+     "recall": 0.9932432432432432
+    },
+    "first event S": {
+     "pickable": 141,
+     "recall": 0.8936170212765957
+    },
+    "second event P": {
+     "pickable": 147,
+     "recall": 0.06802721088435375
+    },
+    "second event S": {
+     "pickable": 140,
+     "recall": 0.3
+    }
+   },
+   "dprnn-deep": {
+    "false_picks_per_mixture": 0.6933333333333334,
+    "precision": 0.7535545023696683,
+    "first event P": {
+     "pickable": 148,
+     "recall": 0.9797297297297297
+    },
+    "first event S": {
+     "pickable": 141,
+     "recall": 0.9078014184397163
+    },
+    "second event P": {
+     "pickable": 147,
+     "recall": 0.047619047619047616
+    },
+    "second event S": {
+     "pickable": 140,
+     "recall": 0.24285714285714285
+    }
+   },
+   "ladder-2-snr": {
+    "false_picks_per_mixture": 0.78,
+    "precision": 0.7328767123287672,
+    "first event P": {
+     "pickable": 148,
+     "recall": 0.9932432432432432
+    },
+    "first event S": {
+     "pickable": 141,
+     "recall": 0.9078014184397163
+    },
+    "second event P": {
+     "pickable": 147,
+     "recall": 0.04081632653061224
+    },
+    "second event S": {
+     "pickable": 140,
+     "recall": 0.2714285714285714
+    }
+   },
+   "tf": {
+    "false_picks_per_mixture": 1.0333333333333334,
+    "precision": 0.7007722007722008,
+    "first event P": {
+     "pickable": 148,
+     "recall": 0.9932432432432432
+    },
+    "first event S": {
+     "pickable": 141,
+     "recall": 0.9078014184397163
+    },
+    "second event P": {
+     "pickable": 147,
+     "recall": 0.17687074829931973
+    },
+    "second event S": {
+     "pickable": 140,
+     "recall": 0.39285714285714285
+    }
+   }
+  },
+  "2 s, -20 dB": {
+   "n_mixtures": 150,
+   "alone": {
+    "false_picks_per_mixture": 0.17333333333333334,
+    "precision": 0.9568106312292359,
+    "first event P": {
+     "pickable": 148,
+     "recall": 1.0
+    },
+    "first event S": {
+     "pickable": 141,
+     "recall": 1.0
+    },
+    "second event P": {
+     "pickable": 147,
+     "recall": 1.0
+    },
+    "second event S": {
+     "pickable": 140,
+     "recall": 1.0
+    }
+   },
+   "mixture": {
+    "false_picks_per_mixture": 0.08666666666666667,
+    "precision": 0.9568106312292359,
+    "first event P": {
+     "pickable": 148,
+     "recall": 1.0
+    },
+    "first event S": {
+     "pickable": 141,
+     "recall": 0.9645390070921985
+    },
+    "second event P": {
+     "pickable": 147,
+     "recall": 0.0
+    },
+    "second event S": {
+     "pickable": 140,
+     "recall": 0.02857142857142857
+    }
+   },
+   "dprnn-3": {
+    "false_picks_per_mixture": 0.7066666666666667,
+    "precision": 0.744578313253012,
+    "first event P": {
+     "pickable": 148,
+     "recall": 1.0
+    },
+    "first event S": {
+     "pickable": 141,
+     "recall": 0.9787234042553191
+    },
+    "second event P": {
+     "pickable": 147,
+     "recall": 0.034013605442176874
+    },
+    "second event S": {
+     "pickable": 140,
+     "recall": 0.12142857142857143
+    }
+   },
+   "dprnn-deep": {
+    "false_picks_per_mixture": 0.7666666666666667,
+    "precision": 0.7228915662650602,
+    "first event P": {
+     "pickable": 148,
+     "recall": 0.972972972972973
+    },
+    "first event S": {
+     "pickable": 141,
+     "recall": 0.9858156028368794
+    },
+    "second event P": {
+     "pickable": 147,
+     "recall": 0.006802721088435374
+    },
+    "second event S": {
+     "pickable": 140,
+     "recall": 0.09285714285714286
+    }
+   },
+   "ladder-2-snr": {
+    "false_picks_per_mixture": 0.7933333333333333,
+    "precision": 0.72,
+    "first event P": {
+     "pickable": 148,
+     "recall": 0.9864864864864865
+    },
+    "first event S": {
+     "pickable": 141,
+     "recall": 0.9716312056737588
+    },
+    "second event P": {
+     "pickable": 147,
+     "recall": 0.034013605442176874
+    },
+    "second event S": {
+     "pickable": 140,
+     "recall": 0.12142857142857143
+    }
+   },
+   "tf": {
+    "false_picks_per_mixture": 1.1,
+    "precision": 0.6796116504854368,
+    "first event P": {
+     "pickable": 148,
+     "recall": 0.9864864864864865
+    },
+    "first event S": {
+     "pickable": 141,
+     "recall": 0.9858156028368794
+    },
+    "second event P": {
+     "pickable": 147,
+     "recall": 0.1292517006802721
+    },
+    "second event S": {
+     "pickable": 140,
+     "recall": 0.29285714285714287
+    }
+   }
+  },
+  "5 s, 0 dB": {
+   "n_mixtures": 150,
+   "alone": {
+    "false_picks_per_mixture": 0.18,
+    "precision": 0.9553719008264463,
+    "first event P": {
+     "pickable": 148,
+     "recall": 1.0
+    },
+    "first event S": {
+     "pickable": 141,
+     "recall": 1.0
+    },
+    "second event P": {
+     "pickable": 148,
+     "recall": 1.0
+    },
+    "second event S": {
+     "pickable": 141,
+     "recall": 1.0
+    }
+   },
+   "mixture": {
+    "false_picks_per_mixture": 0.14,
+    "precision": 0.940677966101695,
+    "first event P": {
+     "pickable": 148,
+     "recall": 0.9391891891891891
+    },
+    "first event S": {
+     "pickable": 141,
+     "recall": 0.723404255319149
+    },
+    "second event P": {
+     "pickable": 148,
+     "recall": 0.1891891891891892
+    },
+    "second event S": {
+     "pickable": 141,
+     "recall": 0.4326241134751773
+    }
+   },
+   "dprnn-3": {
+    "false_picks_per_mixture": 1.0333333333333334,
+    "precision": 0.7030651340996168,
+    "first event P": {
+     "pickable": 148,
+     "recall": 0.972972972972973
+    },
+    "first event S": {
+     "pickable": 141,
+     "recall": 0.7021276595744681
+    },
+    "second event P": {
+     "pickable": 148,
+     "recall": 0.3108108108108108
+    },
+    "second event S": {
+     "pickable": 141,
+     "recall": 0.5319148936170213
+    }
+   },
+   "dprnn-deep": {
+    "false_picks_per_mixture": 1.1066666666666667,
+    "precision": 0.6807692307692308,
+    "first event P": {
+     "pickable": 148,
+     "recall": 0.9662162162162162
+    },
+    "first event S": {
+     "pickable": 141,
+     "recall": 0.7375886524822695
+    },
+    "second event P": {
+     "pickable": 148,
+     "recall": 0.23648648648648649
+    },
+    "second event S": {
+     "pickable": 141,
+     "recall": 0.48226950354609927
+    }
+   },
+   "ladder-2-snr": {
+    "false_picks_per_mixture": 1.0333333333333334,
+    "precision": 0.6990291262135923,
+    "first event P": {
+     "pickable": 148,
+     "recall": 0.972972972972973
+    },
+    "first event S": {
+     "pickable": 141,
+     "recall": 0.723404255319149
+    },
+    "second event P": {
+     "pickable": 148,
+     "recall": 0.25675675675675674
+    },
+    "second event S": {
+     "pickable": 141,
+     "recall": 0.524822695035461
+    }
+   },
+   "tf": {
+    "false_picks_per_mixture": 1.3266666666666667,
+    "precision": 0.6508771929824562,
+    "first event P": {
+     "pickable": 148,
+     "recall": 0.9391891891891891
+    },
+    "first event S": {
+     "pickable": 141,
+     "recall": 0.7375886524822695
+    },
+    "second event P": {
+     "pickable": 148,
+     "recall": 0.35135135135135137
+    },
+    "second event S": {
+     "pickable": 141,
+     "recall": 0.524822695035461
+    }
+   }
+  },
+  "5 s, -6 dB": {
+   "n_mixtures": 150,
+   "alone": {
+    "false_picks_per_mixture": 0.18,
+    "precision": 0.9553719008264463,
+    "first event P": {
+     "pickable": 148,
+     "recall": 1.0
+    },
+    "first event S": {
+     "pickable": 141,
+     "recall": 1.0
+    },
+    "second event P": {
+     "pickable": 148,
+     "recall": 1.0
+    },
+    "second event S": {
+     "pickable": 141,
+     "recall": 1.0
+    }
+   },
+   "mixture": {
+    "false_picks_per_mixture": 0.1,
+    "precision": 0.9532710280373832,
+    "first event P": {
+     "pickable": 148,
+     "recall": 0.9797297297297297
+    },
+    "first event S": {
+     "pickable": 141,
+     "recall": 0.8368794326241135
+    },
+    "second event P": {
+     "pickable": 148,
+     "recall": 0.10810810810810811
+    },
+    "second event S": {
+     "pickable": 141,
+     "recall": 0.1702127659574468
+    }
+   },
+   "dprnn-3": {
+    "false_picks_per_mixture": 0.9333333333333333,
+    "precision": 0.7171717171717171,
+    "first event P": {
+     "pickable": 148,
+     "recall": 0.9864864864864865
+    },
+    "first event S": {
+     "pickable": 141,
+     "recall": 0.8865248226950354
+    },
+    "second event P": {
+     "pickable": 148,
+     "recall": 0.21621621621621623
+    },
+    "second event S": {
+     "pickable": 141,
+     "recall": 0.3546099290780142
+    }
+   },
+   "dprnn-deep": {
+    "false_picks_per_mixture": 0.9666666666666667,
+    "precision": 0.7034764826175869,
+    "first event P": {
+     "pickable": 148,
+     "recall": 0.9932432432432432
+    },
+    "first event S": {
+     "pickable": 141,
+     "recall": 0.851063829787234
+    },
+    "second event P": {
+     "pickable": 148,
+     "recall": 0.1554054054054054
+    },
+    "second event S": {
+     "pickable": 141,
+     "recall": 0.3617021276595745
+    }
+   },
+   "ladder-2-snr": {
+    "false_picks_per_mixture": 0.92,
+    "precision": 0.7166324435318275,
+    "first event P": {
+     "pickable": 148,
+     "recall": 0.9932432432432432
+    },
+    "first event S": {
+     "pickable": 141,
+     "recall": 0.8794326241134752
+    },
+    "second event P": {
+     "pickable": 148,
+     "recall": 0.1554054054054054
+    },
+    "second event S": {
+     "pickable": 141,
+     "recall": 0.3829787234042553
+    }
+   },
+   "tf": {
+    "false_picks_per_mixture": 1.1133333333333333,
+    "precision": 0.704424778761062,
+    "first event P": {
+     "pickable": 148,
+     "recall": 0.972972972972973
+    },
+    "first event S": {
+     "pickable": 141,
+     "recall": 0.851063829787234
+    },
+    "second event P": {
+     "pickable": 148,
+     "recall": 0.3716216216216216
+    },
+    "second event S": {
+     "pickable": 141,
+     "recall": 0.5177304964539007
+    }
+   }
+  },
+  "5 s, -12 dB": {
+   "n_mixtures": 150,
+   "alone": {
+    "false_picks_per_mixture": 0.18,
+    "precision": 0.9553719008264463,
+    "first event P": {
+     "pickable": 148,
+     "recall": 1.0
+    },
+    "first event S": {
+     "pickable": 141,
+     "recall": 1.0
+    },
+    "second event P": {
+     "pickable": 148,
+     "recall": 1.0
+    },
+    "second event S": {
+     "pickable": 141,
+     "recall": 1.0
+    }
+   },
+   "mixture": {
+    "false_picks_per_mixture": 0.09333333333333334,
+    "precision": 0.9545454545454546,
+    "first event P": {
+     "pickable": 148,
+     "recall": 0.9932432432432432
+    },
+    "first event S": {
+     "pickable": 141,
+     "recall": 0.9361702127659575
+    },
+    "second event P": {
+     "pickable": 148,
+     "recall": 0.02027027027027027
+    },
+    "second event S": {
+     "pickable": 141,
+     "recall": 0.05673758865248227
+    }
+   },
+   "dprnn-3": {
+    "false_picks_per_mixture": 0.8333333333333334,
+    "precision": 0.7294372294372294,
+    "first event P": {
+     "pickable": 148,
+     "recall": 1.0
+    },
+    "first event S": {
+     "pickable": 141,
+     "recall": 0.9574468085106383
+    },
+    "second event P": {
+     "pickable": 148,
+     "recall": 0.12162162162162163
+    },
+    "second event S": {
+     "pickable": 141,
+     "recall": 0.23404255319148937
+    }
+   },
+   "dprnn-deep": {
+    "false_picks_per_mixture": 0.82,
+    "precision": 0.7320261437908497,
+    "first event P": {
+     "pickable": 148,
+     "recall": 0.9662162162162162
+    },
+    "first event S": {
+     "pickable": 141,
+     "recall": 0.950354609929078
+    },
+    "second event P": {
+     "pickable": 148,
+     "recall": 0.06756756756756757
+    },
+    "second event S": {
+     "pickable": 141,
+     "recall": 0.3120567375886525
+    }
+   },
+   "ladder-2-snr": {
+    "false_picks_per_mixture": 0.8133333333333334,
+    "precision": 0.7365010799136069,
+    "first event P": {
+     "pickable": 148,
+     "recall": 1.0
+    },
+    "first event S": {
+     "pickable": 141,
+     "recall": 0.950354609929078
+    },
+    "second event P": {
+     "pickable": 148,
+     "recall": 0.08108108108108109
+    },
+    "second event S": {
+     "pickable": 141,
+     "recall": 0.3120567375886525
+    }
+   },
+   "tf": {
+    "false_picks_per_mixture": 1.0866666666666667,
+    "precision": 0.7020109689213894,
+    "first event P": {
+     "pickable": 148,
+     "recall": 0.9864864864864865
+    },
+    "first event S": {
+     "pickable": 141,
+     "recall": 0.9432624113475178
+    },
+    "second event P": {
+     "pickable": 148,
+     "recall": 0.2635135135135135
+    },
+    "second event S": {
+     "pickable": 141,
+     "recall": 0.4326241134751773
+    }
+   }
+  },
+  "5 s, -20 dB": {
+   "n_mixtures": 150,
+   "alone": {
+    "false_picks_per_mixture": 0.18,
+    "precision": 0.9553719008264463,
+    "first event P": {
+     "pickable": 148,
+     "recall": 1.0
+    },
+    "first event S": {
+     "pickable": 141,
+     "recall": 1.0
+    },
+    "second event P": {
+     "pickable": 148,
+     "recall": 1.0
+    },
+    "second event S": {
+     "pickable": 141,
+     "recall": 1.0
+    }
+   },
+   "mixture": {
+    "false_picks_per_mixture": 0.08,
+    "precision": 0.9601328903654485,
+    "first event P": {
+     "pickable": 148,
+     "recall": 1.0
+    },
+    "first event S": {
+     "pickable": 141,
+     "recall": 0.9645390070921985
+    },
+    "second event P": {
+     "pickable": 148,
+     "recall": 0.0
+    },
+    "second event S": {
+     "pickable": 141,
+     "recall": 0.014184397163120567
+    }
+   },
+   "dprnn-3": {
+    "false_picks_per_mixture": 0.8,
+    "precision": 0.727891156462585,
+    "first event P": {
+     "pickable": 148,
+     "recall": 0.9932432432432432
+    },
+    "first event S": {
+     "pickable": 141,
+     "recall": 0.9574468085106383
+    },
+    "second event P": {
+     "pickable": 148,
+     "recall": 0.08108108108108109
+    },
+    "second event S": {
+     "pickable": 141,
+     "recall": 0.16312056737588654
+    }
+   },
+   "dprnn-deep": {
+    "false_picks_per_mixture": 0.8533333333333334,
+    "precision": 0.7002341920374707,
+    "first event P": {
+     "pickable": 148,
+     "recall": 0.9662162162162162
+    },
+    "first event S": {
+     "pickable": 141,
+     "recall": 0.9645390070921985
+    },
+    "second event P": {
+     "pickable": 148,
+     "recall": 0.013513513513513514
+    },
+    "second event S": {
+     "pickable": 141,
+     "recall": 0.10638297872340426
+    }
+   },
+   "ladder-2-snr": {
+    "false_picks_per_mixture": 0.8333333333333334,
+    "precision": 0.7191011235955056,
+    "first event P": {
+     "pickable": 148,
+     "recall": 0.9932432432432432
+    },
+    "first event S": {
+     "pickable": 141,
+     "recall": 0.9716312056737588
+    },
+    "second event P": {
+     "pickable": 148,
+     "recall": 0.05405405405405406
+    },
+    "second event S": {
+     "pickable": 141,
+     "recall": 0.16312056737588654
+    }
+   },
+   "tf": {
+    "false_picks_per_mixture": 1.12,
+    "precision": 0.6812144212523719,
+    "first event P": {
+     "pickable": 148,
+     "recall": 0.9864864864864865
+    },
+    "first event S": {
+     "pickable": 141,
+     "recall": 0.9574468085106383
+    },
+    "second event P": {
+     "pickable": 148,
+     "recall": 0.19594594594594594
+    },
+    "second event S": {
+     "pickable": 141,
+     "recall": 0.2978723404255319
+    }
+   }
+  },
+  "10 s, 0 dB": {
+   "n_mixtures": 150,
+   "alone": {
+    "false_picks_per_mixture": 0.17333333333333334,
+    "precision": 0.956953642384106,
+    "first event P": {
+     "pickable": 148,
+     "recall": 1.0
+    },
+    "first event S": {
+     "pickable": 141,
+     "recall": 1.0
+    },
+    "second event P": {
+     "pickable": 149,
+     "recall": 1.0
+    },
+    "second event S": {
+     "pickable": 140,
+     "recall": 1.0
+    }
+   },
+   "mixture": {
+    "false_picks_per_mixture": 0.18666666666666668,
+    "precision": 0.933649289099526,
+    "first event P": {
+     "pickable": 148,
+     "recall": 0.9932432432432432
+    },
+    "first event S": {
+     "pickable": 141,
+     "recall": 0.8794326241134752
+    },
+    "second event P": {
+     "pickable": 149,
+     "recall": 0.2348993288590604
+    },
+    "second event S": {
+     "pickable": 140,
+     "recall": 0.6
+    }
+   },
+   "dprnn-3": {
+    "false_picks_per_mixture": 0.88,
+    "precision": 0.7684210526315789,
+    "first event P": {
+     "pickable": 148,
+     "recall": 1.0
+    },
+    "first event S": {
+     "pickable": 141,
+     "recall": 0.8368794326241135
+    },
+    "second event P": {
+     "pickable": 149,
+     "recall": 0.436241610738255
+    },
+    "second event S": {
+     "pickable": 140,
+     "recall": 0.7285714285714285
+    }
+   },
+   "dprnn-deep": {
+    "false_picks_per_mixture": 0.7866666666666666,
+    "precision": 0.7773584905660378,
+    "first event P": {
+     "pickable": 148,
+     "recall": 0.9797297297297297
+    },
+    "first event S": {
+     "pickable": 141,
+     "recall": 0.8581560283687943
+    },
+    "second event P": {
+     "pickable": 149,
+     "recall": 0.3288590604026846
+    },
+    "second event S": {
+     "pickable": 140,
+     "recall": 0.6642857142857143
+    }
+   },
+   "ladder-2-snr": {
+    "false_picks_per_mixture": 0.7933333333333333,
+    "precision": 0.7863554757630161,
+    "first event P": {
+     "pickable": 148,
+     "recall": 0.9932432432432432
+    },
+    "first event S": {
+     "pickable": 141,
+     "recall": 0.8794326241134752
+    },
+    "second event P": {
+     "pickable": 149,
+     "recall": 0.40939597315436244
+    },
+    "second event S": {
+     "pickable": 140,
+     "recall": 0.7142857142857143
+    }
+   },
+   "tf": {
+    "false_picks_per_mixture": 1.28,
+    "precision": 0.7004680187207488,
+    "first event P": {
+     "pickable": 148,
+     "recall": 0.9864864864864865
+    },
+    "first event S": {
+     "pickable": 141,
+     "recall": 0.8865248226950354
+    },
+    "second event P": {
+     "pickable": 149,
+     "recall": 0.4966442953020134
+    },
+    "second event S": {
+     "pickable": 140,
+     "recall": 0.6928571428571428
+    }
+   }
+  },
+  "10 s, -6 dB": {
+   "n_mixtures": 150,
+   "alone": {
+    "false_picks_per_mixture": 0.17333333333333334,
+    "precision": 0.956953642384106,
+    "first event P": {
+     "pickable": 148,
+     "recall": 1.0
+    },
+    "first event S": {
+     "pickable": 141,
+     "recall": 1.0
+    },
+    "second event P": {
+     "pickable": 149,
+     "recall": 1.0
+    },
+    "second event S": {
+     "pickable": 140,
+     "recall": 1.0
+    }
+   },
+   "mixture": {
+    "false_picks_per_mixture": 0.1,
+    "precision": 0.9566473988439307,
+    "first event P": {
+     "pickable": 148,
+     "recall": 1.0
+    },
+    "first event S": {
+     "pickable": 141,
+     "recall": 0.9574468085106383
+    },
+    "second event P": {
+     "pickable": 149,
+     "recall": 0.053691275167785234
+    },
+    "second event S": {
+     "pickable": 140,
+     "recall": 0.2785714285714286
+    }
+   },
+   "dprnn-3": {
+    "false_picks_per_mixture": 0.78,
+    "precision": 0.7758620689655172,
+    "first event P": {
+     "pickable": 148,
+     "recall": 1.0
+    },
+    "first event S": {
+     "pickable": 141,
+     "recall": 0.9574468085106383
+    },
+    "second event P": {
+     "pickable": 149,
+     "recall": 0.28859060402684567
+    },
+    "second event S": {
+     "pickable": 140,
+     "recall": 0.5285714285714286
+    }
+   },
+   "dprnn-deep": {
+    "false_picks_per_mixture": 0.8666666666666667,
+    "precision": 0.752851711026616,
+    "first event P": {
+     "pickable": 148,
+     "recall": 0.9864864864864865
+    },
+    "first event S": {
+     "pickable": 141,
+     "recall": 0.950354609929078
+    },
+    "second event P": {
+     "pickable": 149,
+     "recall": 0.24161073825503357
+    },
+    "second event S": {
+     "pickable": 140,
+     "recall": 0.5357142857142857
+    }
+   },
+   "ladder-2-snr": {
+    "false_picks_per_mixture": 0.7533333333333333,
+    "precision": 0.7835249042145593,
+    "first event P": {
+     "pickable": 148,
+     "recall": 0.9932432432432432
+    },
+    "first event S": {
+     "pickable": 141,
+     "recall": 0.9574468085106383
+    },
+    "second event P": {
+     "pickable": 149,
+     "recall": 0.2751677852348993
+    },
+    "second event S": {
+     "pickable": 140,
+     "recall": 0.5857142857142857
+    }
+   },
+   "tf": {
+    "false_picks_per_mixture": 1.0733333333333333,
+    "precision": 0.7360655737704918,
+    "first event P": {
+     "pickable": 148,
+     "recall": 0.9932432432432432
+    },
+    "first event S": {
+     "pickable": 141,
+     "recall": 0.9858156028368794
+    },
+    "second event P": {
+     "pickable": 149,
+     "recall": 0.42953020134228187
+    },
+    "second event S": {
+     "pickable": 140,
+     "recall": 0.6642857142857143
+    }
+   }
+  },
+  "10 s, -12 dB": {
+   "n_mixtures": 150,
+   "alone": {
+    "false_picks_per_mixture": 0.17333333333333334,
+    "precision": 0.956953642384106,
+    "first event P": {
+     "pickable": 148,
+     "recall": 1.0
+    },
+    "first event S": {
+     "pickable": 141,
+     "recall": 1.0
+    },
+    "second event P": {
+     "pickable": 149,
+     "recall": 1.0
+    },
+    "second event S": {
+     "pickable": 140,
+     "recall": 1.0
+    }
+   },
+   "mixture": {
+    "false_picks_per_mixture": 0.08,
+    "precision": 0.9621451104100947,
+    "first event P": {
+     "pickable": 148,
+     "recall": 1.0
+    },
+    "first event S": {
+     "pickable": 141,
+     "recall": 0.9858156028368794
+    },
+    "second event P": {
+     "pickable": 149,
+     "recall": 0.013422818791946308
+    },
+    "second event S": {
+     "pickable": 140,
+     "recall": 0.1
+    }
+   },
+   "dprnn-3": {
+    "false_picks_per_mixture": 0.7,
+    "precision": 0.7821576763485477,
+    "first event P": {
+     "pickable": 148,
+     "recall": 0.9932432432432432
+    },
+    "first event S": {
+     "pickable": 141,
+     "recall": 0.9929078014184397
+    },
+    "second event P": {
+     "pickable": 149,
+     "recall": 0.19463087248322147
+    },
+    "second event S": {
+     "pickable": 140,
+     "recall": 0.4
+    }
+   },
+   "dprnn-deep": {
+    "false_picks_per_mixture": 0.82,
+    "precision": 0.7489795918367347,
+    "first event P": {
+     "pickable": 148,
+     "recall": 0.972972972972973
+    },
+    "first event S": {
+     "pickable": 141,
+     "recall": 0.9858156028368794
+    },
+    "second event P": {
+     "pickable": 149,
+     "recall": 0.1476510067114094
+    },
+    "second event S": {
+     "pickable": 140,
+     "recall": 0.40714285714285714
+    }
+   },
+   "ladder-2-snr": {
+    "false_picks_per_mixture": 0.7466666666666667,
+    "precision": 0.7741935483870968,
+    "first event P": {
+     "pickable": 148,
+     "recall": 1.0
+    },
+    "first event S": {
+     "pickable": 141,
+     "recall": 0.9929078014184397
+    },
+    "second event P": {
+     "pickable": 149,
+     "recall": 0.18791946308724833
+    },
+    "second event S": {
+     "pickable": 140,
+     "recall": 0.45
+    }
+   },
+   "tf": {
+    "false_picks_per_mixture": 1.1133333333333333,
+    "precision": 0.7120689655172414,
+    "first event P": {
+     "pickable": 148,
+     "recall": 0.9864864864864865
+    },
+    "first event S": {
+     "pickable": 141,
+     "recall": 0.9929078014184397
+    },
+    "second event P": {
+     "pickable": 149,
+     "recall": 0.3422818791946309
+    },
+    "second event S": {
+     "pickable": 140,
+     "recall": 0.5142857142857142
+    }
+   }
+  },
+  "10 s, -20 dB": {
+   "n_mixtures": 150,
+   "alone": {
+    "false_picks_per_mixture": 0.17333333333333334,
+    "precision": 0.956953642384106,
+    "first event P": {
+     "pickable": 148,
+     "recall": 1.0
+    },
+    "first event S": {
+     "pickable": 141,
+     "recall": 1.0
+    },
+    "second event P": {
+     "pickable": 149,
+     "recall": 1.0
+    },
+    "second event S": {
+     "pickable": 140,
+     "recall": 1.0
+    }
+   },
+   "mixture": {
+    "false_picks_per_mixture": 0.07333333333333333,
+    "precision": 0.9641693811074918,
+    "first event P": {
+     "pickable": 148,
+     "recall": 1.0
+    },
+    "first event S": {
+     "pickable": 141,
+     "recall": 1.0
+    },
+    "second event P": {
+     "pickable": 149,
+     "recall": 0.006711409395973154
+    },
+    "second event S": {
+     "pickable": 140,
+     "recall": 0.03571428571428571
+    }
+   },
+   "dprnn-3": {
+    "false_picks_per_mixture": 0.7133333333333334,
+    "precision": 0.7606263982102908,
+    "first event P": {
+     "pickable": 148,
+     "recall": 1.0
+    },
+    "first event S": {
+     "pickable": 141,
+     "recall": 0.9929078014184397
+    },
+    "second event P": {
+     "pickable": 149,
+     "recall": 0.10738255033557047
+    },
+    "second event S": {
+     "pickable": 140,
+     "recall": 0.2357142857142857
+    }
+   },
+   "dprnn-deep": {
+    "false_picks_per_mixture": 0.7333333333333333,
+    "precision": 0.7522522522522522,
+    "first event P": {
+     "pickable": 148,
+     "recall": 0.972972972972973
+    },
+    "first event S": {
+     "pickable": 141,
+     "recall": 1.0
+    },
+    "second event P": {
+     "pickable": 149,
+     "recall": 0.08053691275167785
+    },
+    "second event S": {
+     "pickable": 140,
+     "recall": 0.2357142857142857
+    }
+   },
+   "ladder-2-snr": {
+    "false_picks_per_mixture": 0.74,
+    "precision": 0.7522321428571428,
+    "first event P": {
+     "pickable": 148,
+     "recall": 0.9932432432432432
+    },
+    "first event S": {
+     "pickable": 141,
+     "recall": 1.0
+    },
+    "second event P": {
+     "pickable": 149,
+     "recall": 0.08053691275167785
+    },
+    "second event S": {
+     "pickable": 140,
+     "recall": 0.24285714285714285
+    }
+   },
+   "tf": {
+    "false_picks_per_mixture": 1.18,
+    "precision": 0.681081081081081,
+    "first event P": {
+     "pickable": 148,
+     "recall": 0.9932432432432432
+    },
+    "first event S": {
+     "pickable": 141,
+     "recall": 0.9929078014184397
+    },
+    "second event P": {
+     "pickable": 149,
+     "recall": 0.22818791946308725
+    },
+    "second event S": {
+     "pickable": 140,
+     "recall": 0.37857142857142856
+    }
+   }
+  },
+  "20 s, 0 dB": {
+   "n_mixtures": 150,
+   "alone": {
+    "false_picks_per_mixture": 0.48,
+    "precision": 0.8892307692307693,
+    "first event P": {
+     "pickable": 148,
+     "recall": 1.0
+    },
+    "first event S": {
+     "pickable": 141,
+     "recall": 1.0
+    },
+    "second event P": {
+     "pickable": 148,
+     "recall": 1.0
+    },
+    "second event S": {
+     "pickable": 141,
+     "recall": 1.0
+    }
+   },
+   "mixture": {
+    "false_picks_per_mixture": 0.16666666666666666,
+    "precision": 0.9496981891348089,
+    "first event P": {
+     "pickable": 148,
+     "recall": 1.0
+    },
+    "first event S": {
+     "pickable": 141,
+     "recall": 0.9858156028368794
+    },
+    "second event P": {
+     "pickable": 148,
+     "recall": 0.3310810810810811
+    },
+    "second event S": {
+     "pickable": 141,
+     "recall": 0.950354609929078
+    }
+   },
+   "dprnn-3": {
+    "false_picks_per_mixture": 0.7266666666666667,
+    "precision": 0.8299531981279251,
+    "first event P": {
+     "pickable": 148,
+     "recall": 1.0
+    },
+    "first event S": {
+     "pickable": 141,
+     "recall": 0.9574468085106383
+    },
+    "second event P": {
+     "pickable": 148,
+     "recall": 0.7297297297297297
+    },
+    "second event S": {
+     "pickable": 141,
+     "recall": 0.9645390070921985
+    }
+   },
+   "dprnn-deep": {
+    "false_picks_per_mixture": 0.8266666666666667,
+    "precision": 0.808641975308642,
+    "first event P": {
+     "pickable": 148,
+     "recall": 0.9797297297297297
+    },
+    "first event S": {
+     "pickable": 141,
+     "recall": 0.950354609929078
+    },
+    "second event P": {
+     "pickable": 148,
+     "recall": 0.6959459459459459
+    },
+    "second event S": {
+     "pickable": 141,
+     "recall": 0.950354609929078
+    }
+   },
+   "ladder-2-snr": {
+    "false_picks_per_mixture": 0.7,
+    "precision": 0.8369565217391304,
+    "first event P": {
+     "pickable": 148,
+     "recall": 0.9932432432432432
+    },
+    "first event S": {
+     "pickable": 141,
+     "recall": 0.9716312056737588
+    },
+    "second event P": {
+     "pickable": 148,
+     "recall": 0.75
+    },
+    "second event S": {
+     "pickable": 141,
+     "recall": 0.9716312056737588
+    }
+   },
+   "tf": {
+    "false_picks_per_mixture": 1.24,
+    "precision": 0.7459016393442623,
+    "first event P": {
+     "pickable": 148,
+     "recall": 0.9662162162162162
+    },
+    "first event S": {
+     "pickable": 141,
+     "recall": 0.9929078014184397
+    },
+    "second event P": {
+     "pickable": 148,
+     "recall": 0.8243243243243243
+    },
+    "second event S": {
+     "pickable": 141,
+     "recall": 0.9645390070921985
+    }
+   }
+  },
+  "20 s, -6 dB": {
+   "n_mixtures": 150,
+   "alone": {
+    "false_picks_per_mixture": 0.48,
+    "precision": 0.8892307692307693,
+    "first event P": {
+     "pickable": 148,
+     "recall": 1.0
+    },
+    "first event S": {
+     "pickable": 141,
+     "recall": 1.0
+    },
+    "second event P": {
+     "pickable": 148,
+     "recall": 1.0
+    },
+    "second event S": {
+     "pickable": 141,
+     "recall": 1.0
+    }
+   },
+   "mixture": {
+    "false_picks_per_mixture": 0.14,
+    "precision": 0.9524886877828054,
+    "first event P": {
+     "pickable": 148,
+     "recall": 1.0
+    },
+    "first event S": {
+     "pickable": 141,
+     "recall": 0.9858156028368794
+    },
+    "second event P": {
+     "pickable": 148,
+     "recall": 0.1554054054054054
+    },
+    "second event S": {
+     "pickable": 141,
+     "recall": 0.7872340425531915
+    }
+   },
+   "dprnn-3": {
+    "false_picks_per_mixture": 0.6933333333333334,
+    "precision": 0.8311688311688312,
+    "first event P": {
+     "pickable": 148,
+     "recall": 1.0
+    },
+    "first event S": {
+     "pickable": 141,
+     "recall": 0.9858156028368794
+    },
+    "second event P": {
+     "pickable": 148,
+     "recall": 0.6216216216216216
+    },
+    "second event S": {
+     "pickable": 141,
+     "recall": 0.9078014184397163
+    }
+   },
+   "dprnn-deep": {
+    "false_picks_per_mixture": 0.78,
+    "precision": 0.8097560975609757,
+    "first event P": {
+     "pickable": 148,
+     "recall": 0.9932432432432432
+    },
+    "first event S": {
+     "pickable": 141,
+     "recall": 0.9929078014184397
+    },
+    "second event P": {
+     "pickable": 148,
+     "recall": 0.5067567567567568
+    },
+    "second event S": {
+     "pickable": 141,
+     "recall": 0.9290780141843972
+    }
+   },
+   "ladder-2-snr": {
+    "false_picks_per_mixture": 0.7066666666666667,
+    "precision": 0.823920265780731,
+    "first event P": {
+     "pickable": 148,
+     "recall": 1.0
+    },
+    "first event S": {
+     "pickable": 141,
+     "recall": 0.9716312056737588
+    },
+    "second event P": {
+     "pickable": 148,
+     "recall": 0.5067567567567568
+    },
+    "second event S": {
+     "pickable": 141,
+     "recall": 0.9148936170212766
+    }
+   },
+   "tf": {
+    "false_picks_per_mixture": 1.1333333333333333,
+    "precision": 0.7571428571428571,
+    "first event P": {
+     "pickable": 148,
+     "recall": 0.9932432432432432
+    },
+    "first event S": {
+     "pickable": 141,
+     "recall": 0.9929078014184397
+    },
+    "second event P": {
+     "pickable": 148,
+     "recall": 0.7162162162162162
+    },
+    "second event S": {
+     "pickable": 141,
+     "recall": 0.9290780141843972
+    }
+   }
+  },
+  "20 s, -12 dB": {
+   "n_mixtures": 150,
+   "alone": {
+    "false_picks_per_mixture": 0.48,
+    "precision": 0.8892307692307693,
+    "first event P": {
+     "pickable": 148,
+     "recall": 1.0
+    },
+    "first event S": {
+     "pickable": 141,
+     "recall": 1.0
+    },
+    "second event P": {
+     "pickable": 148,
+     "recall": 1.0
+    },
+    "second event S": {
+     "pickable": 141,
+     "recall": 1.0
+    }
+   },
+   "mixture": {
+    "false_picks_per_mixture": 0.11333333333333333,
+    "precision": 0.954177897574124,
+    "first event P": {
+     "pickable": 148,
+     "recall": 1.0
+    },
+    "first event S": {
+     "pickable": 141,
+     "recall": 0.9929078014184397
+    },
+    "second event P": {
+     "pickable": 148,
+     "recall": 0.060810810810810814
+    },
+    "second event S": {
+     "pickable": 141,
+     "recall": 0.3971631205673759
+    }
+   },
+   "dprnn-3": {
+    "false_picks_per_mixture": 0.6933333333333334,
+    "precision": 0.8172231985940246,
+    "first event P": {
+     "pickable": 148,
+     "recall": 1.0
+    },
+    "first event S": {
+     "pickable": 141,
+     "recall": 0.9858156028368794
+    },
+    "second event P": {
+     "pickable": 148,
+     "recall": 0.4391891891891892
+    },
+    "second event S": {
+     "pickable": 141,
+     "recall": 0.7801418439716312
+    }
+   },
+   "dprnn-deep": {
+    "false_picks_per_mixture": 0.84,
+    "precision": 0.7823834196891192,
+    "first event P": {
+     "pickable": 148,
+     "recall": 0.9662162162162162
+    },
+    "first event S": {
+     "pickable": 141,
+     "recall": 0.9929078014184397
+    },
+    "second event P": {
+     "pickable": 148,
+     "recall": 0.35135135135135137
+    },
+    "second event S": {
+     "pickable": 141,
+     "recall": 0.8085106382978723
+    }
+   },
+   "ladder-2-snr": {
+    "false_picks_per_mixture": 0.8066666666666666,
+    "precision": 0.7895652173913044,
+    "first event P": {
+     "pickable": 148,
+     "recall": 1.0
+    },
+    "first event S": {
+     "pickable": 141,
+     "recall": 1.0
+    },
+    "second event P": {
+     "pickable": 148,
+     "recall": 0.36486486486486486
+    },
+    "second event S": {
+     "pickable": 141,
+     "recall": 0.7588652482269503
+    }
+   },
+   "tf": {
+    "false_picks_per_mixture": 1.2,
+    "precision": 0.7309417040358744,
+    "first event P": {
+     "pickable": 148,
+     "recall": 0.9662162162162162
+    },
+    "first event S": {
+     "pickable": 141,
+     "recall": 0.9858156028368794
+    },
+    "second event P": {
+     "pickable": 148,
+     "recall": 0.5405405405405406
+    },
+    "second event S": {
+     "pickable": 141,
+     "recall": 0.851063829787234
+    }
+   }
+  },
+  "20 s, -20 dB": {
+   "n_mixtures": 150,
+   "alone": {
+    "false_picks_per_mixture": 0.48,
+    "precision": 0.8892307692307693,
+    "first event P": {
+     "pickable": 148,
+     "recall": 1.0
+    },
+    "first event S": {
+     "pickable": 141,
+     "recall": 1.0
+    },
+    "second event P": {
+     "pickable": 148,
+     "recall": 1.0
+    },
+    "second event S": {
+     "pickable": 141,
+     "recall": 1.0
+    }
+   },
+   "mixture": {
+    "false_picks_per_mixture": 0.1,
+    "precision": 0.9529780564263323,
+    "first event P": {
+     "pickable": 148,
+     "recall": 1.0
+    },
+    "first event S": {
+     "pickable": 141,
+     "recall": 1.0
+    },
+    "second event P": {
+     "pickable": 148,
+     "recall": 0.013513513513513514
+    },
+    "second event S": {
+     "pickable": 141,
+     "recall": 0.09219858156028368
+    }
+   },
+   "dprnn-3": {
+    "false_picks_per_mixture": 0.7,
+    "precision": 0.7878787878787878,
+    "first event P": {
+     "pickable": 148,
+     "recall": 0.9932432432432432
+    },
+    "first event S": {
+     "pickable": 141,
+     "recall": 0.9929078014184397
+    },
+    "second event P": {
+     "pickable": 148,
+     "recall": 0.21621621621621623
+    },
+    "second event S": {
+     "pickable": 141,
+     "recall": 0.475177304964539
+    }
+   },
+   "dprnn-deep": {
+    "false_picks_per_mixture": 0.82,
+    "precision": 0.7549800796812749,
+    "first event P": {
+     "pickable": 148,
+     "recall": 0.972972972972973
+    },
+    "first event S": {
+     "pickable": 141,
+     "recall": 1.0
+    },
+    "second event P": {
+     "pickable": 148,
+     "recall": 0.16216216216216217
+    },
+    "second event S": {
+     "pickable": 141,
+     "recall": 0.46808510638297873
+    }
+   },
+   "ladder-2-snr": {
+    "false_picks_per_mixture": 0.7933333333333333,
+    "precision": 0.7652859960552268,
+    "first event P": {
+     "pickable": 148,
+     "recall": 0.9864864864864865
+    },
+    "first event S": {
+     "pickable": 141,
+     "recall": 1.0
+    },
+    "second event P": {
+     "pickable": 148,
+     "recall": 0.18243243243243243
+    },
+    "second event S": {
+     "pickable": 141,
+     "recall": 0.49645390070921985
+    }
+   },
+   "tf": {
+    "false_picks_per_mixture": 1.3,
+    "precision": 0.6869983948635634,
+    "first event P": {
+     "pickable": 148,
+     "recall": 0.972972972972973
+    },
+    "first event S": {
+     "pickable": 141,
+     "recall": 0.9929078014184397
+    },
+    "second event P": {
+     "pickable": 148,
+     "recall": 0.3581081081081081
+    },
+    "second event S": {
+     "pickable": 141,
+     "recall": 0.6028368794326241
+    }
+   }
+  },
+  "30 s, 0 dB": {
+   "n_mixtures": 150,
+   "alone": {
+    "false_picks_per_mixture": 0.18666666666666668,
+    "precision": 0.9535655058043118,
+    "first event P": {
+     "pickable": 148,
+     "recall": 1.0
+    },
+    "first event S": {
+     "pickable": 141,
+     "recall": 1.0
+    },
+    "second event P": {
+     "pickable": 147,
+     "recall": 1.0
+    },
+    "second event S": {
+     "pickable": 139,
+     "recall": 1.0
+    }
+   },
+   "mixture": {
+    "false_picks_per_mixture": 0.14666666666666667,
+    "precision": 0.95703125,
+    "first event P": {
+     "pickable": 148,
+     "recall": 1.0
+    },
+    "first event S": {
+     "pickable": 141,
+     "recall": 1.0
+    },
+    "second event P": {
+     "pickable": 147,
+     "recall": 0.4965986394557823
+    },
+    "second event S": {
+     "pickable": 139,
+     "recall": 0.9136690647482014
+    }
+   },
+   "dprnn-3": {
+    "false_picks_per_mixture": 0.58,
+    "precision": 0.8665644171779141,
+    "first event P": {
+     "pickable": 148,
+     "recall": 0.9932432432432432
+    },
+    "first event S": {
+     "pickable": 141,
+     "recall": 1.0
+    },
+    "second event P": {
+     "pickable": 147,
+     "recall": 0.9047619047619048
+    },
+    "second event S": {
+     "pickable": 139,
+     "recall": 0.9856115107913669
+    }
+   },
+   "dprnn-deep": {
+    "false_picks_per_mixture": 0.8,
+    "precision": 0.8211624441132638,
+    "first event P": {
+     "pickable": 148,
+     "recall": 0.972972972972973
+    },
+    "first event S": {
+     "pickable": 141,
+     "recall": 0.9787234042553191
+    },
+    "second event P": {
+     "pickable": 147,
+     "recall": 0.8571428571428571
+    },
+    "second event S": {
+     "pickable": 139,
+     "recall": 0.9712230215827338
+    }
+   },
+   "ladder-2-snr": {
+    "false_picks_per_mixture": 0.5533333333333333,
+    "precision": 0.8709175738724728,
+    "first event P": {
+     "pickable": 148,
+     "recall": 1.0
+    },
+    "first event S": {
+     "pickable": 141,
+     "recall": 0.9929078014184397
+    },
+    "second event P": {
+     "pickable": 147,
+     "recall": 0.8571428571428571
+    },
+    "second event S": {
+     "pickable": 139,
+     "recall": 0.9856115107913669
+    }
+   },
+   "tf": {
+    "false_picks_per_mixture": 1.28,
+    "precision": 0.744,
+    "first event P": {
+     "pickable": 148,
+     "recall": 0.9662162162162162
+    },
+    "first event S": {
+     "pickable": 141,
+     "recall": 1.0
+    },
+    "second event P": {
+     "pickable": 147,
+     "recall": 0.891156462585034
+    },
+    "second event S": {
+     "pickable": 139,
+     "recall": 0.9784172661870504
+    }
+   }
+  },
+  "30 s, -6 dB": {
+   "n_mixtures": 150,
+   "alone": {
+    "false_picks_per_mixture": 0.18666666666666668,
+    "precision": 0.9535655058043118,
+    "first event P": {
+     "pickable": 148,
+     "recall": 1.0
+    },
+    "first event S": {
+     "pickable": 141,
+     "recall": 1.0
+    },
+    "second event P": {
+     "pickable": 147,
+     "recall": 1.0
+    },
+    "second event S": {
+     "pickable": 139,
+     "recall": 1.0
+    }
+   },
+   "mixture": {
+    "false_picks_per_mixture": 0.14,
+    "precision": 0.9536423841059603,
+    "first event P": {
+     "pickable": 148,
+     "recall": 1.0
+    },
+    "first event S": {
+     "pickable": 141,
+     "recall": 1.0
+    },
+    "second event P": {
+     "pickable": 147,
+     "recall": 0.2108843537414966
+    },
+    "second event S": {
+     "pickable": 139,
+     "recall": 0.7913669064748201
+    }
+   },
+   "dprnn-3": {
+    "false_picks_per_mixture": 0.6,
+    "precision": 0.8573692551505547,
+    "first event P": {
+     "pickable": 148,
+     "recall": 0.9932432432432432
+    },
+    "first event S": {
+     "pickable": 141,
+     "recall": 1.0
+    },
+    "second event P": {
+     "pickable": 147,
+     "recall": 0.7755102040816326
+    },
+    "second event S": {
+     "pickable": 139,
+     "recall": 0.9496402877697842
+    }
+   },
+   "dprnn-deep": {
+    "false_picks_per_mixture": 0.82,
+    "precision": 0.8116385911179174,
+    "first event P": {
+     "pickable": 148,
+     "recall": 0.972972972972973
+    },
+    "first event S": {
+     "pickable": 141,
+     "recall": 0.9929078014184397
+    },
+    "second event P": {
+     "pickable": 147,
+     "recall": 0.7210884353741497
+    },
+    "second event S": {
+     "pickable": 139,
+     "recall": 0.9712230215827338
+    }
+   },
+   "ladder-2-snr": {
+    "false_picks_per_mixture": 0.66,
+    "precision": 0.8445839874411303,
+    "first event P": {
+     "pickable": 148,
+     "recall": 1.0
+    },
+    "first event S": {
+     "pickable": 141,
+     "recall": 0.9929078014184397
+    },
+    "second event P": {
+     "pickable": 147,
+     "recall": 0.7346938775510204
+    },
+    "second event S": {
+     "pickable": 139,
+     "recall": 0.9640287769784173
+    }
+   },
+   "tf": {
+    "false_picks_per_mixture": 1.24,
+    "precision": 0.7441540577716643,
+    "first event P": {
+     "pickable": 148,
+     "recall": 0.9662162162162162
+    },
+    "first event S": {
+     "pickable": 141,
+     "recall": 0.9787234042553191
+    },
+    "second event P": {
+     "pickable": 147,
+     "recall": 0.8095238095238095
+    },
+    "second event S": {
+     "pickable": 139,
+     "recall": 0.9568345323741008
+    }
+   }
+  },
+  "30 s, -12 dB": {
+   "n_mixtures": 150,
+   "alone": {
+    "false_picks_per_mixture": 0.18666666666666668,
+    "precision": 0.9535655058043118,
+    "first event P": {
+     "pickable": 148,
+     "recall": 1.0
+    },
+    "first event S": {
+     "pickable": 141,
+     "recall": 1.0
+    },
+    "second event P": {
+     "pickable": 147,
+     "recall": 1.0
+    },
+    "second event S": {
+     "pickable": 139,
+     "recall": 1.0
+    }
+   },
+   "mixture": {
+    "false_picks_per_mixture": 0.12666666666666668,
+    "precision": 0.9526184538653366,
+    "first event P": {
+     "pickable": 148,
+     "recall": 1.0
+    },
+    "first event S": {
+     "pickable": 141,
+     "recall": 1.0
+    },
+    "second event P": {
+     "pickable": 147,
+     "recall": 0.09523809523809523
+    },
+    "second event S": {
+     "pickable": 139,
+     "recall": 0.5611510791366906
+    }
+   },
+   "dprnn-3": {
+    "false_picks_per_mixture": 0.66,
+    "precision": 0.8379705400981997,
+    "first event P": {
+     "pickable": 148,
+     "recall": 0.9932432432432432
+    },
+    "first event S": {
+     "pickable": 141,
+     "recall": 0.9929078014184397
+    },
+    "second event P": {
+     "pickable": 147,
+     "recall": 0.6054421768707483
+    },
+    "second event S": {
+     "pickable": 139,
+     "recall": 0.9496402877697842
+    }
+   },
+   "dprnn-deep": {
+    "false_picks_per_mixture": 0.8666666666666667,
+    "precision": 0.7949526813880126,
+    "first event P": {
+     "pickable": 148,
+     "recall": 0.9864864864864865
+    },
+    "first event S": {
+     "pickable": 141,
+     "recall": 1.0
+    },
+    "second event P": {
+     "pickable": 147,
+     "recall": 0.5578231292517006
+    },
+    "second event S": {
+     "pickable": 139,
+     "recall": 0.9280575539568345
+    }
+   },
+   "ladder-2-snr": {
+    "false_picks_per_mixture": 0.6533333333333333,
+    "precision": 0.8382838283828383,
+    "first event P": {
+     "pickable": 148,
+     "recall": 1.0
+    },
+    "first event S": {
+     "pickable": 141,
+     "recall": 0.9929078014184397
+    },
+    "second event P": {
+     "pickable": 147,
+     "recall": 0.564625850340136
+    },
+    "second event S": {
+     "pickable": 139,
+     "recall": 0.9064748201438849
+    }
+   },
+   "tf": {
+    "false_picks_per_mixture": 1.3466666666666667,
+    "precision": 0.7174825174825175,
+    "first event P": {
+     "pickable": 148,
+     "recall": 0.9797297297297297
+    },
+    "first event S": {
+     "pickable": 141,
+     "recall": 0.9787234042553191
+    },
+    "second event P": {
+     "pickable": 147,
+     "recall": 0.6190476190476191
+    },
+    "second event S": {
+     "pickable": 139,
+     "recall": 0.920863309352518
+    }
+   }
+  },
+  "30 s, -20 dB": {
+   "n_mixtures": 150,
+   "alone": {
+    "false_picks_per_mixture": 0.18666666666666668,
+    "precision": 0.9535655058043118,
+    "first event P": {
+     "pickable": 148,
+     "recall": 1.0
+    },
+    "first event S": {
+     "pickable": 141,
+     "recall": 1.0
+    },
+    "second event P": {
+     "pickable": 147,
+     "recall": 1.0
+    },
+    "second event S": {
+     "pickable": 139,
+     "recall": 1.0
+    }
+   },
+   "mixture": {
+    "false_picks_per_mixture": 0.08666666666666667,
+    "precision": 0.9598765432098766,
+    "first event P": {
+     "pickable": 148,
+     "recall": 1.0
+    },
+    "first event S": {
+     "pickable": 141,
+     "recall": 1.0
+    },
+    "second event P": {
+     "pickable": 147,
+     "recall": 0.027210884353741496
+    },
+    "second event S": {
+     "pickable": 139,
+     "recall": 0.1223021582733813
+    }
+   },
+   "dprnn-3": {
+    "false_picks_per_mixture": 0.74,
+    "precision": 0.7981818181818182,
+    "first event P": {
+     "pickable": 148,
+     "recall": 0.9932432432432432
+    },
+    "first event S": {
+     "pickable": 141,
+     "recall": 0.9929078014184397
+    },
+    "second event P": {
+     "pickable": 147,
+     "recall": 0.3333333333333333
+    },
+    "second event S": {
+     "pickable": 139,
+     "recall": 0.7266187050359713
+    }
+   },
+   "dprnn-deep": {
+    "false_picks_per_mixture": 0.7933333333333333,
+    "precision": 0.7771535580524345,
+    "first event P": {
+     "pickable": 148,
+     "recall": 0.972972972972973
+    },
+    "first event S": {
+     "pickable": 141,
+     "recall": 1.0
+    },
+    "second event P": {
+     "pickable": 147,
+     "recall": 0.2585034013605442
+    },
+    "second event S": {
+     "pickable": 139,
+     "recall": 0.6402877697841727
+    }
+   },
+   "ladder-2-snr": {
+    "false_picks_per_mixture": 0.8266666666666667,
+    "precision": 0.7757685352622061,
+    "first event P": {
+     "pickable": 148,
+     "recall": 0.9932432432432432
+    },
+    "first event S": {
+     "pickable": 141,
+     "recall": 1.0
+    },
+    "second event P": {
+     "pickable": 147,
+     "recall": 0.2857142857142857
+    },
+    "second event S": {
+     "pickable": 139,
+     "recall": 0.6690647482014388
+    }
+   },
+   "tf": {
+    "false_picks_per_mixture": 1.4133333333333333,
+    "precision": 0.6787878787878787,
+    "first event P": {
+     "pickable": 148,
+     "recall": 0.972972972972973
+    },
+    "first event S": {
+     "pickable": 141,
+     "recall": 0.9645390070921985
+    },
+    "second event P": {
+     "pickable": 147,
+     "recall": 0.4217687074829932
+    },
+    "second event S": {
+     "pickable": 139,
+     "recall": 0.7122302158273381
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,350 @@
+{
+ "task": "aftershock",
+ "window": "2019-07-04T17:33:00.000000Z + 61 min",
+ "stations": [
+  "CLC",
+  "WRC2",
+  "LRL",
+  "WBM",
+  "SRT",
+  "JRC2",
+  "WCS2",
+  "WBS",
+  "CCC",
+  "MPM",
+  "WOR",
+  "SLA",
+  "DTP",
+  "TOW2"
+ ],
+ "models_finished": {
+  "dprnn-3": true,
+  "dprnn-deep": true,
+  "ladder-2-snr": true,
+  "tf": true
+ },
+ "picker": "PhaseNet (stead, SeisBench)",
+ "threshold": 0.3,
+ "tolerance_s": 0.5,
+ "events": 176,
+ "overall": {
+  "as recorded": {
+   "analyst_picks": 2803,
+   "recovered": 1542,
+   "recall": 0.5501248662147699
+  },
+  "dprnn-3": {
+   "analyst_picks": 2803,
+   "recovered": 2169,
+   "recall": 0.7738137709596861
+  },
+  "dprnn-deep": {
+   "analyst_picks": 2803,
+   "recovered": 2152,
+   "recall": 0.7677488405280057
+  },
+  "ladder-2-snr": {
+   "analyst_picks": 2803,
+   "recovered": 2053,
+   "recall": 0.7324295397788084
+  },
+  "tf": {
+   "analyst_picks": 2803,
+   "recovered": 2037,
+   "recall": 0.7267213699607563
+  }
+ },
+ "by_phase": {
+  "P": {
+   "as recorded": {
+    "analyst_picks": 1474,
+    "recovered": 688,
+    "recall": 0.46675712347354137
+   },
+   "dprnn-3": {
+    "analyst_picks": 1474,
+    "recovered": 1091,
+    "recall": 0.7401628222523745
+   },
+   "dprnn-deep": {
+    "analyst_picks": 1474,
+    "recovered": 1059,
+    "recall": 0.7184531886024423
+   },
+   "ladder-2-snr": {
+    "analyst_picks": 1474,
+    "recovered": 1016,
+    "recall": 0.689280868385346
+   },
+   "tf": {
+    "analyst_picks": 1474,
+    "recovered": 1002,
+    "recall": 0.6797829036635007
+   }
+  },
+  "S": {
+   "as recorded": {
+    "analyst_picks": 1329,
+    "recovered": 854,
+    "recall": 0.6425884123401053
+   },
+   "dprnn-3": {
+    "analyst_picks": 1329,
+    "recovered": 1078,
+    "recall": 0.8111361926260346
+   },
+   "dprnn-deep": {
+    "analyst_picks": 1329,
+    "recovered": 1093,
+    "recall": 0.8224228743416102
+   },
+   "ladder-2-snr": {
+    "analyst_picks": 1329,
+    "recovered": 1037,
+    "recall": 0.780285929270128
+   },
+   "tf": {
+    "analyst_picks": 1329,
+    "recovered": 1035,
+    "recall": 0.7787810383747178
+   }
+  }
+ },
+ "by_minutes": {
+  "0-5 min": {
+   "as recorded": {
+    "analyst_picks": 140,
+    "recovered": 70,
+    "recall": 0.5
+   },
+   "dprnn-3": {
+    "analyst_picks": 140,
+    "recovered": 92,
+    "recall": 0.6571428571428571
+   },
+   "dprnn-deep": {
+    "analyst_picks": 140,
+    "recovered": 85,
+    "recall": 0.6071428571428571
+   },
+   "ladder-2-snr": {
+    "analyst_picks": 140,
+    "recovered": 79,
+    "recall": 0.5642857142857143
+   },
+   "tf": {
+    "analyst_picks": 140,
+    "recovered": 83,
+    "recall": 0.5928571428571429
+   }
+  },
+  "5-15 min": {
+   "as recorded": {
+    "analyst_picks": 535,
+    "recovered": 326,
+    "recall": 0.6093457943925233
+   },
+   "dprnn-3": {
+    "analyst_picks": 535,
+    "recovered": 441,
+    "recall": 0.8242990654205608
+   },
+   "dprnn-deep": {
+    "analyst_picks": 535,
+    "recovered": 439,
+    "recall": 0.8205607476635514
+   },
+   "ladder-2-snr": {
+    "analyst_picks": 535,
+    "recovered": 409,
+    "recall": 0.7644859813084112
+   },
+   "tf": {
+    "analyst_picks": 535,
+    "recovered": 425,
+    "recall": 0.794392523364486
+   }
+  },
+  "15-30 min": {
+   "as recorded": {
+    "analyst_picks": 642,
+    "recovered": 353,
+    "recall": 0.5498442367601246
+   },
+   "dprnn-3": {
+    "analyst_picks": 642,
+    "recovered": 509,
+    "recall": 0.7928348909657321
+   },
+   "dprnn-deep": {
+    "analyst_picks": 642,
+    "recovered": 505,
+    "recall": 0.7866043613707165
+   },
+   "ladder-2-snr": {
+    "analyst_picks": 642,
+    "recovered": 491,
+    "recall": 0.764797507788162
+   },
+   "tf": {
+    "analyst_picks": 642,
+    "recovered": 479,
+    "recall": 0.7461059190031153
+   }
+  },
+  "30-61 min": {
+   "as recorded": {
+    "analyst_picks": 1486,
+    "recovered": 793,
+    "recall": 0.5336473755047106
+   },
+   "dprnn-3": {
+    "analyst_picks": 1486,
+    "recovered": 1127,
+    "recall": 0.7584118438761777
+   },
+   "dprnn-deep": {
+    "analyst_picks": 1486,
+    "recovered": 1123,
+    "recall": 0.7557200538358008
+   },
+   "ladder-2-snr": {
+    "analyst_picks": 1486,
+    "recovered": 1074,
+    "recall": 0.7227456258411844
+   },
+   "tf": {
+    "analyst_picks": 1486,
+    "recovered": 1050,
+    "recall": 0.7065948855989233
+   }
+  }
+ },
+ "by_magnitude": {
+  "M 0-2": {
+   "as recorded": {
+    "analyst_picks": 251,
+    "recovered": 66,
+    "recall": 0.26294820717131473
+   },
+   "dprnn-3": {
+    "analyst_picks": 251,
+    "recovered": 127,
+    "recall": 0.5059760956175299
+   },
+   "dprnn-deep": {
+    "analyst_picks": 251,
+    "recovered": 131,
+    "recall": 0.5219123505976095
+   },
+   "ladder-2-snr": {
+    "analyst_picks": 251,
+    "recovered": 109,
+    "recall": 0.4342629482071713
+   },
+   "tf": {
+    "analyst_picks": 251,
+    "recovered": 108,
+    "recall": 0.4302788844621514
+   }
+  },
+  "M 2-3": {
+   "as recorded": {
+    "analyst_picks": 1469,
+    "recovered": 711,
+    "recall": 0.48400272294077606
+   },
+   "dprnn-3": {
+    "analyst_picks": 1469,
+    "recovered": 1130,
+    "recall": 0.7692307692307693
+   },
+   "dprnn-deep": {
+    "analyst_picks": 1469,
+    "recovered": 1114,
+    "recall": 0.7583390061266168
+   },
+   "ladder-2-snr": {
+    "analyst_picks": 1469,
+    "recovered": 1075,
+    "recall": 0.731790333560245
+   },
+   "tf": {
+    "analyst_picks": 1469,
+    "recovered": 1042,
+    "recall": 0.7093260721579305
+   }
+  },
+  "M 3-10": {
+   "as recorded": {
+    "analyst_picks": 1083,
+    "recovered": 765,
+    "recall": 0.7063711911357341
+   },
+   "dprnn-3": {
+    "analyst_picks": 1083,
+    "recovered": 912,
+    "recall": 0.8421052631578947
+   },
+   "dprnn-deep": {
+    "analyst_picks": 1083,
+    "recovered": 907,
+    "recall": 0.8374884579870729
+   },
+   "ladder-2-snr": {
+    "analyst_picks": 1083,
+    "recovered": 869,
+    "recall": 0.8024007386888273
+   },
+   "tf": {
+    "analyst_picks": 1083,
+    "recovered": 887,
+    "recall": 0.8190212373037857
+   }
+  }
+ },
+ "paired": {
+  "dprnn-3": {
+   "only_after_separation": 679,
+   "only_as_recorded": 52,
+   "either": 2221
+  },
+  "dprnn-deep": {
+   "only_after_separation": 657,
+   "only_as_recorded": 47,
+   "either": 2199
+  },
+  "ladder-2-snr": {
+   "only_after_separation": 597,
+   "only_as_recorded": 86,
+   "either": 2139
+  },
+  "tf": {
+   "only_after_separation": 578,
+   "only_as_recorded": 83,
+   "either": 2120
+  }
+ },
+ "total_picks": {
+  "as recorded": {
+   "picks": 2080,
+   "matching_an_analyst_pick": 1535
+  },
+  "dprnn-3": {
+   "picks": 3878,
+   "matching_an_analyst_pick": 2161
+  },
+  "dprnn-deep": {
+   "picks": 3864,
+   "matching_an_analyst_pick": 2144
+  },
+  "ladder-2-snr": {
+   "picks": 3527,
+   "matching_an_analyst_pick": 2047
+  },
+  "tf": {
+   "picks": 3634,
+   "matching_an_analyst_pick": 2032
+  }
+ }
+}
