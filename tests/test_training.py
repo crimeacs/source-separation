@@ -116,3 +116,16 @@ def test_three_component_training_step_and_inference(tmp_path):
     assert "val/si_sdr_improvement" in trainer.callback_metrics
     assert module.separate(torch.randn(3, 300)).shape == (3, 3, 300)
     assert module.separate(torch.randn(2, 3, 300)).shape == (2, 3, 3, 300)
+
+
+def test_three_component_model_takes_one_component_alone():
+    module = Separator(
+        n_sources=3, n_channels=3, enc_dim=16, feature_dim=16, hidden_dim=8, chunk_size=20, fixed_last_sources=1
+    )
+    record = torch.randn(300)
+    out = module.separate(record)
+    assert out.shape == (3, 300)
+    padded = torch.zeros(3, 300)
+    padded[0] = record
+    assert torch.allclose(out, module.separate(padded)[:, 0])
+    assert module.separate(torch.randn(2, 1, 300)).shape == (2, 3, 300)

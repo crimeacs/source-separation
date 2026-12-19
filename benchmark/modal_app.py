@@ -1363,6 +1363,225 @@ def evaluate_components(task: str = "aftershock", three: str = "dprnn-3c", one: 
     return result
 
 
+@app.function(image=seisbench_image, volumes={"/data": volume}, gpu="L40S", timeout=4 * 3600, cpu=8, memory=32768)
+def cdiffsd_table(
+    models: str = "dprnn-deep,tf", task: str = "denoise", seed: int = 0, start: int = 700, length: int = 3000
+):
+    """Score denoising models the way Table 1 of Trappolini et al. (2024, CDiffSD) is built.
+
+    What follows the paper: the test earthquakes and noise of its Zenodo record, each trace divided by
+    its peak over the three components, noisy = earthquake + NRF * noise with NRF drawn from
+    0.40, 0.41 ... 0.65, 30 s windows, median output SNR as 10 log10(std after P / std before P),
+    median zero-lag correlation with the clean earthquake, and PhaseNet recall within 50 samples of
+    the STEAD arrival labels.
+
+    What the paper and its code leave open, and is chosen here: the window starts at sample 700 (the
+    only value in the authors' configuration), earthquake i is paired with noise i (modulo the number
+    of usable noise traces), the NRF draw is seeded, the SNR windows are everything before and after
+    the labelled P, and the PhaseNet weights and threshold are those that best reproduce the paper's
+    own recall for the clean and the noisy records (0.98 and 0.55 for P, 0.93 and 0.87 for S). That
+    choice uses no denoised output. Every model denoises one component at a time.
+    """
+    import json
+    import sys
+
+    import numpy as np
+    import pandas as pd
+    import torch
+
+    sys.path.insert(0, "/repo/benchmark")
+    import obspy
+    import seisbench.models as sbm
+
+    from sedenoss import Separator
+
+    earthquakes = np.load(DATA / "eq_test.npy")  # [n, 3, 6000], Z N E
+    noise = np.load(DATA / "noise_test.npy")
+    meta = pd.read_csv(DATA / "eq_test_meta.csv")
+    n = len(earthquakes)
+    assert len(meta) == n
+    p_label = meta["p_arrival_sample"].to_numpy().astype(int) - start
+    s_label = meta["s_arrival_sample"].to_numpy().astype(int) - start
+    rng = np.random.default_rng(seed)
+    nrf = rng.integers(40, 66, size=n) / 100.0
+    noise = noise[np.arange(n) % len(noise)]
+    earthquakes = earthquakes / np.abs(earthquakes).max(axis=(1, 2), keepdims=True)
+    noise = noise / np.abs(noise).max(axis=(1, 2), keepdims=True) * nrf[:, None, None]
+    window = slice(start, start + length)
+    clean = earthquakes[:, :, window].astype(np.float32)
+    noise = noise[:, :, window].astype(np.float32)
+    noisy = clean + noise
+    print(
+        f"{n} test records, {len(np.unique(np.arange(n) % len(noise)))} noise traces, window {length} samples",
+        flush=True,
+    )
+
+    def per_component(fn, data):
+        """Apply a one-component denoiser to every component: [n, 3, T] -> [n, 3, T]."""
+        flat = torch.from_numpy(data.reshape(-1, data.shape[-1]))
+        return fn(flat).numpy().reshape(data.shape)
+
+    def with_model(module):
+        def fn(flat):
+            with torch.no_grad():
+                return torch.cat([module(flat[i : i + 96].cuda())[:, 0].float().cpu() for i in range(0, len(flat), 96)])
+
+        return fn
+
+    def deepdenoiser(flat):
+        model = sbm.DeepDenoiser.from_pretrained("original").cuda().eval()
+        out = np.zeros(flat.shape, dtype=np.float32)
+        for begin in range(0, len(flat), 100):
+            stream = obspy.Stream(
+                [
+                    obspy.Trace(
+                        flat[i].numpy().astype(np.float64),
+                        header=dict(network="XX", station=f"S{i - begin:03d}", channel="HHZ", sampling_rate=100.0),
+                    )
+                    for i in range(begin, min(begin + 100, len(flat)))
+                ]
+            )
+            for tr in model.annotate(stream):
+                data = tr.data[: flat.shape[-1]]
+                out[begin + int(tr.stats.station[1:]), : len(data)] = data
+            if begin % 3000 == 0:
+                print(f"DeepDenoiser {begin}/{len(flat)}", flush=True)
+        return torch.from_numpy(out)
+
+    records = {"earthquake (clean)": clean, "earthquake + noise (input)": noisy}
+    records["DeepDenoiser (SeisBench, pretrained)"] = per_component(deepdenoiser, noisy)
+    quiet = {}
+    for name in models.split(","):
+        run_task, _, run_name = name.rpartition("/")  # "dprnn-deep" or "denoise-full/dprnn-deep"
+        checkpoint = RUNS / (run_task or task) / run_name / "best.ckpt"
+        module = Separator.load_from_checkpoint(checkpoint, map_location="cuda").eval()
+        if module.hparams.permutation_invariant:
+            raise ValueError(f"{name} has no fixed output order, so its earthquake output is not known")
+        records[name] = per_component(with_model(module), noisy)
+        # Noise alone in, as in the paper's section 5: the output should stay within 0.02 of zero
+        # when the input noise has peak 1.
+        alone = noise / np.abs(noise).max(axis=(1, 2), keepdims=True)
+        out = per_component(with_model(module), alone.astype(np.float32))
+        quiet[name] = float((np.abs(out).max(axis=2) <= 0.02).mean())
+        print("denoised with", name, "noise-only outputs within 0.02:", round(quiet[name], 3), flush=True)
+
+    def probabilities(weights, data):
+        picker = sbm.PhaseNet.from_pretrained(weights).cuda().eval()
+        order = [picker.labels.index(c) for c in "PS"]
+        x = torch.from_numpy(data)
+        x = torch.nn.functional.pad(x, (0, picker.in_samples - x.shape[-1]))
+        x = x - x.mean(-1, keepdim=True)
+        x = x / (x.std(-1, keepdim=True) + 1e-10)
+        with torch.no_grad():
+            out = torch.cat([picker(x[i : i + 256].cuda()).cpu() for i in range(0, len(x), 256)])
+        return out[:, order, : data.shape[-1]].numpy()  # [n, 2, T], P then S
+
+    def picks(prob, threshold):
+        """Recall and residuals of picks within 50 samples of the label."""
+        out = {}
+        for k, (phase, label) in enumerate((("P", p_label), ("S", s_label))):
+            valid = (label >= 50) & (label < length - 50)
+            hit, residual = [], []
+            for i in np.where(valid)[0]:
+                near = prob[i, k, label[i] - 50 : label[i] + 51]
+                found = near.max() >= threshold
+                hit.append(found)
+                if found:
+                    residual.append(int(near.argmax()) - 50)
+            hit = np.array(hit)
+            boot = np.random.default_rng(0).integers(len(hit), size=(500, len(hit)))
+            out[phase] = dict(
+                recall=float(hit.mean()),
+                recall_ci95=np.percentile(hit[boot].mean(1), [2.5, 97.5]).tolist(),
+                residual_mean=float(np.mean(residual)) if residual else None,
+                residual_std=float(np.std(residual)) if residual else None,
+                n=int(valid.sum()),
+            )
+        return out
+
+    anchors = {"earthquake (clean)": (0.98, 0.93), "earthquake + noise (input)": (0.55, 0.87)}
+    grid, best = {}, None
+    for weights in ("original", "stead"):
+        probs = {name: probabilities(weights, records[name]) for name in anchors}
+        for threshold in (0.05, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7):
+            got = {name: picks(probs[name], threshold) for name in anchors}
+            miss = sum(
+                abs(got[name]["P"]["recall"] - a[0]) + abs(got[name]["S"]["recall"] - a[1])
+                for name, a in anchors.items()
+            )
+            grid[f"{weights} {threshold}"] = dict(
+                miss=miss, **{name: [got[name]["P"]["recall"], got[name]["S"]["recall"]] for name in anchors}
+            )
+            if best is None or miss < best[0]:
+                best = (miss, weights, threshold)
+    for key, row in grid.items():
+        print(
+            "picker",
+            key,
+            {k: (np.round(v, 3).tolist() if isinstance(v, list) else round(v, 3)) for k, v in row.items()},
+            flush=True,
+        )
+    _, weights, threshold = best
+    print(f"picker chosen from the paper's clean and noisy recall: {weights}, threshold {threshold}", flush=True)
+
+    def waveform_scores(estimate):
+        out = {}
+        for c, component in enumerate("ZNE"):
+            ratio, cc = [], []
+            for i in range(n):
+                p = p_label[i]
+                if p < 20 or p > length - 20:
+                    continue
+                x = estimate[i, c]
+                ratio.append(10 * np.log10((x[p:].std() + 1e-20) / (x[:p].std() + 1e-20)))
+                a, b = x - x.mean(), clean[i, c] - clean[i, c].mean()
+                cc.append(float((a * b).sum() / (np.linalg.norm(a) * np.linalg.norm(b) + 1e-20)))
+            out[component] = dict(snr_median_db=float(np.median(ratio)), cc_median=float(np.median(cc)))
+        out["all"] = dict(
+            snr_median_db=float(np.mean([out[c]["snr_median_db"] for c in "ZNE"])),
+            cc_median=float(np.mean([out[c]["cc_median"] for c in "ZNE"])),
+        )
+        return out
+
+    rows = {}
+    for name, estimate in records.items():
+        rows[name] = dict(waveform=waveform_scores(estimate), picks=picks(probabilities(weights, estimate), threshold))
+        if name in quiet:
+            rows[name]["noise_only_within_0.02"] = quiet[name]
+        w, k = rows[name]["waveform"], rows[name]["picks"]
+        print(
+            f"{name}: SNR {w['all']['snr_median_db']:.2f} dB (E {w['E']['snr_median_db']:.2f}), "
+            f"CC {w['all']['cc_median']:.3f} (E {w['E']['cc_median']:.3f}), "
+            f"P recall {k['P']['recall']:.3f} ({k['P']['residual_mean']:.2f} +- "
+            f"{k['P']['residual_std']:.2f}), S recall {k['S']['recall']:.3f}",
+            flush=True,
+        )
+    published = {
+        "earthquake (clean)": dict(P=0.98, S=0.93),
+        "earthquake + noise (input)": dict(P=0.55, S=0.87),
+        "DeepDenoiser (retrained by the authors)": dict(
+            snr=11.796, cc=0.891, P=0.60, S=0.89, P_mean=-1.22, P_std=17.18
+        ),
+        "CDiffSD direct, 300 steps": dict(snr=13.900, cc=0.948, P=0.84, S=0.91, P_mean=-5.97, P_std=18.24),
+        "CDiffSD sampling, 300 steps": dict(snr=13.928, cc=0.943, P=0.90, S=0.92, P_mean=-0.41, P_std=13.90),
+        "CDiffSD noise-only within 0.02": dict(direct=0.603, sampling=0.886),
+    }
+    result = dict(
+        n=n,
+        seed=seed,
+        start=start,
+        length=length,
+        picker=dict(weights=weights, threshold=threshold, grid=grid),
+        rows=rows,
+        published=published,
+    )
+    Path(f"/data/results/cdiffsd_table{'' if task == 'denoise' else '_' + task}.json").write_text(
+        json.dumps(result, indent=1)
+    )
+    volume.commit()
+    return result
+
+
 @app.function(image=association_image, volumes={"/data": volume}, timeout=3 * 3600, cpu=16, memory=32768)
 def associate(
     task: str = "aftershock",
