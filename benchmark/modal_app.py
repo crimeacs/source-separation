@@ -145,8 +145,11 @@ RUNS = Path("/data/runs")
 
 
 @app.function(image=image, volumes={"/data": volume}, gpu="L40S", timeout=6 * 3600, cpu=12, memory=32768)
-def train(name: str, task: str, hours: float = 2.5, batch_size: int = 32, max_steps: int = -1):
-    """Train one model for a fixed wall-clock budget and keep the best validation checkpoint."""
+def train(name: str, task: str, hours: float = 2.5, batch_size: int = 32, max_steps: int = -1, seed: int = 42):
+    """Train one model for a fixed wall-clock budget and keep the best validation checkpoint.
+
+    A seed other than the default trains into its own folder (``name-s<seed>``), to measure run-to-run spread.
+    """
     import json
     import sys
     import time
@@ -163,8 +166,8 @@ def train(name: str, task: str, hours: float = 2.5, batch_size: int = 32, max_st
     from sedenoss import SeismicDataModule, Separator
 
     torch.set_float32_matmul_precision("high")
-    L.seed_everything(42)
-    run_dir = RUNS / task / name
+    L.seed_everything(seed)
+    run_dir = RUNS / task / (name if seed == 42 else f"{name}-s{seed}")
     run_dir.mkdir(parents=True, exist_ok=True)
 
     data = SeismicDataModule(
@@ -226,7 +229,7 @@ def train(name: str, task: str, hours: float = 2.5, batch_size: int = 32, max_st
         parameters=n_params,
         hours=hours,
         batch_size=batch_size,
-        seed=42,
+        seed=seed,
         data="stead_cdiffsd (zenodo.10972601), Z component, 100 Hz",
         gpu="L40S",
         sampling_rate=SAMPLING_RATE,
@@ -1580,6 +1583,31 @@ def cdiffsd_table(
     )
     volume.commit()
     return result
+
+
+@app.function(image=seisbench_image, volumes={"/data": volume}, timeout=12 * 3600, cpu=4, memory=32768)
+def fetch_seisbench(name: str = "GEOFON"):
+    """Download one SeisBench benchmark dataset to the volume and print what it holds."""
+    import os
+
+    os.environ["SEISBENCH_CACHE_ROOT"] = "/data/seisbench"
+    import seisbench.data as sbd
+
+    dataset = getattr(sbd, name)()
+    meta = dataset.metadata
+    print(f"{name}: {len(dataset)} traces, columns {list(meta.columns)}", flush=True)
+    for column in (
+        "trace_sampling_rate_hz",
+        "source_magnitude",
+        "path_ep_distance_deg",
+        "path_ep_distance_km",
+        "split",
+    ):
+        if column in meta:
+            values = meta[column]
+            print(column, values.describe().to_dict() if values.dtype != object else values.value_counts().to_dict())
+    volume.commit()
+    return len(dataset)
 
 
 @app.function(image=association_image, volumes={"/data": volume}, timeout=3 * 3600, cpu=16, memory=32768)

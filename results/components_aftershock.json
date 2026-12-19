@@ -1,0 +1,27 @@
+{
+ "task": "aftershock",
+ "n_mixtures": 2000,
+ "models": {
+  "dprnn-3c": {
+   "component Z": 12.890681266784668,
+   "component N": 13.905284881591797,
+   "component E": 14.060958862304688,
+   "all components": 13.618975639343262,
+   "all components ci95": [
+    13.348766565322876,
+    13.902331972122193
+   ],
+   "one order for the station": 13.868856430053711
+  },
+  "dprnn-3": {
+   "component Z": 13.525003433227539,
+   "component N": 13.741766929626465,
+   "component E": 14.017597198486328,
+   "all components": 13.761455535888672,
+   "all components ci95": [
+    13.475522565841676,
+    14.049248194694519
+   ]
+  }
+ }
+}
