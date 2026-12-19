@@ -1,0 +1,906 @@
+{
+ "detection": [
+  {
+   "band": "broad",
+   "arm": "as recorded",
+   "beta": [
+    -4.3059257298073135,
+    3.6725011328899893,
+    3.4155984080063364
+   ],
+   "first 30 min": {
+    "half_db": 26.141008265003187,
+    "ceiling": 0.979614666993713
+   },
+   "after 2 h": {
+    "half_db": 22.309354037864395,
+    "ceiling": 0.9709100776422545
+   }
+  },
+  {
+   "band": "broad",
+   "arm": "separated",
+   "beta": [
+    -2.93464142265912,
+    3.013769868082591,
+    2.915750627992626
+   ],
+   "first 30 min": {
+    "half_db": 23.40735741095199,
+    "ceiling": 0.9536438278784899
+   },
+   "after 2 h": {
+    "half_db": 17.465236574053275,
+    "ceiling": 0.9497706635900534
+   }
+  },
+  {
+   "band": "high",
+   "arm": "as recorded",
+   "beta": [
+    -3.95857464716968,
+    3.481364657044967,
+    3.610360361725759
+   ],
+   "first 30 min": {
+    "half_db": 26.412088087442292,
+    "ceiling": 0.9834371563852118
+   },
+   "after 2 h": {
+    "half_db": 20.474901080472716,
+    "ceiling": 0.9761082161667984
+   }
+  },
+  {
+   "band": "high",
+   "arm": "separated",
+   "beta": [
+    -2.8322350216827648,
+    2.9617663429305603,
+    3.0932417175603186
+   ],
+   "first 30 min": {
+    "half_db": 23.534369581310628,
+    "ceiling": 0.9566516463789371
+   },
+   "after 2 h": {
+    "half_db": 15.993787177748239,
+    "ceiling": 0.9584332842493203
+   }
+  }
+ ],
+ "fits": [
+  {
+   "mainshock": "m64",
+   "band": "broad",
+   "cutoff": 2.5,
+   "arm": "as recorded",
+   "raw": {
+    "c": 1584.893192461114,
+    "p": 0.8179103548769222,
+    "c_low": 1000.0,
+    "c_high": 1995.2623149688789,
+    "events": 2072,
+    "largest_weight": 1.0,
+    "stations": 14,
+    "start": 10.0
+   },
+   "corrected": {
+    "c": 0.1,
+    "p": 0.9131056136216518,
+    "c_low": null,
+    "c_high": 79.43282347242821,
+    "events": 1652,
+    "largest_weight": 7.955299254780093,
+    "stations": 14,
+    "start": 1207.5
+   }
+  },
+  {
+   "mainshock": "m64",
+   "band": "broad",
+   "cutoff": 2.5,
+   "arm": "separated",
+   "raw": {
+    "c": 1584.893192461114,
+    "p": 0.9852793596374229,
+    "c_low": 1258.9254117941687,
+    "c_high": 1995.2623149688789,
+    "events": 2880,
+    "largest_weight": 1.0,
+    "stations": 14,
+    "start": 10.0
+   },
+   "corrected": {
+    "c": 0.1,
+    "p": 0.9512323808399901,
+    "c_low": null,
+    "c_high": 79.43282347242821,
+    "events": 1969,
+    "largest_weight": 4.233124536976476,
+    "stations": 14,
+    "start": 1207.5
+   }
+  },
+  {
+   "mainshock": "m64",
+   "band": "broad",
+   "cutoff": 3.0,
+   "arm": "as recorded",
+   "raw": {
+    "c": 794.3282347242822,
+    "p": 0.894701703650649,
+    "c_low": 501.18723362727246,
+    "c_high": 1000.0,
+    "events": 1080,
+    "largest_weight": 1.0,
+    "stations": 14,
+    "start": 10.0
+   },
+   "corrected": {
+    "c": 0.1,
+    "p": 1.0006870682916031,
+    "c_low": null,
+    "c_high": 50.11872336272725,
+    "events": 903,
+    "largest_weight": 7.200248065233896,
+    "stations": 14,
+    "start": 960.0
+   }
+  },
+  {
+   "mainshock": "m64",
+   "band": "broad",
+   "cutoff": 3.0,
+   "arm": "separated",
+   "raw": {
+    "c": 794.3282347242822,
+    "p": 1.0240652984803043,
+    "c_low": 501.18723362727246,
+    "c_high": 1000.0,
+    "events": 1420,
+    "largest_weight": 1.0,
+    "stations": 14,
+    "start": 10.0
+   },
+   "corrected": {
+    "c": 0.1,
+    "p": 1.0173597131866154,
+    "c_low": null,
+    "c_high": 63.095734448019364,
+    "events": 1035,
+    "largest_weight": 4.140059692793521,
+    "stations": 14,
+    "start": 960.0
+   }
+  },
+  {
+   "mainshock": "m64",
+   "band": "broad",
+   "cutoff": 3.5,
+   "arm": "as recorded",
+   "raw": {
+    "c": 501.18723362727246,
+    "p": 0.9087054074841587,
+    "c_low": 251.18864315095823,
+    "c_high": 1000.0,
+    "events": 506,
+    "largest_weight": 1.0,
+    "stations": 14,
+    "start": 10.0
+   },
+   "corrected": {
+    "c": 0.1,
+    "p": 1.013615043604871,
+    "c_low": null,
+    "c_high": 63.095734448019364,
+    "events": 445,
+    "largest_weight": 7.706281306231738,
+    "stations": 14,
+    "start": 705.0
+   }
+  },
+  {
+   "mainshock": "m64",
+   "band": "broad",
+   "cutoff": 3.5,
+   "arm": "separated",
+   "raw": {
+    "c": 316.22776601683796,
+    "p": 0.9665243066958777,
+    "c_low": 199.52623149688807,
+    "c_high": 501.18723362727246,
+    "events": 674,
+    "largest_weight": 1.0,
+    "stations": 14,
+    "start": 10.0
+   },
+   "corrected": {
+    "c": 0.1,
+    "p": 1.0449583984893216,
+    "c_low": null,
+    "c_high": 25.11886431509582,
+    "events": 514,
+    "largest_weight": 4.142279505234128,
+    "stations": 14,
+    "start": 705.0
+   }
+  },
+  {
+   "mainshock": "m64",
+   "band": "broad",
+   "cutoff": 4.0,
+   "arm": "as recorded",
+   "raw": {
+    "c": 1584.893192461114,
+    "p": 1.1699606184082343,
+    "c_low": 63.095734448019364,
+    "c_high": 7943.282347242822,
+    "events": 220,
+    "largest_weight": 1.0,
+    "stations": 14,
+    "start": 10.0
+   },
+   "corrected": {
+    "c": 0.1,
+    "p": 0.841338943722222,
+    "c_low": null,
+    "c_high": 251.18864315095823,
+    "events": 194,
+    "largest_weight": 5.807685048346729,
+    "stations": 14,
+    "start": 572.5
+   }
+  },
+  {
+   "mainshock": "m64",
+   "band": "broad",
+   "cutoff": 4.0,
+   "arm": "separated",
+   "raw": {
+    "c": 251.18864315095823,
+    "p": 0.9530552748445136,
+    "c_low": 100.0,
+    "c_high": 630.9573444801937,
+    "events": 292,
+    "largest_weight": 1.0,
+    "stations": 14,
+    "start": 10.0
+   },
+   "corrected": {
+    "c": 0.1,
+    "p": 0.9016194745779234,
+    "c_low": null,
+    "c_high": 100.0,
+    "events": 222,
+    "largest_weight": 3.4234237375204084,
+    "stations": 14,
+    "start": 572.5
+   }
+  },
+  {
+   "mainshock": "m71",
+   "band": "broad",
+   "cutoff": 2.5,
+   "arm": "as recorded",
+   "raw": {
+    "c": 25118.864315095823,
+    "p": 0.5859876741834181,
+    "c_low": 7943.282347242822,
+    "c_high": null,
+    "events": 6889,
+    "largest_weight": 1.0,
+    "stations": 14,
+    "start": 10.0
+   },
+   "corrected": {
+    "c": 398.1071705534973,
+    "p": 0.6710296730703248,
+    "c_low": 39.810717055349734,
+    "c_high": 2511.886431509582,
+    "events": 3714,
+    "largest_weight": 5.76499104225884,
+    "stations": 14,
+    "start": 2967.5
+   }
+  },
+  {
+   "mainshock": "m71",
+   "band": "broad",
+   "cutoff": 2.5,
+   "arm": "separated",
+   "raw": {
+    "c": 10000.0,
+    "p": 0.6290404170481948,
+    "c_low": 7943.282347242822,
+    "c_high": 15848.93192461114,
+    "events": 12343,
+    "largest_weight": 1.0,
+    "stations": 14,
+    "start": 10.0
+   },
+   "corrected": {
+    "c": 398.1071705534973,
+    "p": 0.7462404002887506,
+    "c_low": 125.89254117941675,
+    "c_high": 1258.9254117941687,
+    "events": 5435,
+    "largest_weight": 3.303811905940121,
+    "stations": 14,
+    "start": 2967.5
+   }
+  },
+  {
+   "mainshock": "m71",
+   "band": "broad",
+   "cutoff": 3.0,
+   "arm": "as recorded",
+   "raw": {
+    "c": 6309.573444801943,
+    "p": 0.5683823634241747,
+    "c_low": 3981.0717055349774,
+    "c_high": 12589.254117941688,
+    "events": 4709,
+    "largest_weight": 1.0,
+    "stations": 14,
+    "start": 10.0
+   },
+   "corrected": {
+    "c": 158.48931924611142,
+    "p": 0.8174756274412206,
+    "c_low": 50.11872336272725,
+    "c_high": 398.1071705534973,
+    "events": 3115,
+    "largest_weight": 8.625096033157993,
+    "stations": 14,
+    "start": 2517.5
+   }
+  },
+  {
+   "mainshock": "m71",
+   "band": "broad",
+   "cutoff": 3.0,
+   "arm": "separated",
+   "raw": {
+    "c": 3981.0717055349774,
+    "p": 0.7258288198084731,
+    "c_low": 3162.2776601683795,
+    "c_high": 5011.872336272725,
+    "events": 7906,
+    "largest_weight": 1.0,
+    "stations": 14,
+    "start": 10.0
+   },
+   "corrected": {
+    "c": 199.52623149688807,
+    "p": 0.8712062868643866,
+    "c_low": 79.43282347242821,
+    "c_high": 398.1071705534973,
+    "events": 4302,
+    "largest_weight": 4.474169742893097,
+    "stations": 14,
+    "start": 2517.5
+   }
+  },
+  {
+   "mainshock": "m71",
+   "band": "broad",
+   "cutoff": 3.5,
+   "arm": "as recorded",
+   "raw": {
+    "c": 2511.886431509582,
+    "p": 0.6280891012448789,
+    "c_low": 1584.893192461114,
+    "c_high": 3981.0717055349774,
+    "events": 2858,
+    "largest_weight": 1.0,
+    "stations": 14,
+    "start": 10.0
+   },
+   "corrected": {
+    "c": 158.48931924611142,
+    "p": 0.9238967077485678,
+    "c_low": 79.43282347242821,
+    "c_high": 316.22776601683796,
+    "events": 2111,
+    "largest_weight": 6.29596498017719,
+    "stations": 14,
+    "start": 1660.0
+   }
+  },
+  {
+   "mainshock": "m71",
+   "band": "broad",
+   "cutoff": 3.5,
+   "arm": "separated",
+   "raw": {
+    "c": 1995.2623149688789,
+    "p": 0.8604919969540735,
+    "c_low": 1584.893192461114,
+    "c_high": 2511.886431509582,
+    "events": 4524,
+    "largest_weight": 1.0,
+    "stations": 14,
+    "start": 10.0
+   },
+   "corrected": {
+    "c": 251.18864315095823,
+    "p": 1.088482577091221,
+    "c_low": 199.52623149688807,
+    "c_high": 398.1071705534973,
+    "events": 2773,
+    "largest_weight": 3.6808863677603703,
+    "stations": 14,
+    "start": 1660.0
+   }
+  },
+  {
+   "mainshock": "m71",
+   "band": "broad",
+   "cutoff": 4.0,
+   "arm": "as recorded",
+   "raw": {
+    "c": 1995.2623149688789,
+    "p": 0.7732605614672993,
+    "c_low": 1258.9254117941687,
+    "c_high": 3162.2776601683795,
+    "events": 1634,
+    "largest_weight": 1.0,
+    "stations": 14,
+    "start": 10.0
+   },
+   "corrected": {
+    "c": 125.89254117941675,
+    "p": 0.9951245265683865,
+    "c_low": 63.095734448019364,
+    "c_high": 251.18864315095823,
+    "events": 1316,
+    "largest_weight": 7.7563698661668745,
+    "stations": 14,
+    "start": 1115.0
+   }
+  },
+  {
+   "mainshock": "m71",
+   "band": "broad",
+   "cutoff": 4.0,
+   "arm": "separated",
+   "raw": {
+    "c": 1584.893192461114,
+    "p": 1.0168451520832789,
+    "c_low": 1258.9254117941687,
+    "c_high": 1995.2623149688789,
+    "events": 2514,
+    "largest_weight": 1.0,
+    "stations": 14,
+    "start": 10.0
+   },
+   "corrected": {
+    "c": 199.52623149688807,
+    "p": 1.1902632316727741,
+    "c_low": 158.48931924611142,
+    "c_high": 316.22776601683796,
+    "events": 1671,
+    "largest_weight": 4.519433849182733,
+    "stations": 14,
+    "start": 1115.0
+   }
+  },
+  {
+   "mainshock": "m64",
+   "band": "high",
+   "cutoff": 2.5,
+   "arm": "as recorded",
+   "raw": {
+    "c": 1258.9254117941687,
+    "p": 0.760791280406876,
+    "c_low": 1000.0,
+    "c_high": 1995.2623149688789,
+    "events": 2141,
+    "largest_weight": 1.0,
+    "stations": 14,
+    "start": 10.0
+   },
+   "corrected": {
+    "c": 0.1,
+    "p": 0.8945643989670214,
+    "c_low": null,
+    "c_high": 79.43282347242821,
+    "events": 1877,
+    "largest_weight": 7.484375912957749,
+    "stations": 14,
+    "start": 1117.5
+   }
+  },
+  {
+   "mainshock": "m64",
+   "band": "high",
+   "cutoff": 2.5,
+   "arm": "separated",
+   "raw": {
+    "c": 1258.9254117941687,
+    "p": 0.9191693787355598,
+    "c_low": 1000.0,
+    "c_high": 1584.893192461114,
+    "events": 2871,
+    "largest_weight": 1.0,
+    "stations": 14,
+    "start": 10.0
+   },
+   "corrected": {
+    "c": 0.1,
+    "p": 0.9420393219639634,
+    "c_low": null,
+    "c_high": 125.89254117941675,
+    "events": 2285,
+    "largest_weight": 4.932243644248116,
+    "stations": 14,
+    "start": 1117.5
+   }
+  },
+  {
+   "mainshock": "m64",
+   "band": "high",
+   "cutoff": 3.0,
+   "arm": "as recorded",
+   "raw": {
+    "c": 630.9573444801937,
+    "p": 0.8470860122704833,
+    "c_low": 501.18723362727246,
+    "c_high": 1000.0,
+    "events": 1133,
+    "largest_weight": 1.0,
+    "stations": 14,
+    "start": 10.0
+   },
+   "corrected": {
+    "c": 0.1,
+    "p": 0.9889807159727447,
+    "c_low": null,
+    "c_high": 79.43282347242821,
+    "events": 1031,
+    "largest_weight": 7.813144204430034,
+    "stations": 14,
+    "start": 902.5
+   }
+  },
+  {
+   "mainshock": "m64",
+   "band": "high",
+   "cutoff": 3.0,
+   "arm": "separated",
+   "raw": {
+    "c": 630.9573444801937,
+    "p": 0.968953787708048,
+    "c_low": 501.18723362727246,
+    "c_high": 794.3282347242822,
+    "events": 1431,
+    "largest_weight": 1.0,
+    "stations": 14,
+    "start": 10.0
+   },
+   "corrected": {
+    "c": 12.589254117941675,
+    "p": 1.0139300454515705,
+    "c_low": null,
+    "c_high": 79.43282347242821,
+    "events": 1189,
+    "largest_weight": 5.120492335931514,
+    "stations": 14,
+    "start": 902.5
+   }
+  },
+  {
+   "mainshock": "m64",
+   "band": "high",
+   "cutoff": 3.5,
+   "arm": "as recorded",
+   "raw": {
+    "c": 630.9573444801937,
+    "p": 0.970551729981935,
+    "c_low": 398.1071705534973,
+    "c_high": 1258.9254117941687,
+    "events": 569,
+    "largest_weight": 1.0,
+    "stations": 14,
+    "start": 10.0
+   },
+   "corrected": {
+    "c": 158.48931924611142,
+    "p": 1.0362062664982377,
+    "c_low": 31.622776601683793,
+    "c_high": 316.22776601683796,
+    "events": 536,
+    "largest_weight": 6.208819017131732,
+    "stations": 14,
+    "start": 612.5
+   }
+  },
+  {
+   "mainshock": "m64",
+   "band": "high",
+   "cutoff": 3.5,
+   "arm": "separated",
+   "raw": {
+    "c": 398.1071705534973,
+    "p": 1.001067660747995,
+    "c_low": 251.18864315095823,
+    "c_high": 630.9573444801937,
+    "events": 723,
+    "largest_weight": 1.0,
+    "stations": 14,
+    "start": 10.0
+   },
+   "corrected": {
+    "c": 50.11872336272725,
+    "p": 1.038311839371059,
+    "c_low": null,
+    "c_high": 125.89254117941675,
+    "events": 627,
+    "largest_weight": 4.269225042275848,
+    "stations": 14,
+    "start": 612.5
+   }
+  },
+  {
+   "mainshock": "m64",
+   "band": "high",
+   "cutoff": 4.0,
+   "arm": "as recorded",
+   "raw": {
+    "c": 501.18723362727246,
+    "p": 0.9496583714204815,
+    "c_low": 125.89254117941675,
+    "c_high": 1584.893192461114,
+    "events": 267,
+    "largest_weight": 1.0,
+    "stations": 14,
+    "start": 10.0
+   },
+   "corrected": {
+    "c": 25.11886431509582,
+    "p": 0.9112332172579993,
+    "c_low": null,
+    "c_high": 199.52623149688807,
+    "events": 258,
+    "largest_weight": 5.410595258469338,
+    "stations": 14,
+    "start": 492.5
+   }
+  },
+  {
+   "mainshock": "m64",
+   "band": "high",
+   "cutoff": 4.0,
+   "arm": "separated",
+   "raw": {
+    "c": 316.22776601683796,
+    "p": 0.9742417005306893,
+    "c_low": 125.89254117941675,
+    "c_high": 630.9573444801937,
+    "events": 334,
+    "largest_weight": 1.0,
+    "stations": 14,
+    "start": 10.0
+   },
+   "corrected": {
+    "c": 0.1,
+    "p": 0.9665061699787837,
+    "c_low": null,
+    "c_high": 63.095734448019364,
+    "events": 303,
+    "largest_weight": 4.8706306618114255,
+    "stations": 14,
+    "start": 492.5
+   }
+  },
+  {
+   "mainshock": "m71",
+   "band": "high",
+   "cutoff": 2.5,
+   "arm": "as recorded",
+   "raw": {
+    "c": 19952.62314968883,
+    "p": 0.4473798946424595,
+    "c_low": 6309.573444801943,
+    "c_high": null,
+    "events": 7032,
+    "largest_weight": 1.0,
+    "stations": 14,
+    "start": 10.0
+   },
+   "corrected": {
+    "c": 316.22776601683796,
+    "p": 0.6350985768935973,
+    "c_low": 79.43282347242821,
+    "c_high": 1000.0,
+    "events": 4238,
+    "largest_weight": 6.081529701843158,
+    "stations": 14,
+    "start": 2517.5
+   }
+  },
+  {
+   "mainshock": "m71",
+   "band": "high",
+   "cutoff": 2.5,
+   "arm": "separated",
+   "raw": {
+    "c": 7943.282347242822,
+    "p": 0.531081087947022,
+    "c_low": 5011.872336272725,
+    "c_high": 12589.254117941688,
+    "events": 12471,
+    "largest_weight": 1.0,
+    "stations": 14,
+    "start": 10.0
+   },
+   "corrected": {
+    "c": 630.9573444801937,
+    "p": 0.759753328454677,
+    "c_low": 316.22776601683796,
+    "c_high": 1258.9254117941687,
+    "events": 6462,
+    "largest_weight": 3.4802292629333724,
+    "stations": 14,
+    "start": 2517.5
+   }
+  },
+  {
+   "mainshock": "m71",
+   "band": "high",
+   "cutoff": 3.0,
+   "arm": "as recorded",
+   "raw": {
+    "c": 5011.872336272725,
+    "p": 0.4532579890740131,
+    "c_low": 2511.886431509582,
+    "c_high": 10000.0,
+    "events": 5021,
+    "largest_weight": 1.0,
+    "stations": 14,
+    "start": 10.0
+   },
+   "corrected": {
+    "c": 199.52623149688807,
+    "p": 0.7881443847061568,
+    "c_low": 100.0,
+    "c_high": 398.1071705534973,
+    "events": 3587,
+    "largest_weight": 6.856865407684743,
+    "stations": 14,
+    "start": 2272.5
+   }
+  },
+  {
+   "mainshock": "m71",
+   "band": "high",
+   "cutoff": 3.0,
+   "arm": "separated",
+   "raw": {
+    "c": 3162.2776601683795,
+    "p": 0.617503603690085,
+    "c_low": 2511.886431509582,
+    "c_high": 3981.0717055349774,
+    "events": 8327,
+    "largest_weight": 1.0,
+    "stations": 14,
+    "start": 10.0
+   },
+   "corrected": {
+    "c": 316.22776601683796,
+    "p": 0.8547288694771951,
+    "c_low": 199.52623149688807,
+    "c_high": 501.18723362727246,
+    "events": 5110,
+    "largest_weight": 4.00645055868578,
+    "stations": 14,
+    "start": 2272.5
+   }
+  },
+  {
+   "mainshock": "m71",
+   "band": "high",
+   "cutoff": 3.5,
+   "arm": "as recorded",
+   "raw": {
+    "c": 2511.886431509582,
+    "p": 0.5586212101798663,
+    "c_low": 1258.9254117941687,
+    "c_high": 3981.0717055349774,
+    "events": 3191,
+    "largest_weight": 1.0,
+    "stations": 14,
+    "start": 10.0
+   },
+   "corrected": {
+    "c": 100.0,
+    "p": 0.8748277905741539,
+    "c_low": 50.11872336272725,
+    "c_high": 199.52623149688807,
+    "events": 2495,
+    "largest_weight": 7.551517917051611,
+    "stations": 14,
+    "start": 1405.0
+   }
+  },
+  {
+   "mainshock": "m71",
+   "band": "high",
+   "cutoff": 3.5,
+   "arm": "separated",
+   "raw": {
+    "c": 1995.2623149688789,
+    "p": 0.7685499488440882,
+    "c_low": 1584.893192461114,
+    "c_high": 2511.886431509582,
+    "events": 5022,
+    "largest_weight": 1.0,
+    "stations": 14,
+    "start": 10.0
+   },
+   "corrected": {
+    "c": 199.52623149688807,
+    "p": 0.9966093315092466,
+    "c_low": 125.89254117941675,
+    "c_high": 251.18864315095823,
+    "events": 3398,
+    "largest_weight": 4.826019678834779,
+    "stations": 14,
+    "start": 1405.0
+   }
+  },
+  {
+   "mainshock": "m71",
+   "band": "high",
+   "cutoff": 4.0,
+   "arm": "as recorded",
+   "raw": {
+    "c": 1584.893192461114,
+    "p": 0.6852905465415827,
+    "c_low": 1000.0,
+    "c_high": 2511.886431509582,
+    "events": 1846,
+    "largest_weight": 1.0,
+    "stations": 14,
+    "start": 10.0
+   },
+   "corrected": {
+    "c": 100.0,
+    "p": 0.9724307991814007,
+    "c_low": 50.11872336272725,
+    "c_high": 199.52623149688807,
+    "events": 1541,
+    "largest_weight": 8.23941968430454,
+    "stations": 14,
+    "start": 1010.0
+   }
+  },
+  {
+   "mainshock": "m71",
+   "band": "high",
+   "cutoff": 4.0,
+   "arm": "separated",
+   "raw": {
+    "c": 1584.893192461114,
+    "p": 0.9428492932665511,
+    "c_low": 1000.0,
+    "c_high": 1995.2623149688789,
+    "events": 2800,
+    "largest_weight": 1.0,
+    "stations": 14,
+    "start": 10.0
+   },
+   "corrected": {
+    "c": 199.52623149688807,
+    "p": 1.1447441693210962,
+    "c_low": 125.89254117941675,
+    "c_high": 251.18864315095823,
+    "events": 2038,
+    "largest_weight": 4.926001355094537,
+    "stations": 14,
+    "start": 1010.0
+   }
+  }
+ ]
+}

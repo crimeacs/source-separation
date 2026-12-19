@@ -1,0 +1,117 @@
+{
+  "task": "mixed",
+  "n_test": 5994,
+  "results": {
+    "mixture (no processing)": {
+      "si_sdr": 0.0006220251088961959,
+      "snr": 5.8318172513338595e-09,
+      "cc": 0.6829320788383484,
+      "si_sdr_improvement": 0.0,
+      "snr_improvement": 0.0,
+      "si_sdr_improvement_ci95": [
+        0.0,
+        0.0
+      ]
+    },
+    "dprnn-deep": {
+      "si_sdr": 8.148683547973633,
+      "snr": 9.0460205078125,
+      "cc": 0.8875224590301514,
+      "si_sdr_improvement": 8.14806079864502,
+      "snr_improvement": 9.0460205078125,
+      "si_sdr_improvement_ci95": [
+        8.016164779663086,
+        8.27246379852295
+      ],
+      "name": "dprnn-deep",
+      "task": "mixed",
+      "parameters": 1492736,
+      "epochs": 30,
+      "steps": 29703,
+      "train_hours": 2.5030848983923595,
+      "best_val_si_sdr": 8.172410011291504,
+      "gpu": "L40S",
+      "batch_size": 32
+    },
+    "dprnn-paper": {
+      "si_sdr": 4.34311056137085,
+      "snr": -7.364029407501221,
+      "cc": 0.06869041174650192,
+      "si_sdr_improvement": 4.342487812042236,
+      "snr_improvement": -7.364029407501221,
+      "si_sdr_improvement_ci95": [
+        4.2576680183410645,
+        4.424611568450928
+      ],
+      "name": "dprnn-paper",
+      "task": "mixed",
+      "parameters": 331776,
+      "epochs": 108,
+      "steps": 109417,
+      "train_hours": 2.5019619468185637,
+      "best_val_si_sdr": 4.400355815887451,
+      "gpu": "L40S",
+      "batch_size": 32
+    },
+    "tf": {
+      "si_sdr": 8.902013778686523,
+      "snr": 9.68326187133789,
+      "cc": 0.8997055888175964,
+      "si_sdr_improvement": 8.901392936706543,
+      "snr_improvement": 9.68326187133789,
+      "si_sdr_improvement_ci95": [
+        8.764957427978516,
+        9.0376558303833
+      ],
+      "name": "tf",
+      "task": "mixed",
+      "parameters": 2075684,
+      "epochs": 20,
+      "steps": 19929,
+      "train_hours": 2.5036091001828513,
+      "best_val_si_sdr": 8.897746086120605,
+      "gpu": "L40S",
+      "batch_size": 32
+    },
+    "tf-demix": {
+      "si_sdr": 8.719691276550293,
+      "snr": 9.531492233276367,
+      "cc": 0.8958520889282227,
+      "si_sdr_improvement": 8.71906852722168,
+      "snr_improvement": 9.531492233276367,
+      "si_sdr_improvement_ci95": [
+        8.57472038269043,
+        8.849865913391113
+      ],
+      "name": "tf-demix",
+      "task": "mixed",
+      "parameters": 2094306,
+      "epochs": 14,
+      "steps": 13209,
+      "train_hours": 2.5060887191030714,
+      "best_val_si_sdr": 8.738396644592285,
+      "gpu": "L40S",
+      "batch_size": 32
+    },
+    "tf-demix-mc": {
+      "si_sdr": 8.6509428024292,
+      "snr": 9.456161499023438,
+      "cc": 0.8945425152778625,
+      "si_sdr_improvement": 8.650321006774902,
+      "snr_improvement": 9.456161499023438,
+      "si_sdr_improvement_ci95": [
+        8.515835762023926,
+        8.782793998718262
+      ],
+      "name": "tf-demix-mc",
+      "task": "mixed",
+      "parameters": 2094306,
+      "epochs": 13,
+      "steps": 13192,
+      "train_hours": 2.5066649476687113,
+      "best_val_si_sdr": 8.64699935913086,
+      "gpu": "L40S",
+      "batch_size": 32
+    }
+  }
+}

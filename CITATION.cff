@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the article below."
+title: "SEDENOSS: SEparating and DENOising Seismic Signals with dual-path recurrent neural network architecture"
+type: software
+authors:
+  - family-names: Novoselov
+    given-names: Artemii
+  - family-names: Balazs
+    given-names: Peter
+  - family-names: Bokelmann
+    given-names: Götz
+license: MIT
+repository-code: "https://github.com/crimeacs/source-separation"
+preferred-citation:
+  type: article
+  title: "SEDENOSS: SEparating and DENOising Seismic Signals With Dual-Path Recurrent Neural Network Architecture"
+  authors:
+    - family-names: Novoselov
+      given-names: Artemii
+    - family-names: Balazs
+      given-names: Peter
+    - family-names: Bokelmann
+      given-names: Götz
+  journal: "Journal of Geophysical Research: Solid Earth"
+  volume: 127
+  issue: 3
+  start: e2021JB023183
+  year: 2022
+  doi: "10.1029/2021JB023183"

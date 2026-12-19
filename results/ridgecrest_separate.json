@@ -1,0 +1,350 @@
+{
+ "task": "separate",
+ "window": "2019-07-04T17:33:00.000000Z + 61 min",
+ "stations": [
+  "CLC",
+  "WRC2",
+  "LRL",
+  "WBM",
+  "SRT",
+  "JRC2",
+  "WCS2",
+  "WBS",
+  "CCC",
+  "MPM",
+  "WOR",
+  "SLA",
+  "DTP",
+  "TOW2"
+ ],
+ "models_finished": {
+  "dprnn-deep": false,
+  "dprnn-paper": false,
+  "tf": false,
+  "tf-demix": false
+ },
+ "picker": "PhaseNet (stead, SeisBench)",
+ "threshold": 0.3,
+ "tolerance_s": 0.5,
+ "events": 176,
+ "overall": {
+  "as recorded": {
+   "analyst_picks": 2803,
+   "recovered": 1542,
+   "recall": 0.5501248662147699
+  },
+  "dprnn-deep": {
+   "analyst_picks": 2803,
+   "recovered": 1962,
+   "recall": 0.6999643239386372
+  },
+  "dprnn-paper": {
+   "analyst_picks": 2803,
+   "recovered": 1690,
+   "recall": 0.6029254370317517
+  },
+  "tf": {
+   "analyst_picks": 2803,
+   "recovered": 1983,
+   "recall": 0.7074562968248306
+  },
+  "tf-demix": {
+   "analyst_picks": 2803,
+   "recovered": 1959,
+   "recall": 0.6988940420977524
+  }
+ },
+ "by_phase": {
+  "P": {
+   "as recorded": {
+    "analyst_picks": 1474,
+    "recovered": 688,
+    "recall": 0.46675712347354137
+   },
+   "dprnn-deep": {
+    "analyst_picks": 1474,
+    "recovered": 952,
+    "recall": 0.6458616010854816
+   },
+   "dprnn-paper": {
+    "analyst_picks": 1474,
+    "recovered": 762,
+    "recall": 0.5169606512890095
+   },
+   "tf": {
+    "analyst_picks": 1474,
+    "recovered": 958,
+    "recall": 0.649932157394844
+   },
+   "tf-demix": {
+    "analyst_picks": 1474,
+    "recovered": 949,
+    "recall": 0.6438263229308006
+   }
+  },
+  "S": {
+   "as recorded": {
+    "analyst_picks": 1329,
+    "recovered": 854,
+    "recall": 0.6425884123401053
+   },
+   "dprnn-deep": {
+    "analyst_picks": 1329,
+    "recovered": 1010,
+    "recall": 0.7599699021820918
+   },
+   "dprnn-paper": {
+    "analyst_picks": 1329,
+    "recovered": 928,
+    "recall": 0.6982693754702785
+   },
+   "tf": {
+    "analyst_picks": 1329,
+    "recovered": 1025,
+    "recall": 0.7712565838976674
+   },
+   "tf-demix": {
+    "analyst_picks": 1329,
+    "recovered": 1010,
+    "recall": 0.7599699021820918
+   }
+  }
+ },
+ "by_minutes": {
+  "0-5 min": {
+   "as recorded": {
+    "analyst_picks": 140,
+    "recovered": 70,
+    "recall": 0.5
+   },
+   "dprnn-deep": {
+    "analyst_picks": 140,
+    "recovered": 89,
+    "recall": 0.6357142857142857
+   },
+   "dprnn-paper": {
+    "analyst_picks": 140,
+    "recovered": 77,
+    "recall": 0.55
+   },
+   "tf": {
+    "analyst_picks": 140,
+    "recovered": 86,
+    "recall": 0.6142857142857143
+   },
+   "tf-demix": {
+    "analyst_picks": 140,
+    "recovered": 84,
+    "recall": 0.6
+   }
+  },
+  "5-15 min": {
+   "as recorded": {
+    "analyst_picks": 535,
+    "recovered": 326,
+    "recall": 0.6093457943925233
+   },
+   "dprnn-deep": {
+    "analyst_picks": 535,
+    "recovered": 407,
+    "recall": 0.7607476635514019
+   },
+   "dprnn-paper": {
+    "analyst_picks": 535,
+    "recovered": 355,
+    "recall": 0.6635514018691588
+   },
+   "tf": {
+    "analyst_picks": 535,
+    "recovered": 418,
+    "recall": 0.7813084112149533
+   },
+   "tf-demix": {
+    "analyst_picks": 535,
+    "recovered": 400,
+    "recall": 0.7476635514018691
+   }
+  },
+  "15-30 min": {
+   "as recorded": {
+    "analyst_picks": 642,
+    "recovered": 353,
+    "recall": 0.5498442367601246
+   },
+   "dprnn-deep": {
+    "analyst_picks": 642,
+    "recovered": 456,
+    "recall": 0.7102803738317757
+   },
+   "dprnn-paper": {
+    "analyst_picks": 642,
+    "recovered": 392,
+    "recall": 0.6105919003115264
+   },
+   "tf": {
+    "analyst_picks": 642,
+    "recovered": 457,
+    "recall": 0.7118380062305296
+   },
+   "tf-demix": {
+    "analyst_picks": 642,
+    "recovered": 464,
+    "recall": 0.7227414330218068
+   }
+  },
+  "30-61 min": {
+   "as recorded": {
+    "analyst_picks": 1486,
+    "recovered": 793,
+    "recall": 0.5336473755047106
+   },
+   "dprnn-deep": {
+    "analyst_picks": 1486,
+    "recovered": 1010,
+    "recall": 0.6796769851951547
+   },
+   "dprnn-paper": {
+    "analyst_picks": 1486,
+    "recovered": 866,
+    "recall": 0.5827725437415882
+   },
+   "tf": {
+    "analyst_picks": 1486,
+    "recovered": 1022,
+    "recall": 0.6877523553162853
+   },
+   "tf-demix": {
+    "analyst_picks": 1486,
+    "recovered": 1011,
+    "recall": 0.680349932705249
+   }
+  }
+ },
+ "by_magnitude": {
+  "M 0-2": {
+   "as recorded": {
+    "analyst_picks": 251,
+    "recovered": 66,
+    "recall": 0.26294820717131473
+   },
+   "dprnn-deep": {
+    "analyst_picks": 251,
+    "recovered": 110,
+    "recall": 0.43824701195219123
+   },
+   "dprnn-paper": {
+    "analyst_picks": 251,
+    "recovered": 65,
+    "recall": 0.2589641434262948
+   },
+   "tf": {
+    "analyst_picks": 251,
+    "recovered": 97,
+    "recall": 0.38645418326693226
+   },
+   "tf-demix": {
+    "analyst_picks": 251,
+    "recovered": 104,
+    "recall": 0.41434262948207173
+   }
+  },
+  "M 2-3": {
+   "as recorded": {
+    "analyst_picks": 1469,
+    "recovered": 711,
+    "recall": 0.48400272294077606
+   },
+   "dprnn-deep": {
+    "analyst_picks": 1469,
+    "recovered": 976,
+    "recall": 0.6643975493533015
+   },
+   "dprnn-paper": {
+    "analyst_picks": 1469,
+    "recovered": 814,
+    "recall": 0.5541184479237576
+   },
+   "tf": {
+    "analyst_picks": 1469,
+    "recovered": 984,
+    "recall": 0.6698434309053778
+   },
+   "tf-demix": {
+    "analyst_picks": 1469,
+    "recovered": 978,
+    "recall": 0.6657590197413207
+   }
+  },
+  "M 3-10": {
+   "as recorded": {
+    "analyst_picks": 1083,
+    "recovered": 765,
+    "recall": 0.7063711911357341
+   },
+   "dprnn-deep": {
+    "analyst_picks": 1083,
+    "recovered": 876,
+    "recall": 0.8088642659279779
+   },
+   "dprnn-paper": {
+    "analyst_picks": 1083,
+    "recovered": 811,
+    "recall": 0.7488457987072945
+   },
+   "tf": {
+    "analyst_picks": 1083,
+    "recovered": 902,
+    "recall": 0.8328716528162512
+   },
+   "tf-demix": {
+    "analyst_picks": 1083,
+    "recovered": 877,
+    "recall": 0.8097876269621422
+   }
+  }
+ },
+ "paired": {
+  "dprnn-deep": {
+   "only_after_separation": 484,
+   "only_as_recorded": 64,
+   "either": 2026
+  },
+  "dprnn-paper": {
+   "only_after_separation": 248,
+   "only_as_recorded": 100,
+   "either": 1790
+  },
+  "tf": {
+   "only_after_separation": 513,
+   "only_as_recorded": 72,
+   "either": 2055
+  },
+  "tf-demix": {
+   "only_after_separation": 481,
+   "only_as_recorded": 64,
+   "either": 2023
+  }
+ },
+ "total_picks": {
+  "as recorded": {
+   "picks": 2080,
+   "matching_an_analyst_pick": 1535
+  },
+  "dprnn-deep": {
+   "picks": 3215,
+   "matching_an_analyst_pick": 1954
+  },
+  "dprnn-paper": {
+   "picks": 2433,
+   "matching_an_analyst_pick": 1682
+  },
+  "tf": {
+   "picks": 3258,
+   "matching_an_analyst_pick": 1976
+  },
+  "tf-demix": {
+   "picks": 3225,
+   "matching_an_analyst_pick": 1953
+  }
+ }
+}
