@@ -29,6 +29,8 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 - Three one-hour runs of the released model with different seeds end within 0.17 dB of each other.
 - A denoiser trained with absent earthquakes stays silent on noise (99.6%) but suppresses weak
   earthquakes too, and scores below the noisy input on the CDiffSD protocol.
+- A single model for every case (`universal`) recovers 69.0% of Ridgecrest analyst picks, against
+  77.4% for the released model.
 
 ## [1.0.0] - 2026-12-19
 

@@ -143,6 +143,11 @@ silence and breaks the rest: 99.6% of noise-only outputs are silent, but on this
 correlation 0.71 and P recall 0.49, below the noisy input. It has learned to return nothing when the
 earthquake is weak. The released models are the ones without absent sources.
 
+One model trained for every case at once (`universal`: one or two earthquakes, either absent in 30% of
+examples, cut-off onsets) is also behind the released model on real data. In the first hour after the
+Ridgecrest M6.4 it recovers 69.0% of the analyst picks, against 77.4% for the released model and 55.0%
+for the recording as it is. Its validation score stopped improving after 2.5 of its 4 hours.
+
 ### How much smaller can we see?
 
 13,000 known earthquakes were added to the real records at known sizes and times. Half of them are found
