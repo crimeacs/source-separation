@@ -122,6 +122,29 @@ def align_components(estimates: np.ndarray, sampling_rate: float = 100.0) -> np.
     return out
 
 
+def separate_windows(module, segments: np.ndarray, sampling_rate: float = 100.0, device: str = "cpu", batch: int = 96):
+    """Separate station windows ``[windows, 3, T]`` into ``[windows, 3, sources, T]``.
+
+    A three-component model takes every window whole and returns each source on all components.
+    A one-component model takes the components one by one, and its outputs are then put in one
+    order per window with :func:`align_components`.
+    """
+    import torch
+
+    windows, components, length = segments.shape
+    data = torch.from_numpy(np.ascontiguousarray(segments, dtype=np.float32))
+    together = getattr(module.hparams, "n_channels", 1) == components
+    if not together:
+        data = data.reshape(-1, length)
+    with torch.no_grad():
+        out = torch.cat([module(data[i : i + batch].to(device)).float().cpu() for i in range(0, len(data), batch)])
+    out = out.numpy()
+    if together:
+        return out.transpose(0, 2, 1, 3)  # [windows, sources, 3, T] -> [windows, 3, sources, T]
+    out = out.reshape(windows, components, out.shape[1], length)
+    return np.stack([align_components(item, sampling_rate) for item in out])
+
+
 def merge_picks(picks: list[tuple[str, float]], tolerance: float) -> list[tuple[str, float]]:
     """Collapse picks of the same phase that are closer than ``tolerance`` samples."""
     merged: list[tuple[str, float]] = []

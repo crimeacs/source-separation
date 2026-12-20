@@ -164,3 +164,60 @@ def test_aftershock_mode_orders_levels_event_weaker_event_noise():
         assert 3 - 0.5 <= level[1] - level[2] <= 20 + 0.5
     with pytest.raises(ValueError, match="three sources"):
         MixtureDataset(signals, noise, mode="aftershock", n_sources=2)
+
+
+def test_three_component_traces_stay_together(tmp_path):
+    rng = np.random.default_rng(0)
+    np.save(tmp_path / "x.npy", rng.normal(size=(6, 3, 400)).astype(np.float32))
+    traces = load_traces(tmp_path / "x.npy", channel=None)
+    assert traces.shape == (6, 3, 400)
+    dataset = MixtureDataset(
+        traces, traces, mode="aftershock", n_sources=3, sampling_rate=100.0, max_delay=1.0, augment=True, seed=1
+    )
+    item = dataset[0]
+    assert item.shape == (3, 3, 400)
+    assert torch.isfinite(item).all()
+    assert float(item.sum(0).abs().max()) == pytest.approx(1.0, rel=1e-5)
+    assert torch.equal(item, dataset[0])
+
+
+def test_empty_fraction_leaves_some_earthquakes_out():
+    rng = np.random.default_rng(0)
+    signals, noise = (rng.normal(size=(200, 300)).astype(np.float32) for _ in range(2))
+    kwargs = dict(mode="aftershock", n_sources=3, sampling_rate=100.0, seed=3)
+    plain = MixtureDataset(signals, noise, **kwargs)
+    some = MixtureDataset(signals, noise, empty_fraction=0.3, **kwargs)
+    stacks = torch.stack([some[i] for i in range(200)])
+    absent = stacks.abs().amax(-1) == 0
+    assert 0.15 < absent[:, :2].float().mean() < 0.45  # earthquakes are sometimes absent
+    assert not absent[:, 2].any()  # the noise never is
+    assert torch.allclose(stacks.sum(1).abs().amax(-1), torch.ones(200), atol=1e-5)
+    # The default leaves existing fixed mixtures exactly as they were.
+    assert torch.equal(plain[5], MixtureDataset(signals, noise, empty_fraction=0.0, **kwargs)[5])
+    everything = MixtureDataset(signals, signals, mode="separate", empty_fraction=1.0, sampling_rate=100.0, seed=1)
+    assert everything[0].abs().sum() > 0  # one source is always kept
+
+
+def test_live_stream_windows_and_missing_components():
+    rng = np.random.default_rng(0)
+    traces = rng.normal(size=(120, 3, 400)).astype(np.float32)
+    dataset = MixtureDataset(
+        traces,
+        traces,
+        mode="aftershock",
+        n_sources=3,
+        sampling_rate=100.0,
+        seed=2,
+        max_delay=1.0,
+        max_advance=1.0,
+        component_dropout=0.5,
+    )
+    stacks = torch.stack([dataset[i] for i in range(120)])  # [n, sources, 3, T]
+    missing = stacks.abs().amax(dim=(1, 3)) == 0  # [n, 3]
+    assert 0.3 < missing.any(1).float().mean() < 0.7
+    assert not missing.all(1).any()  # at least one component always remains
+    assert torch.allclose(stacks.sum(1).abs().amax(dim=(1, 2)), torch.ones(120), atol=1e-5)
+    # Earthquakes are moved both ways: some end in zeros (started early), some begin with zeros.
+    quake = stacks[:, 0]
+    energy = quake.abs().amax(1)  # [n, T]
+    assert (energy[:, :20].amax(1) == 0).any() and (energy[:, -20:].amax(1) == 0).any()

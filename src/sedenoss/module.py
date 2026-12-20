@@ -47,6 +47,7 @@ class Separator(L.LightningModule):
         lr_gamma: multiplicative learning-rate decay applied after every epoch.
         sampling_rate: sampling rate in Hz; only used to label figures.
         plot_every_n_epochs: log a validation figure this often (0 disables).
+        n_channels: ``dprnn`` only: components of a station separated together (1 or 3).
     """
 
     def __init__(
@@ -73,6 +74,8 @@ class Separator(L.LightningModule):
         lr_gamma: float = 0.98,
         sampling_rate: float = 30.0,
         plot_every_n_epochs: int = 1,
+        n_channels: int = 1,
+        fixed_last_sources: int = 0,
     ):
         super().__init__()
         self.save_hyperparameters()
@@ -87,8 +90,11 @@ class Separator(L.LightningModule):
                 window=window,
                 rnn_type=rnn_type,
                 dropout=dropout,
+                n_channels=n_channels,
             )
         elif arch == "tf":
+            if n_channels != 1:
+                raise ValueError("the 'tf' model separates one component at a time; use arch='dprnn'")
             self.model = TFSeparator(
                 n_sources=n_sources,
                 n_fft=n_fft,
@@ -103,40 +109,66 @@ class Separator(L.LightningModule):
             )
         else:
             raise ValueError(f"arch must be 'dprnn' or 'tf', got {arch!r}")
-        self.criterion = PITLoss(loss, permutation_invariant=permutation_invariant)
+        self.criterion = PITLoss(loss, permutation_invariant=permutation_invariant, fixed_last=fixed_last_sources)
         # Metrics are always reported with the best permutation so that runs
         # with different loss settings stay comparable.
-        self.metric = PITLoss("si_sdr", permutation_invariant=True)
+        self.metric = PITLoss("si_sdr", permutation_invariant=True, fixed_last=fixed_last_sources)
 
     def forward(self, mixture: Tensor) -> Tensor:
-        """Separate ``[batch, time]`` mixtures into ``[batch, n_sources, time]``."""
+        """Separate ``[batch, time]`` mixtures into ``[batch, n_sources, time]``.
+
+        With ``n_channels > 1``: ``[batch, n_channels, time]`` into ``[batch, n_sources, n_channels, time]``.
+        """
         return self.model(mixture)
 
     @torch.no_grad()
     def separate(self, mixture: Tensor) -> Tensor:
-        """Inference helper: accepts ``[time]`` or ``[batch, time]``, returns sources on the CPU."""
+        """Inference helper: one record or a batch of them, returns sources on the CPU.
+
+        A record is ``[time]``, or ``[n_channels, time]`` for a model of several components. Such a
+        model also accepts ``[time]``: one component alone, returned as ``[n_sources, time]``.
+        """
         was_training = self.training
         self.eval()
-        single = mixture.dim() == 1
-        batch = mixture.unsqueeze(0) if single else mixture
+        n_channels = self.hparams.n_channels
+        # A model of several components also takes one component alone ([time] or [batch, 1, time]):
+        # it goes in as the first component with the others empty, and that component comes back.
+        alone = n_channels > 1 and (mixture.dim() == 1 or (mixture.dim() == 3 and mixture.shape[1] == 1))
+        if alone:
+            first = mixture.reshape(-1, mixture.shape[-1]) if mixture.dim() == 3 else mixture.unsqueeze(0)
+            batch = torch.zeros(len(first), n_channels, first.shape[-1], dtype=torch.float32)
+            batch[:, 0] = first
+            single = mixture.dim() == 1
+        else:
+            single = mixture.dim() == (1 if n_channels == 1 else 2)
+            batch = mixture.unsqueeze(0) if single else mixture
         out = self(batch.to(self.device, torch.float32)).cpu()
+        if alone:
+            out = out[:, :, 0]
         self.train(was_training)
         return out[0] if single else out
 
     def _step(self, sources: Tensor, stage: str) -> tuple[Tensor, Tensor]:
         mixture = sources.sum(dim=1)
         estimates = self(mixture)
-        loss, _, _ = self.criterion(estimates, sources)
+        shape = sources.shape
+        if sources.dim() == 4:
+            # Components side by side along time: one score, and one output order, for the whole station.
+            estimates, sources = estimates.flatten(2), sources.flatten(2)
+            mixture = mixture.flatten(1)
+        loss, _, _ = self.criterion(estimates, sources, mixture)
         sync = stage != "train"
         self.log(f"{stage}/loss", loss, prog_bar=True, on_step=stage == "train", on_epoch=True, sync_dist=sync)
         if stage != "train":
-            _, aligned, score = self.metric(estimates, sources)
+            _, aligned, score = self.metric(estimates, sources, mixture)
             # Improvement over doing nothing, i.e. using the mixture as the estimate of every source.
-            baseline = si_sdr(mixture.unsqueeze(1).expand_as(sources), sources).mean(-1)
+            baseline = si_sdr(mixture.unsqueeze(1).expand_as(sources), sources)
+            # An absent source has no ratio to improve; doing nothing scores 0 dB on the silence scale.
+            baseline = torch.where(sources.pow(2).sum(-1) <= 1e-12, torch.zeros_like(baseline), baseline).mean(-1)
             self.log(f"{stage}/si_sdr", score.mean(), prog_bar=True, sync_dist=True)
             self.log(f"{stage}/si_sdr_improvement", (score - baseline).mean(), sync_dist=True)
-            return loss, aligned
-        return loss, estimates
+            return loss, aligned.reshape(shape)
+        return loss, estimates.reshape(shape)
 
     def training_step(self, batch: Tensor, batch_idx: int) -> Tensor:
         return self._step(batch, "train")[0]
@@ -155,6 +187,8 @@ class Separator(L.LightningModule):
         experiment = getattr(self.logger, "experiment", None)
         if self.trainer.sanity_checking or not hasattr(experiment, "add_figure"):
             return
+        if sources.dim() == 3:  # several components: show the first one
+            sources, estimates = sources[:, 0], estimates[:, 0]
         figure = plot_separation(sources, estimates, self.hparams.sampling_rate)
         experiment.add_figure("val/separation", figure, self.global_step, close=True)
 

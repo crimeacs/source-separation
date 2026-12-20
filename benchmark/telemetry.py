@@ -134,8 +134,15 @@ class Telemetry(Callback):
         with torch.no_grad():
             estimates = module(sources.sum(1)).float()
         module.train(was_training)
-        if module.hparams.permutation_invariant:
-            estimates = reorder(estimates, pit(pairwise_si_sdr(estimates, sources))[1])
+        fixed = module.hparams.get("fixed_last_sources", 0)
+        if sources.dim() == 4:  # several components: one order for the station, the first component drawn
+            order = pit(pairwise_si_sdr(estimates.flatten(2), sources.flatten(2)), fixed)[1]
+            order = order if module.hparams.permutation_invariant else None
+            sources, estimates = sources[:, :, 0], estimates[:, :, 0]
+            if order is not None:
+                estimates = reorder(estimates, order)
+        elif module.hparams.permutation_invariant:
+            estimates = reorder(estimates, pit(pairwise_si_sdr(estimates, sources), fixed)[1])
         scores = si_sdr(estimates, sources).cpu()
         sources, estimates = sources.cpu().numpy(), estimates.cpu().numpy()
         n, k, t = sources.shape

@@ -91,3 +91,40 @@ def test_finite_in_half_precision_and_for_silent_inputs():
 def test_shape_mismatch_raises():
     with pytest.raises(ValueError):
         si_sdr(torch.randn(2, 100), torch.randn(2, 101))
+
+
+def test_absent_source_is_scored_by_how_quiet_its_output_is():
+    from sedenoss.loss import silence
+
+    torch.manual_seed(0)
+    noise = torch.randn(4, 1, 500)
+    target = torch.cat([torch.zeros(4, 1, 500), noise], 1)  # the earthquake is absent
+    mixture = target.sum(1)
+    quiet = torch.cat([torch.zeros(4, 1, 500), noise], 1)
+    loud = torch.cat([noise, noise], 1)
+    assert torch.allclose(silence(quiet, mixture)[:, 0], torch.full((4,), 30.0), atol=1e-3)
+    assert silence(loud, mixture)[:, 0].abs().max() < 0.01
+    for invariant in (False, True):
+        criterion = PITLoss("snr", permutation_invariant=invariant)
+        good, _, score = criterion(quiet, target, mixture)
+        bad, _, _ = criterion(loud, target, mixture)
+        assert torch.isfinite(score).all() and good < bad
+    # The order is still found when the quiet output comes second.
+    _, aligned, _ = PITLoss("snr")(quiet.flip(1), target, mixture)
+    assert torch.allclose(aligned, quiet)
+    # Without absent sources the mixture changes nothing.
+    a, b = torch.randn(3, 2, 200), torch.randn(3, 2, 200)
+    assert torch.equal(PITLoss("snr")(a, b)[0], PITLoss("snr")(a, b, b.sum(1))[0])
+
+
+def test_fixed_last_source_is_left_out_of_the_search():
+    torch.manual_seed(0)
+    target = torch.randn(5, 3, 300)
+    swapped = target[:, [1, 0, 2]]
+    score, perm = pit(pairwise_si_sdr(swapped, target), fixed_last=1)
+    assert (perm == torch.tensor([1, 0, 2])).all() and (score > 60).all()
+    # The last output is never moved, even when another order would score higher.
+    moved = target[:, [2, 1, 0]]
+    _, perm = pit(pairwise_si_sdr(moved, target), fixed_last=1)
+    assert (perm[:, 2] == 2).all()
+    assert (pit(pairwise_si_sdr(moved, target))[1] == torch.tensor([2, 1, 0])).all()

@@ -35,7 +35,8 @@ def load_traces(path: str | Path, channel: int | None = 0) -> np.ndarray:
 
     Supports ``.npy`` (``[n, t]`` or ``[n, channels, t]``) and netCDF ``.nc``
     files holding one variable shaped ``[index, channel, data]`` (the format of
-    ``sample_data/``). ``channel`` selects the component of multi-component data.
+    ``sample_data/``). ``channel`` selects the component of multi-component data;
+    ``None`` keeps all of them and returns ``[n_traces, channels, n_samples]``.
     """
     path = Path(path)
     if not path.exists():
@@ -53,14 +54,14 @@ def load_traces(path: str | Path, channel: int | None = 0) -> np.ndarray:
     else:
         raise ValueError(f"unsupported file type {path.suffix!r}; use .nc or .npy")
 
-    if array.ndim == 3:
-        if channel is None:
-            raise ValueError(f"{path} has {array.shape[1]} channels; pass channel=<index> to pick one")
+    if array.ndim == 3 and channel is not None:
         array = array[:, channel]
-    if array.ndim != 2:
-        raise ValueError(f"expected [n_traces, n_samples] data, got shape {array.shape} from {path}")
+    if array.ndim != (3 if channel is None else 2):
+        wanted = "[n_traces, channels, n_samples]" if channel is None else "[n_traces, n_samples]"
+        raise ValueError(f"expected {wanted} data, got shape {array.shape} from {path}")
     array = np.ascontiguousarray(array, dtype=np.float32)
-    keep = np.isfinite(array).all(axis=1) & (np.abs(array).max(axis=1) > 0)
+    flat = array.reshape(len(array), -1)
+    keep = np.isfinite(flat).all(axis=1) & (np.abs(flat).max(axis=1) > 0)
     return array[keep]
 
 
@@ -98,9 +99,13 @@ def _random_filter(x: np.ndarray, rng: np.random.Generator, fs: float, kind: str
 class MixtureDataset(Dataset):
     """Builds ``[n_sources, n_samples]`` stacks of clean sources to be summed into mixtures.
 
+    With three-component traces the stacks are ``[n_sources, 3, n_samples]``: every source keeps
+    its own three components, and augmentation also turns the two horizontal components by a
+    random angle, as if the wave had come from another direction.
+
     Args:
-        signals: earthquake traces ``[n, t]``.
-        noise: noise traces ``[m, t]``.
+        signals: earthquake traces ``[n, t]`` or ``[n, 3, t]``.
+        noise: noise traces ``[m, t]`` or ``[m, 3, t]``.
         mode: ``"denoise"``, ``"separate"``, ``"mixed"`` or ``"aftershock"`` (see module docstring).
         n_sources: number of sources; must be 2 in ``denoise`` mode.
         sampling_rate: sampling rate of the traces in Hz.
@@ -110,6 +115,12 @@ class MixtureDataset(Dataset):
         noise_snr_db: in ``aftershock`` mode, ``(low, high)`` range of the level of the
             weaker earthquake above the noise, in dB; ``snr_db`` is then how far the
             weaker earthquake is below the stronger one.
+        empty_fraction: probability that an earthquake source is absent (all zeros), so that some
+            mixtures hold noise alone or one earthquake fewer. Noise sources are never absent.
+        max_advance: earthquakes may also start up to this many seconds before the window, so that
+            the onset is cut off (``max_delay`` moves them later instead).
+        component_dropout: with three-component traces, the probability that some components are
+            missing (all zeros) in a mixture, so that one model serves one- and three-component stations.
         noise_fraction: in ``separate`` mode, the probability that a source is
             drawn from the noise pool instead of the earthquake pool (``0`` gives
             mixtures of earthquakes only). In ``mixed`` mode the same, but source
@@ -136,6 +147,9 @@ class MixtureDataset(Dataset):
         augment: bool = False,
         seed: int | None = None,
         noise_snr_db: tuple[float, float] = (0.0, 20.0),
+        empty_fraction: float = 0.0,
+        max_advance: float = 0.0,
+        component_dropout: float = 0.0,
     ):
         if mode not in ("denoise", "separate", "mixed", "aftershock"):
             raise ValueError(f"mode must be 'denoise', 'separate', 'mixed' or 'aftershock', got {mode!r}")
@@ -143,8 +157,8 @@ class MixtureDataset(Dataset):
             raise ValueError("aftershock mode has exactly three sources: [earthquake, weaker earthquake, noise]")
         if mode == "denoise" and n_sources != 2:
             raise ValueError("denoise mode separates exactly two sources: [earthquake, noise]")
-        if signals.shape[1] != noise.shape[1]:
-            raise ValueError(f"signal and noise lengths differ: {signals.shape[1]} vs {noise.shape[1]}")
+        if signals.shape[1:] != noise.shape[1:]:
+            raise ValueError(f"signal and noise shapes differ: {signals.shape[1:]} vs {noise.shape[1:]}")
         if len(signals) == 0 or len(noise) == 0:
             raise ValueError("signals and noise must both be non-empty")
         self.signals = signals
@@ -155,10 +169,13 @@ class MixtureDataset(Dataset):
         self.snr_db = snr_db
         self.noise_fraction = noise_fraction
         self.noise_snr_db = noise_snr_db
+        self.empty_fraction = empty_fraction
+        self.max_advance = max_advance
+        self.component_dropout = component_dropout
         self.max_delay = max_delay
         self.augment = augment
         self.seed = seed
-        self.taper = cosine_taper(signals.shape[1])
+        self.taper = cosine_taper(signals.shape[-1])
         self._epoch_rng: np.random.Generator | None = None
         self._rng_pid: int | None = None
 
@@ -176,12 +193,15 @@ class MixtureDataset(Dataset):
         return self._epoch_rng
 
     def _prepare(self, trace: np.ndarray, rng: np.random.Generator, delay: bool = False) -> np.ndarray:
-        trace = (trace - trace.mean()) * self.taper
-        if delay and self.max_delay > 0:
-            shift = int(rng.uniform(0, self.max_delay) * self.sampling_rate)
-            shift = min(shift, len(trace) - 1)
+        trace = (trace - trace.mean(axis=-1, keepdims=True)) * self.taper
+        if delay and (self.max_delay > 0 or self.max_advance > 0):
+            shift = int(rng.uniform(-self.max_advance, self.max_delay) * self.sampling_rate)
+            shift = max(min(shift, trace.shape[-1] - 1), 1 - trace.shape[-1])
+            gap = np.zeros((*trace.shape[:-1], abs(shift)), dtype=trace.dtype)
             if shift > 0:
-                trace = np.concatenate([np.zeros(shift, dtype=trace.dtype), trace[:-shift]])
+                trace = np.concatenate([gap, trace[..., :-shift]], axis=-1)
+            elif shift < 0:  # the record starts after the onset, as a window cut from a live stream does
+                trace = np.concatenate([trace[..., -shift:], gap], axis=-1)
         if self.augment:
             fs = self.sampling_rate
             if rng.random() < 0.5:
@@ -190,13 +210,17 @@ class MixtureDataset(Dataset):
                 trace = _random_filter(trace, rng, fs, "lowpass", fs / 3, 0.47 * fs)
             if rng.random() < 0.5:
                 trace = -trace
+            if trace.ndim == 2 and trace.shape[0] == 3:  # vertical first, then the two horizontals
+                angle = rng.uniform(0, 2 * np.pi)
+                c, s = np.float32(np.cos(angle)), np.float32(np.sin(angle))
+                trace = np.stack([trace[0], c * trace[1] - s * trace[2], s * trace[1] + c * trace[2]])
             trace = trace * self.taper
         rms = float(np.sqrt(np.mean(trace**2)))
         return trace / max(rms, 1e-12)
 
     def __getitem__(self, idx: int) -> torch.Tensor:
         rng = self._rng(idx)
-        sources = []
+        sources, absent = [], []
         below = 0.0  # level of the latest source below source 0, in dB
         for k in range(self.n_sources):
             if self.mode == "denoise":
@@ -217,7 +241,21 @@ class MixtureDataset(Dataset):
                     below = rng.uniform(*self.snr_db)
                 trace = trace * 10 ** (-below / 20)
             sources.append(trace)
-        stack = np.stack(sources).astype(np.float32)
+            # An earthquake may be absent, so the model also learns records with nothing to find.
+            absent.append(self.empty_fraction > 0 and pool is self.signals and rng.random() < self.empty_fraction)
+        if all(absent):  # keep one source so the mixture is never empty
+            absent[-1] = False
+        stack = np.stack([np.zeros_like(s) if gone else s for s, gone in zip(sources, absent, strict=True)]).astype(
+            np.float32
+        )
+        if stack.ndim == 3 and self.component_dropout > 0 and rng.random() < self.component_dropout:
+            # A station with fewer working components: usually the vertical alone, else any one or two.
+            keep = np.zeros(stack.shape[1], dtype=bool)
+            if rng.random() < 0.5:
+                keep[0] = True
+            else:
+                keep[rng.choice(stack.shape[1], size=rng.integers(1, stack.shape[1]), replace=False)] = True
+            stack[:, ~keep] = 0.0
         stack /= max(float(np.abs(stack.sum(axis=0)).max()), 1e-12)  # mixture peaks at 1
         return torch.from_numpy(stack)
 
@@ -233,7 +271,8 @@ class SeismicDataModule(L.LightningDataModule):
             ``"aftershock"`` (a strong earthquake, a weaker one and noise).
         n_sources: number of sources in each mixture.
         sampling_rate: sampling rate of the traces in Hz.
-        channel: component to use when files hold multi-component traces.
+        channel: component to use when files hold multi-component traces; ``null`` keeps all
+            components, for a model with ``n_channels`` set to their number.
         batch_size: batch size.
         num_workers: DataLoader worker processes.
         snr_db_min: lower end of the mixing signal-to-noise range, in dB.
@@ -254,7 +293,7 @@ class SeismicDataModule(L.LightningDataModule):
         mode: str = "denoise",
         n_sources: int = 2,
         sampling_rate: float = 30.0,
-        channel: int = 0,
+        channel: int | None = 0,
         batch_size: int = 32,
         num_workers: int = 0,
         snr_db_min: float = -5.0,
@@ -263,6 +302,9 @@ class SeismicDataModule(L.LightningDataModule):
         max_delay: float = 0.0,
         noise_snr_db_min: float = 0.0,
         noise_snr_db_max: float = 20.0,
+        empty_fraction: float = 0.0,
+        max_advance: float = 0.0,
+        component_dropout: float = 0.0,
         augment: bool = True,
         val_fraction: float = 0.05,
         test_fraction: float = 0.05,
@@ -292,6 +334,9 @@ class SeismicDataModule(L.LightningDataModule):
                 noise_fraction=hp.noise_fraction,
                 noise_snr_db=(hp.noise_snr_db_min, hp.noise_snr_db_max),
                 max_delay=hp.max_delay,
+                empty_fraction=hp.empty_fraction,
+                max_advance=hp.max_advance,
+                component_dropout=hp.component_dropout,
                 augment=hp.augment and name == "train",
                 seed=None if name == "train" else hp.split_seed + i,
             )

@@ -107,6 +107,32 @@ TASKS = {
         permutation_invariant=True,
     ),
 }
+# The same two tasks with every earthquake absent in 15% of the draws, so that a model also meets
+# noise alone (and, for aftershocks, a single earthquake) and learns to leave an output empty.
+TASKS["denoise-full"] = dict(TASKS["denoise"], data=dict(TASKS["denoise"]["data"], empty_fraction=0.15))
+TASKS["aftershock-full"] = dict(TASKS["aftershock"], data=dict(TASKS["aftershock"]["data"], empty_fraction=0.15))
+# One model for every case. Outputs: [earthquake, earthquake, noise], the noise always last.
+#   - the second earthquake is anywhere from as strong as the first to 30 dB below it, which covers
+#     two comparable earthquakes and a mainshock with an aftershock;
+#   - each earthquake is absent in 30% of the draws: 49% two earthquakes, 42% one, 9% noise alone;
+#   - the noise is from 5 dB above to 20 dB below the weaker earthquake;
+#   - earthquakes start anywhere from 10 s before the window to 45 s into it, as in a live stream;
+#   - half of the three-component mixtures lose components, most often keeping the vertical alone.
+TASKS["universal"] = dict(
+    data=dict(
+        mode="aftershock",
+        n_sources=3,
+        snr_db_min=0.0,
+        snr_db_max=30.0,
+        noise_snr_db_min=-5.0,
+        noise_snr_db_max=20.0,
+        max_delay=45.0,
+        max_advance=10.0,
+        empty_fraction=0.3,
+        component_dropout=0.5,
+    ),
+    permutation_invariant=True,
+)
 
 
 # Ablation ladder from the paper model to "dprnn-deep", one change per step:
@@ -126,6 +152,9 @@ SCALING = {
     "dprnn-3": dict(_DEEP, n_layers=3),
     "dprnn-12": dict(_DEEP, n_layers=12),
     "dprnn-wide": dict(_DEEP, enc_dim=256, feature_dim=256, hidden_dim=128),
+    # Three blocks, all three components of the station separated together.
+    "dprnn-3c": dict(_DEEP, n_layers=3, n_channels=3),
+    "dprnn-universal": dict(_DEEP, n_layers=3, n_channels=3, fixed_last_sources=1),
 }
 LADDER = {**LADDER, **SCALING}
 

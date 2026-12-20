@@ -19,6 +19,9 @@ In the first hour after the 2019 M6.4 Ridgecrest earthquake, an automatic picker
 as they are finds 60 of the 176 catalogued earthquakes. The same picker working on records separated by
 SEDENOSS finds 112. Picks made by analysts give 92 under the same rule.
 
+[Try it in your browser](https://crimeacs.github.io/assets/lab/sedenoss/) on real recordings, or read
+[how the 2021 model was rebuilt](https://crimeacs.github.io/writing/sedenoss-rebuilt/).
+
 ## Install
 
 ```bash
@@ -103,6 +106,48 @@ Separation has a cost. The picker returns about 3,900 picks on separated records
 recording, and on synthetic overlaps its precision falls from 0.95 to 0.78. Use an associator, as above,
 and do not treat single picks as detections.
 
+### One component at a time, or three together?
+
+A second model takes the three components of a station at once (`dprnn-3c`, same size, same training
+time). It is not better.
+
+| Model | Synthetic test, SI-SDR gain (dB, 2,000 mixtures) | Ridgecrest analyst picks recovered |
+|---|---|---|
+| One component at a time (released) | 13.76 (13.48 to 14.05) | 77.4% |
+| Three components together | 13.62 (13.35 to 13.90) | 77.5% |
+
+Use the three-component model for convenience, not for accuracy.
+
+### Against a published denoising table
+
+CDiffSD (Trappolini et al., 2024) reports a denoising table on STEAD but released neither weights nor
+evaluation code. `cdiffsd_table` in `benchmark/modal_app.py` rebuilds the protocol from the paper: 5,994
+test traces, 30 s windows, the picker threshold chosen so that clean and noisy inputs match the paper's
+own reference rows. The denoisers here do not beat the published numbers.
+
+| Method | Output SNR (dB) | Correlation with clean | P recall | S recall |
+|---|---|---|---|---|
+| Noisy input | n/a | n/a | 0.59 | 0.83 |
+| DeepDenoiser, pretrained | 17.4 | 0.903 | 0.73 | 0.88 |
+| DPRNN denoiser (`dprnn-deep`) | 12.0 | 0.929 | 0.69 | 0.84 |
+| Transformer denoiser (`tf`) | 16.5 | 0.948 | 0.79 | 0.87 |
+| CDiffSD, as published | 13.9 | 0.943 to 0.949 | 0.90 | 0.92 |
+
+The comparison is not like for like: the models here were trained on the vertical component only, on
+60 s windows, with a different mixing rule, and the protocol is a reconstruction. Given noise alone they
+also fail to stay silent (4% to 9% of outputs within ±0.02, against 60% to 89% published), because they
+never saw a noise-only example in training.
+
+Retraining the DPRNN denoiser with the earthquake absent in 15% of examples (`denoise-full`) fixes the
+silence and breaks the rest: 99.6% of noise-only outputs are silent, but on this table it falls to 2.4 dB,
+correlation 0.71 and P recall 0.49, below the noisy input. It has learned to return nothing when the
+earthquake is weak. The released models are the ones without absent sources.
+
+One model trained for every case at once (`universal`: one or two earthquakes, either absent in 30% of
+examples, cut-off onsets) is also behind the released model on real data. In the first hour after the
+Ridgecrest M6.4 it recovers 69.0% of the analyst picks, against 77.4% for the released model and 55.0%
+for the recording as it is. Its validation score stopped improving after 2.5 of its 4 hours.
+
 ### How much smaller can we see?
 
 13,000 known earthquakes were added to the real records at known sizes and times. Half of them are found
@@ -167,10 +212,16 @@ paper is kept under the tag `v0.1-paper`.
 
 ## Limits
 
-- One channel at a time. The three components of a station are separated independently and then aligned.
-- Trained on 60 s windows at 100 Hz of local earthquakes. Other distances and rates are untested.
+- The released model takes one channel at a time. A three-component model exists and is no more accurate.
+- Trained on 60 s windows at 100 Hz of local earthquakes (under about 100 km). Regional and teleseismic
+  distances and other sampling rates are untested, and published work finds that pickers trained on local
+  data do not transfer to teleseismic records.
 - The real-data results come from one sequence in one region.
-- No comparison yet with CDiffSD (Trappolini et al., 2024) on its own protocol.
+- The denoisers do not beat CDiffSD's published table and do not stay silent on noise alone.
+- Every model in the tables was trained once, with one seed. Three one-hour runs of the released model
+  with different seeds ended within 0.17 dB of each other on validation (3.97, 4.03 and 4.14 dB), so
+  differences of a few tenths of a dB should not be read as rankings.
+- The model reads the whole window in both directions, so it is not a streaming method.
 
 ## Cite
 

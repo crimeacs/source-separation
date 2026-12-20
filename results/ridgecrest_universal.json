@@ -1,0 +1,170 @@
+{
+ "task": "universal",
+ "window": "2019-07-04T17:33:00.000000Z + 61 min",
+ "stations": [
+  "CLC",
+  "WRC2",
+  "LRL",
+  "WBM",
+  "SRT",
+  "JRC2",
+  "WCS2",
+  "WBS",
+  "CCC",
+  "MPM",
+  "WOR",
+  "SLA",
+  "DTP",
+  "TOW2"
+ ],
+ "models_finished": {
+  "dprnn-universal": true
+ },
+ "picker": "PhaseNet (stead, SeisBench)",
+ "threshold": 0.3,
+ "tolerance_s": 0.5,
+ "events": 176,
+ "overall": {
+  "as recorded": {
+   "analyst_picks": 2803,
+   "recovered": 1542,
+   "recall": 0.5501248662147699
+  },
+  "dprnn-universal": {
+   "analyst_picks": 2803,
+   "recovered": 1934,
+   "recall": 0.689975026757046
+  }
+ },
+ "by_phase": {
+  "P": {
+   "as recorded": {
+    "analyst_picks": 1474,
+    "recovered": 688,
+    "recall": 0.46675712347354137
+   },
+   "dprnn-universal": {
+    "analyst_picks": 1474,
+    "recovered": 928,
+    "recall": 0.6295793758480326
+   }
+  },
+  "S": {
+   "as recorded": {
+    "analyst_picks": 1329,
+    "recovered": 854,
+    "recall": 0.6425884123401053
+   },
+   "dprnn-universal": {
+    "analyst_picks": 1329,
+    "recovered": 1006,
+    "recall": 0.7569601203912716
+   }
+  }
+ },
+ "by_minutes": {
+  "0-5 min": {
+   "as recorded": {
+    "analyst_picks": 140,
+    "recovered": 70,
+    "recall": 0.5
+   },
+   "dprnn-universal": {
+    "analyst_picks": 140,
+    "recovered": 84,
+    "recall": 0.6
+   }
+  },
+  "5-15 min": {
+   "as recorded": {
+    "analyst_picks": 535,
+    "recovered": 326,
+    "recall": 0.6093457943925233
+   },
+   "dprnn-universal": {
+    "analyst_picks": 535,
+    "recovered": 412,
+    "recall": 0.7700934579439253
+   }
+  },
+  "15-30 min": {
+   "as recorded": {
+    "analyst_picks": 642,
+    "recovered": 353,
+    "recall": 0.5498442367601246
+   },
+   "dprnn-universal": {
+    "analyst_picks": 642,
+    "recovered": 440,
+    "recall": 0.6853582554517134
+   }
+  },
+  "30-61 min": {
+   "as recorded": {
+    "analyst_picks": 1486,
+    "recovered": 793,
+    "recall": 0.5336473755047106
+   },
+   "dprnn-universal": {
+    "analyst_picks": 1486,
+    "recovered": 998,
+    "recall": 0.6716016150740243
+   }
+  }
+ },
+ "by_magnitude": {
+  "M 0-2": {
+   "as recorded": {
+    "analyst_picks": 251,
+    "recovered": 66,
+    "recall": 0.26294820717131473
+   },
+   "dprnn-universal": {
+    "analyst_picks": 251,
+    "recovered": 106,
+    "recall": 0.42231075697211157
+   }
+  },
+  "M 2-3": {
+   "as recorded": {
+    "analyst_picks": 1469,
+    "recovered": 711,
+    "recall": 0.48400272294077606
+   },
+   "dprnn-universal": {
+    "analyst_picks": 1469,
+    "recovered": 967,
+    "recall": 0.6582709326072158
+   }
+  },
+  "M 3-10": {
+   "as recorded": {
+    "analyst_picks": 1083,
+    "recovered": 765,
+    "recall": 0.7063711911357341
+   },
+   "dprnn-universal": {
+    "analyst_picks": 1083,
+    "recovered": 861,
+    "recall": 0.7950138504155124
+   }
+  }
+ },
+ "paired": {
+  "dprnn-universal": {
+   "only_after_separation": 470,
+   "only_as_recorded": 78,
+   "either": 2012
+  }
+ },
+ "total_picks": {
+  "as recorded": {
+   "picks": 2080,
+   "matching_an_analyst_pick": 1535
+  },
+  "dprnn-universal": {
+   "picks": 3384,
+   "matching_an_analyst_pick": 1926
+  }
+ }
+}

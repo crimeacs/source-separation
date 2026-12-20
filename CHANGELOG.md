@@ -5,6 +5,33 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+
+- Three-component models: `DPRNNTasNet(n_channels=3)` separates Z, N and E together with one scale per
+  record, and a three-component model also accepts a single component.
+- Absent sources: a target with no energy is scored by how quiet the estimate is (`silence`), so a model
+  can be trained to return nothing for a source that is not there. `MixtureDataset(empty_fraction=...)`
+  leaves earthquake sources out at random.
+- `PITLoss(fixed_last=...)` keeps the last sources (noise) out of the permutation search.
+- `MixtureDataset(max_advance=..., component_dropout=...)` for onsets cut by the window start and for
+  stations with missing components.
+- Tasks `denoise-full`, `aftershock-full` and `universal`, and models `dprnn-3c` and `dprnn-universal`.
+- `evaluate_components` compares one- and three-component models; `cdiffsd_table` rebuilds the CDiffSD
+  denoising protocol; `fetch_seisbench` downloads a SeisBench dataset to the volume; `train --seed`.
+
+### Results
+
+- Three components together are no better than one at a time (13.62 against 13.76 dB on synthetic
+  mixtures; 77.5% against 77.4% of Ridgecrest analyst picks).
+- On the rebuilt CDiffSD protocol the denoisers do not beat the published numbers. See the README.
+- Three one-hour runs of the released model with different seeds end within 0.17 dB of each other.
+- A denoiser trained with absent earthquakes stays silent on noise (99.6%) but suppresses weak
+  earthquakes too, and scores below the noisy input on the CDiffSD protocol.
+- A single model for every case (`universal`) recovers 69.0% of Ridgecrest analyst picks, against
+  77.4% for the released model.
+
 ## [1.0.0] - 2026-12-19
 
 The package was rewritten. The old code lived in `sedenoss/sedenoss/`; the new
